@@ -1,0 +1,119 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.ButtonsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+      <TextBlock Text="Button &amp; ButtonGroup" Style="{StaticResource Sh.Style.Heading2}" />
+      <sh:Badge Variant="Secondary" Content="Batch 1A" Margin="12,0,0,0" />
+    </StackPanel>
+    <TextBlock Text="6 variants, 7 size presets, loading state, and connected ButtonGroup with merged borders."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- Variants -->
+    <sh:Card Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="Variants"
+                       Description="Default, Secondary, Outline, Ghost, Destructive, and Link styles."
+                       Margin="0,0,0,16" />
+        <sh:CardContent>
+          <WrapPanel>
+            <sh:Button Variant="Default" Content="Default" Margin="0,0,10,10" />
+            <sh:Button Variant="Secondary" Content="Secondary" Margin="0,0,10,10" />
+            <sh:Button Variant="Outline" Content="Outline" Margin="0,0,10,10" />
+            <sh:Button Variant="Ghost" Content="Ghost" Margin="0,0,10,10" />
+            <sh:Button Variant="Destructive" Content="Destructive" Margin="0,0,10,10" />
+            <sh:Button Variant="Link" Content="Link" Margin="0,0,10,10" />
+            <sh:Button Variant="Default" Content="Disabled" IsEnabled="False" Margin="0,0,10,10" />
+          </WrapPanel>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Sizes & Loading -->
+    <sh:Card Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="Sizes &amp; Loading State"
+                       Description="From compact Xs (24px) to Lg (40px), square Icon presets, and interactive IsLoading."
+                       Margin="0,0,0,16">
+          <sh:CardHeader.Action>
+            <sh:Button x:Name="CopyButtonSnippetBtn"
+                       Variant="Outline"
+                       Size="Sm"
+                       Click="OnCopySnippetClick">
+              <StackPanel Orientation="Horizontal">
+                <sh:Icon Kind="Copy" Size="13" Margin="0,0,6,0" />
+                <TextBlock x:Name="CopyButtonSnippetText" Text="Copy XAML" />
+              </StackPanel>
+            </sh:Button>
+          </sh:CardHeader.Action>
+        </sh:CardHeader>
+        <sh:CardContent>
+          <StackPanel>
+            <WrapPanel VerticalAlignment="Center" Margin="0,0,0,16">
+              <sh:Button Size="Xs" Variant="Outline" Content="Size Xs" Margin="0,0,10,10" VerticalAlignment="Center" />
+              <sh:Button Size="Sm" Variant="Outline" Content="Size Sm" Margin="0,0,10,10" VerticalAlignment="Center" />
+              <sh:Button Size="Default" Variant="Outline" Content="Default" Margin="0,0,10,10" VerticalAlignment="Center" />
+              <sh:Button Size="Lg" Variant="Outline" Content="Size Lg" Margin="0,0,10,10" VerticalAlignment="Center" />
+              <sh:Button Size="IconSm" Variant="Outline" ToolTip="IconSm" Margin="0,0,10,10" VerticalAlignment="Center">
+                <sh:Icon Kind="Plus" Size="14" />
+              </sh:Button>
+              <sh:Button Size="Icon" Variant="Outline" ToolTip="Icon" Margin="0,0,10,10" VerticalAlignment="Center">
+                <sh:Icon Kind="Settings" Size="15" />
+              </sh:Button>
+              <sh:Button Size="IconLg" Variant="Default" ToolTip="IconLg" Margin="0,0,10,10" VerticalAlignment="Center">
+                <sh:Icon Kind="ArrowRight" Size="16" />
+              </sh:Button>
+            </WrapPanel>
+
+            <sh:Separator Margin="0,0,0,16" />
+
+            <WrapPanel VerticalAlignment="Center">
+              <sh:Button x:Name="LoadingDemoBtn"
+                         Variant="Default"
+                         Content="Click to Load (1.5s)"
+                         Margin="0,0,12,0"
+                         Click="OnSimulateLoadClick" />
+              <sh:Button Variant="Outline" IsLoading="True" Content="Saving..." Margin="0,0,12,0" />
+              <sh:Button Variant="Secondary" Size="Icon" IsLoading="True" ToolTip="Loading icon button" />
+            </WrapPanel>
+          </StackPanel>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- ButtonGroup -->
+    <sh:Card>
+      <StackPanel>
+        <sh:CardHeader Title="ButtonGroup"
+                       Description="Horizontal and vertical button groups with merged 1px borders and outer corner radii."
+                       Margin="0,0,0,16" />
+        <sh:CardContent>
+          <StackPanel Orientation="Horizontal">
+            <StackPanel Margin="0,0,32,0">
+              <TextBlock Text="Horizontal (Outline)" Style="{StaticResource Sh.Style.Muted}" FontSize="12" Margin="0,0,0,8" />
+              <sh:ButtonGroup Orientation="Horizontal">
+                <sh:Button Variant="Outline" Content="Archive" />
+                <sh:Button Variant="Outline" Content="Report" />
+                <sh:Button Variant="Outline" Content="Snooze" />
+              </sh:ButtonGroup>
+            </StackPanel>
+
+            <StackPanel>
+              <TextBlock Text="Vertical (Outline)" Style="{StaticResource Sh.Style.Muted}" FontSize="12" Margin="0,0,0,8" />
+              <sh:ButtonGroup Orientation="Vertical">
+                <sh:Button Variant="Outline" Size="Icon" ToolTip="Zoom In">
+                  <sh:Icon Kind="Plus" Size="15" />
+                </sh:Button>
+                <sh:Button Variant="Outline" Size="Icon" ToolTip="Zoom Out">
+                  <sh:Icon Kind="Minus" Size="15" />
+                </sh:Button>
+              </sh:ButtonGroup>
+            </StackPanel>
+          </StackPanel>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+  </StackPanel>
+</UserControl>

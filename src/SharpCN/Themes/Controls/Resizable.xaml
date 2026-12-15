@@ -1,0 +1,103 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:converters="clr-namespace:SharpCN.Converters"
+                    xmlns:icons="clr-namespace:SharpCN.Icons"
+                    xmlns:primitives="clr-namespace:SharpCN.Primitives">
+  <converters:BooleanToVisibilityConverter x:Key="ResBoolToVis" />
+
+  <Style TargetType="{x:Type controls:ResizablePanelGroup}">
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:ResizablePanelGroup}">
+          <Border x:Name="GroupBorder"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{DynamicResource Sh.Radius.Md}"
+                  primitives:RoundedClipHelper.ClipToRoundedCorners="True"
+                  SnapsToDevicePixels="True">
+            <Grid x:Name="PART_LayoutGrid" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="BorderThickness" Value="0">
+              <Setter TargetName="GroupBorder" Property="CornerRadius" Value="0" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:ResizablePanel}">
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:ResizablePanel}">
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:ResizableHandle}">
+    <Setter Property="ShowsPreview" Value="False" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Width" Value="9" />
+    <Setter Property="Cursor" Value="SizeWE" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:ResizableHandle}">
+          <Grid Background="Transparent" SnapsToDevicePixels="True">
+            <Border x:Name="DividerLine"
+                    Width="1"
+                    Background="{DynamicResource Sh.Brush.Border}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Stretch" />
+            <Border x:Name="GripPill"
+                    Background="{DynamicResource Sh.Brush.Border}"
+                    CornerRadius="{DynamicResource Sh.Radius.Xs}"
+                    Width="14"
+                    Height="24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Visibility="{Binding WithHandle, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ResBoolToVis}}">
+              <icons:Icon x:Name="GripIcon"
+                          Kind="GripVertical"
+                          Size="11"
+                          Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center" />
+            </Border>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Orientation" Value="Vertical">
+              <Setter Property="Width" Value="NaN" />
+              <Setter Property="Height" Value="9" />
+              <Setter Property="Cursor" Value="SizeNS" />
+              <Setter TargetName="DividerLine" Property="Width" Value="NaN" />
+              <Setter TargetName="DividerLine" Property="Height" Value="1" />
+              <Setter TargetName="DividerLine" Property="HorizontalAlignment" Value="Stretch" />
+              <Setter TargetName="DividerLine" Property="VerticalAlignment" Value="Center" />
+              <Setter TargetName="GripPill" Property="Width" Value="24" />
+              <Setter TargetName="GripPill" Property="Height" Value="14" />
+              <Setter TargetName="GripIcon" Property="Kind" Value="GripHorizontal" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="DividerLine" Property="Background" Value="{DynamicResource Sh.Brush.Ring}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

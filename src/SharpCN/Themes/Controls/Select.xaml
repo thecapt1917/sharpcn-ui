@@ -1,0 +1,244 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:converters="clr-namespace:SharpCN.Converters"
+                    xmlns:icons="clr-namespace:SharpCN.Icons"
+                    xmlns:primitives="clr-namespace:SharpCN.Primitives">
+  <converters:StringNotEmptyToVisibilityConverter x:Key="SelectHasTextToVis" />
+  <converters:StringNotEmptyToVisibilityConverter x:Key="SelectEmptyToVis" Invert="True" />
+
+  <Style TargetType="{x:Type controls:Select}">
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Background}" />
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Input}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Sh.Radius.Sm}" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Sm}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:Select}">
+          <Grid>
+            <ToggleButton x:Name="PART_Trigger"
+                          IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                          Background="{TemplateBinding Background}"
+                          Foreground="{TemplateBinding Foreground}"
+                          BorderBrush="{TemplateBinding BorderBrush}"
+                          BorderThickness="{TemplateBinding BorderThickness}"
+                          Padding="{TemplateBinding Padding}"
+                          MinHeight="{TemplateBinding MinHeight}"
+                          FontFamily="{TemplateBinding FontFamily}"
+                          FontSize="{TemplateBinding FontSize}"
+                          Cursor="Hand"
+                          FocusVisualStyle="{DynamicResource Sh.FocusVisual.Default}"
+                          primitives:FocusRingHelper.CornerRadius="{TemplateBinding CornerRadius}">
+              <ToggleButton.Template>
+                <ControlTemplate TargetType="ToggleButton">
+                  <Border x:Name="TriggerBorder"
+                          Background="{TemplateBinding Background}"
+                          BorderBrush="{TemplateBinding BorderBrush}"
+                          BorderThickness="{TemplateBinding BorderThickness}"
+                          CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource AncestorType={x:Type controls:Select}}}"
+                          MinHeight="{TemplateBinding MinHeight}"
+                          UseLayoutRounding="True"
+                          SnapsToDevicePixels="True">
+                    <Grid>
+                      <Border x:Name="TriggerHover"
+                              Background="{DynamicResource Sh.Brush.Accent}"
+                              CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource AncestorType={x:Type controls:Select}}}"
+                              Opacity="0"
+                              IsHitTestVisible="False" />
+                      <Grid Margin="{TemplateBinding Padding}">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Placeholder, RelativeSource={RelativeSource AncestorType={x:Type controls:Select}}}"
+                                     Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                                     TextTrimming="CharacterEllipsis"
+                                     Visibility="{Binding SelectedText, RelativeSource={RelativeSource AncestorType={x:Type controls:Select}}, Converter={StaticResource SelectEmptyToVis}}" />
+                          <TextBlock Text="{Binding SelectedText, RelativeSource={RelativeSource AncestorType={x:Type controls:Select}}}"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     TextTrimming="CharacterEllipsis"
+                                     Visibility="{Binding SelectedText, RelativeSource={RelativeSource AncestorType={x:Type controls:Select}}, Converter={StaticResource SelectHasTextToVis}}" />
+                        </Grid>
+
+                        <icons:Icon Grid.Column="1"
+                                    Kind="ChevronsUpDown"
+                                    Size="14"
+                                    Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center" />
+                      </Grid>
+                    </Grid>
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                      <Setter TargetName="TriggerHover" Property="primitives:MotionHelper.IsHoverActive" Value="True" />
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </ToggleButton.Template>
+            </ToggleButton>
+
+            <primitives:SharpPopup x:Name="PART_Popup"
+                                   IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                   PlacementTarget="{Binding ElementName=PART_Trigger}"
+                                   PlacementMode="BottomStart"
+                                   SideOffset="4">
+              <Grid Margin="4"
+                    MinWidth="{Binding ActualWidth, ElementName=PART_Trigger}"
+                    MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                <Border Background="{DynamicResource Sh.Brush.Popover}"
+                        CornerRadius="{DynamicResource Sh.Radius.Md}"
+                        Effect="{DynamicResource Sh.Shadow.Md}"
+                        IsHitTestVisible="False" />
+                <Border Background="{DynamicResource Sh.Brush.Popover}"
+                        BorderBrush="{DynamicResource Sh.Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource Sh.Radius.Md}"
+                        Padding="4"
+                        UseLayoutRounding="True"
+                        SnapsToDevicePixels="True">
+                  <controls:ScrollArea VerticalScrollBarVisibility="Auto"
+                                       VirtualizingPanel.IsVirtualizing="True"
+                                       VirtualizingPanel.VirtualizationMode="Recycling"
+                                       VirtualizingPanel.ScrollUnit="Pixel">
+                    <ItemsPresenter />
+                  </controls:ScrollArea>
+                </Border>
+              </Grid>
+            </primitives:SharpPopup>
+          </Grid>
+
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsInvalid" Value="True">
+              <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Destructive}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:SelectItem}">
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.PopoverForeground}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Sm}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:SelectItem}">
+          <Border x:Name="ItemBorder"
+                  Background="{TemplateBinding Background}"
+                  CornerRadius="{DynamicResource Sh.Radius.Xs}"
+                  SnapsToDevicePixels="True">
+            <Grid>
+              <Border x:Name="PART_HoverOverlay"
+                      Background="{DynamicResource Sh.Brush.Accent}"
+                      CornerRadius="{DynamicResource Sh.Radius.Xs}"
+                      Opacity="0"
+                      IsHitTestVisible="False" />
+              <Grid Margin="{TemplateBinding Padding}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ContentPresenter Grid.Column="0" VerticalAlignment="Center" />
+                <icons:Icon x:Name="CheckIcon"
+                            Grid.Column="1"
+                            Kind="Check"
+                            Size="14"
+                            Foreground="{DynamicResource Sh.Brush.PopoverForeground}"
+                            Margin="10,0,0,0"
+                            Visibility="Collapsed" />
+              </Grid>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="CheckIcon" Property="Visibility" Value="Visible" />
+              <Setter Property="FontWeight" Value="Medium" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="PART_HoverOverlay" Property="primitives:MotionHelper.IsHoverActive" Value="True" />
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.AccentForeground}" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="PART_HoverOverlay" Property="primitives:MotionHelper.IsHoverActive" Value="True" />
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.AccentForeground}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45" />
+              <Setter Property="Cursor" Value="Arrow" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:SelectGroup}">
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:SelectGroup}">
+          <StackPanel>
+            <TextBlock x:Name="GroupLabel"
+                       Text="{TemplateBinding Label}"
+                       FontSize="11"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                       Padding="8,6,8,3"
+                       Visibility="{Binding Label, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource SelectHasTextToVis}}" />
+            <ItemsPresenter />
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:SelectLabel}">
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.MutedForeground}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="8,6,8,3" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:SelectLabel}">
+          <ContentPresenter Margin="{TemplateBinding Padding}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:SelectSeparator}">
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Border}" />
+    <Setter Property="Margin" Value="-4,4" />
+    <Setter Property="Height" Value="1" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:SelectSeparator}">
+          <Border Background="{TemplateBinding Background}" Height="1" SnapsToDevicePixels="True" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

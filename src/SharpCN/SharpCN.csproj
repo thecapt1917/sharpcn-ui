@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SharpCN</RootNamespace>
+    <AssemblyName>SharpCN</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Description>SharpCN-UI: Modern shadcn/ui inspired UI component library for C# WPF (.NET 10+) with zero third-party dependencies.</Description>
+    <PackageTags>wpf;ui;shadcn;xaml;dotnet;controls;theming</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

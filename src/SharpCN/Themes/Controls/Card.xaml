@@ -1,0 +1,99 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:converters="clr-namespace:SharpCN.Converters">
+  <converters:NullToVisibilityConverter x:Key="CardNullToVis" />
+
+  <Style TargetType="{x:Type controls:Card}">
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Card}" />
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.CardForeground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Sh.Radius.Lg}" />
+    <Setter Property="Padding" Value="24" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:Card}">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}"
+                  UseLayoutRounding="True"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:CardHeader}">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:CardHeader}">
+          <StackPanel>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+
+              <StackPanel Grid.Column="0">
+                <ContentPresenter Content="{TemplateBinding Title}"
+                                  Visibility="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CardNullToVis}}"
+                                  TextElement.FontFamily="{DynamicResource Sh.Font.Sans}"
+                                  TextElement.FontSize="{DynamicResource Sh.Text.Base}"
+                                  TextElement.FontWeight="SemiBold"
+                                  TextElement.Foreground="{DynamicResource Sh.Brush.CardForeground}" />
+                <ContentPresenter Content="{TemplateBinding Description}"
+                                  Margin="0,4,0,0"
+                                  Visibility="{Binding Description, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CardNullToVis}}"
+                                  TextElement.FontFamily="{DynamicResource Sh.Font.Sans}"
+                                  TextElement.FontSize="{DynamicResource Sh.Text.Sm}"
+                                  TextElement.Foreground="{DynamicResource Sh.Brush.MutedForeground}" />
+              </StackPanel>
+
+              <ContentPresenter Grid.Column="1"
+                                Margin="12,0,0,0"
+                                VerticalAlignment="Top"
+                                Content="{TemplateBinding Action}"
+                                Visibility="{Binding Action, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CardNullToVis}}" />
+            </Grid>
+
+            <ContentPresenter Visibility="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CardNullToVis}}" />
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:CardContent}">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:CardContent}">
+          <ContentPresenter Margin="{TemplateBinding Padding}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:CardFooter}">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:CardFooter}">
+          <ContentPresenter Margin="{TemplateBinding Padding}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,135 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:converters="clr-namespace:SharpCN.Converters"
+                    xmlns:icons="clr-namespace:SharpCN.Icons">
+  <converters:StringNotEmptyToVisibilityConverter x:Key="TagEmptyToVis" Invert="True" />
+  <converters:CornerRadiusClampConverter x:Key="TagFocusRingRadius" Delta="-2.5" />
+
+  <Style TargetType="{x:Type controls:TagInput}">
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Background}" />
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Input}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Sh.Radius.Sm}" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="Padding" Value="8,5" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Sm}" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:TagInput}">
+          <Grid UseLayoutRounding="True" SnapsToDevicePixels="True">
+            <Border x:Name="PART_FocusRing"
+                    Margin="-3"
+                    BorderThickness="3"
+                    BorderBrush="{DynamicResource Sh.Brush.RingFocus}"
+                    CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource TagFocusRingRadius}}"
+                    Opacity="0"
+                    IsHitTestVisible="False" />
+
+            <Border x:Name="PART_Border"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Padding="{TemplateBinding Padding}"
+                    MinHeight="{TemplateBinding MinHeight}"
+                    Cursor="IBeam"
+                    UseLayoutRounding="True"
+                    SnapsToDevicePixels="True">
+              <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ItemsControl ItemsSource="{Binding Tags, RelativeSource={RelativeSource TemplatedParent}}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Background="{DynamicResource Sh.Brush.Secondary}"
+                              BorderBrush="{DynamicResource Sh.Brush.Border}"
+                              BorderThickness="1"
+                              CornerRadius="{DynamicResource Sh.Radius.Sm}"
+                              Padding="8,2,4,2"
+                              Margin="0,2,6,2">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding}"
+                                     FontSize="{DynamicResource Sh.Text.Xs}"
+                                     FontWeight="Medium"
+                                     Foreground="{DynamicResource Sh.Brush.SecondaryForeground}"
+                                     VerticalAlignment="Center" />
+                          <Button Command="{x:Static controls:TagInput.RemoveTagCommand}"
+                                  CommandParameter="{Binding}"
+                                  Width="16"
+                                  Height="16"
+                                  Margin="4,0,0,0"
+                                  Cursor="Hand"
+                                  Focusable="False"
+                                  IsTabStop="False">
+                            <Button.Template>
+                              <ControlTemplate TargetType="Button">
+                                <Border x:Name="ChipCloseBd" Background="Transparent" CornerRadius="{DynamicResource Sh.Radius.Full}">
+                                  <icons:Icon Kind="X" Size="10" Foreground="{DynamicResource Sh.Brush.MutedForeground}" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                  <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="ChipCloseBd" Property="Background" Value="{DynamicResource Sh.Brush.Accent}" />
+                                  </Trigger>
+                                </ControlTemplate.Triggers>
+                              </ControlTemplate>
+                            </Button.Template>
+                          </Button>
+                        </StackPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Inline Text Input -->
+                <Grid MinWidth="90" VerticalAlignment="Center" Margin="2,2,0,2">
+                  <TextBlock Text="{TemplateBinding Placeholder}"
+                             Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                             FontFamily="{TemplateBinding FontFamily}"
+                             FontSize="{TemplateBinding FontSize}"
+                             VerticalAlignment="Center"
+                             IsHitTestVisible="False"
+                             Visibility="{Binding Text, ElementName=PART_InputBox, Converter={StaticResource TagEmptyToVis}}" />
+                  <TextBox x:Name="PART_InputBox"
+                           Background="Transparent"
+                           BorderThickness="0"
+                           Padding="0"
+                           Foreground="{TemplateBinding Foreground}"
+                           CaretBrush="{TemplateBinding Foreground}"
+                           SelectionBrush="{DynamicResource Sh.Brush.Primary}"
+                           SelectionTextBrush="{DynamicResource Sh.Brush.PrimaryForeground}"
+                           FontFamily="{TemplateBinding FontFamily}"
+                           FontSize="{TemplateBinding FontSize}"
+                           VerticalContentAlignment="Center"
+                           FocusVisualStyle="{x:Null}" />
+                </Grid>
+              </WrapPanel>
+            </Border>
+          </Grid>
+
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+              <Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Sh.Brush.Ring}" />
+              <Setter TargetName="PART_FocusRing" Property="Opacity" Value="1" />
+            </Trigger>
+            <Trigger Property="IsInvalid" Value="True">
+              <Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Sh.Brush.Destructive}" />
+              <Setter TargetName="PART_FocusRing" Property="BorderBrush" Value="{DynamicResource Sh.Brush.Destructive}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

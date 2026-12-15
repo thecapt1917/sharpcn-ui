@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:converters="clr-namespace:SharpCN.Converters"
+                    xmlns:icons="clr-namespace:SharpCN.Icons"
+                    xmlns:primitives="clr-namespace:SharpCN.Primitives">
+  <converters:BooleanToVisibilityConverter x:Key="AccBoolToVis" />
+
+  <Style TargetType="{x:Type controls:Accordion}">
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:Accordion}">
+          <ItemsPresenter />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:AccordionItem}">
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Border}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Sm}" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:AccordionItem}">
+          <Border BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="0,0,0,1"
+                  SnapsToDevicePixels="True">
+            <StackPanel>
+              <Button x:Name="PART_HeaderButton"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      Padding="0,14"
+                      HorizontalContentAlignment="Stretch"
+                      Cursor="Hand"
+                      FocusVisualStyle="{DynamicResource Sh.FocusVisual.Default}"
+                      primitives:FocusRingHelper.CornerRadius="{DynamicResource Sh.Radius.Xs}">
+                <Button.Template>
+                  <ControlTemplate TargetType="Button">
+                    <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ContentPresenter x:Name="HeaderText"
+                                          Grid.Column="0"
+                                          Content="{Binding Header, RelativeSource={RelativeSource AncestorType={x:Type controls:AccordionItem}}}"
+                                          VerticalAlignment="Center"
+                                          TextElement.FontWeight="Medium"
+                                          TextElement.FontSize="{DynamicResource Sh.Text.Sm}"
+                                          TextElement.Foreground="{DynamicResource Sh.Brush.Foreground}" />
+                        <icons:Icon x:Name="Chevron"
+                                    Grid.Column="1"
+                                    Kind="ChevronDown"
+                                    Size="15"
+                                    Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                                    VerticalAlignment="Center"
+                                    Margin="12,0,0,0" />
+                      </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <DataTrigger Binding="{Binding IsExpanded, RelativeSource={RelativeSource AncestorType={x:Type controls:AccordionItem}}}" Value="True">
+                        <Setter TargetName="Chevron" Property="Kind" Value="ChevronUp" />
+                      </DataTrigger>
+                      <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="HeaderText" Property="TextBlock.TextDecorations" Value="Underline" />
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Button.Template>
+              </Button>
+
+              <ContentPresenter x:Name="PART_Content"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Margin="0,0,0,14"
+                                TextElement.Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                                TextElement.FontSize="{DynamicResource Sh.Text.Sm}"
+                                Visibility="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource AccBoolToVis}}" />
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

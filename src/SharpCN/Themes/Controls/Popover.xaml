@@ -1,0 +1,48 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:primitives="clr-namespace:SharpCN.Primitives">
+  <Style TargetType="{x:Type controls:Popover}">
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Popover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.PopoverForeground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:Popover}">
+          <Grid>
+            <ContentPresenter x:Name="PART_TriggerHost" Content="{TemplateBinding Trigger}" />
+
+            <primitives:SharpPopup x:Name="PART_Popup"
+                                   IsOpen="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                   PlacementTarget="{Binding ElementName=PART_TriggerHost}"
+                                   PlacementMode="{TemplateBinding Placement}"
+                                   SideOffset="{TemplateBinding SideOffset}"
+                                   AlignOffset="{TemplateBinding AlignOffset}">
+              <Grid Margin="6" Width="{TemplateBinding PopoverWidth}">
+                <Border Background="{TemplateBinding Background}"
+                        CornerRadius="{DynamicResource Sh.Radius.Md}"
+                        Effect="{DynamicResource Sh.Shadow.Md}"
+                        IsHitTestVisible="False" />
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{DynamicResource Sh.Radius.Md}"
+                        Padding="{TemplateBinding Padding}"
+                        UseLayoutRounding="True"
+                        SnapsToDevicePixels="True">
+                  <ContentPresenter Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    TextElement.Foreground="{TemplateBinding Foreground}" />
+                </Border>
+              </Grid>
+            </primitives:SharpPopup>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

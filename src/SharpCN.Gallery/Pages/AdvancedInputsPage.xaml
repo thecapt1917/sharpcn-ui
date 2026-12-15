@@ -1,0 +1,183 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.AdvancedInputsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <TextBlock Text="Command, Combobox, InputOTP &amp; Dates" Style="{StaticResource Sh.Style.Heading2}" Margin="0,0,0,6" />
+    <TextBlock Text="Searchable command palettes (also available globally via Ctrl+K), autocomplete comboboxes, segmented OTP inputs, custom Calendar, and DatePicker."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- Command Palette + Combobox -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Command Palette"
+                         Description="Live filtering, grouped actions, keyboard Up/Down/Enter, and Ctrl+K modal CommandDialog."
+                         Margin="0,0,0,14" />
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Command x:Name="InlineCommand" ItemSelected="OnInlineCommandSelected">
+                <sh:CommandGroup Header="Suggestions">
+                  <sh:CommandItem Label="Calendar" Keywords="date schedule" IconKind="Calendar" Shortcut="Ctrl+1" />
+                  <sh:CommandItem Label="Search Icons" Keywords="lucide svg" IconKind="Sparkles" Shortcut="Ctrl+2" />
+                  <sh:CommandItem Label="Theme Customizer" Keywords="color palette dark" IconKind="Palette" Shortcut="Ctrl+T" />
+                </sh:CommandGroup>
+                <sh:CommandSeparator />
+                <sh:CommandGroup Header="Settings">
+                  <sh:CommandItem Label="Preferences" Keywords="config options" IconKind="Settings" Shortcut="Ctrl+," />
+                  <sh:CommandItem Label="Keyboard Shortcuts" Keywords="keys hotkeys" IconKind="Terminal" Shortcut="Ctrl+K" />
+                </sh:CommandGroup>
+              </sh:Command>
+
+              <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                <sh:Button Variant="Outline" Size="Sm" Content="Open CommandDialog (Ctrl+K)" Click="OnOpenCommandDialogClick" Margin="0,0,12,0" />
+                <TextBlock x:Name="CommandStatusText"
+                           Text="Select a command..."
+                           Style="{StaticResource Sh.Style.Muted}"
+                           FontSize="12"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <StackPanel Grid.Column="2">
+        <sh:Card Margin="0,0,0,20">
+          <StackPanel>
+            <sh:CardHeader Title="Combobox"
+                           Description="Searchable single-select and multi-select dropdowns."
+                           Margin="0,0,0,14" />
+            <sh:CardContent>
+              <StackPanel>
+                <sh:Label Content="Framework (Single Select)" Margin="0,0,0,6" />
+                <sh:Combobox x:Name="SingleCombobox"
+                             Placeholder="Select framework..."
+                             SearchPlaceholder="Search framework..."
+                             SelectedValue="wpf"
+                             SelectionChanged="OnComboboxChanged"
+                             Margin="0,0,0,14">
+                  <sh:ComboboxItem Content="WPF (.NET 10)" Value="wpf" />
+                  <sh:ComboboxItem Content="WinUI 3" Value="winui" />
+                  <sh:ComboboxItem Content="Avalonia UI" Value="avalonia" />
+                  <sh:ComboboxItem Content="MAUI Desktop" Value="maui" />
+                  <sh:ComboboxItem Content="Blazor Hybrid" Value="blazor" />
+                </sh:Combobox>
+
+                <sh:Label Content="Tags (Multiple Select)" Margin="0,0,0,6" />
+                <sh:Combobox x:Name="MultiCombobox"
+                             SelectionMode="Multiple"
+                             Placeholder="Pick one or more tags..."
+                             SearchPlaceholder="Filter tags..."
+                             SelectionChanged="OnComboboxChanged">
+                  <sh:ComboboxItem Content="Zero Dependencies" Value="zero-dep" IsSelected="True" />
+                  <sh:ComboboxItem Content="OKLCH Themes" Value="oklch" IsSelected="True" />
+                  <sh:ComboboxItem Content="High DPI" Value="hidpi" />
+                  <sh:ComboboxItem Content="Accessible" Value="a11y" />
+                </sh:Combobox>
+
+                <TextBlock x:Name="ComboboxStatusText"
+                           Text="Selected: wpf · Tags: zero-dep, oklch"
+                           Style="{StaticResource Sh.Style.Muted}"
+                           FontSize="12"
+                           Margin="0,10,0,0" />
+              </StackPanel>
+            </sh:CardContent>
+          </StackPanel>
+        </sh:Card>
+
+        <sh:Card>
+          <StackPanel>
+            <sh:CardHeader Title="InputOTP"
+                           Description="Per-slot verification input with auto-advance, backspace, and paste support."
+                           Margin="0,0,0,14" />
+            <sh:CardContent>
+              <StackPanel>
+                <sh:InputOTP x:Name="DemoOtp"
+                             MaxLength="6"
+                             GroupSize="3"
+                             DigitsOnly="True"
+                             Completed="OnOtpCompleted" />
+                <TextBlock x:Name="OtpStatusText"
+                           Text="Type or paste a 6-digit code (e.g. 482910)."
+                           Style="{StaticResource Sh.Style.Muted}"
+                           FontSize="12"
+                           Margin="0,10,0,0" />
+              </StackPanel>
+            </sh:CardContent>
+          </StackPanel>
+        </sh:Card>
+      </StackPanel>
+    </Grid>
+
+    <!-- Calendar & DatePicker -->
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Calendar (Range Mode)"
+                         Description="Built from scratch for WPF with Single, Multiple, and Range modes."
+                         Margin="0,0,0,14" />
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Calendar x:Name="RangeCalendar"
+                           SelectionMode="Range"
+                           SelectionChanged="OnCalendarChanged" />
+              <TextBlock x:Name="CalendarStatusText"
+                         Text="Click two dates to select a range."
+                         Style="{StaticResource Sh.Style.Muted}"
+                         FontSize="12"
+                         Margin="0,10,0,0" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="DatePicker"
+                         Description="Popover date picker with single/range modes and quick presets."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Label Content="Single Date (with Presets)" Margin="0,0,0,6" />
+              <sh:DatePicker x:Name="SingleDatePicker"
+                             Placeholder="Pick a release date"
+                             ShowPresets="True"
+                             DateChanged="OnDatePickerChanged"
+                             HorizontalAlignment="Left"
+                             Margin="0,0,0,18" />
+
+              <sh:Label Content="Date Range" Margin="0,0,0,6" />
+              <sh:DatePicker x:Name="RangeDatePicker"
+                             SelectionMode="Range"
+                             Placeholder="Pick sprint window"
+                             ShowPresets="True"
+                             MinWidth="290"
+                             DateChanged="OnDatePickerChanged"
+                             HorizontalAlignment="Left" />
+
+              <TextBlock x:Name="DatePickerStatusText"
+                         Text="Choose a date or preset from either picker."
+                         Style="{StaticResource Sh.Style.Muted}"
+                         FontSize="12"
+                         Margin="0,14,0,0" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,147 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.OverlaysPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+      <TextBlock Text="Dialog, AlertDialog, Sheet, Drawer &amp; Toast" Style="{StaticResource Sh.Style.Heading2}" />
+      <sh:Badge Variant="Secondary" Content="Batch 2A" Margin="12,0,0,0" />
+    </StackPanel>
+    <TextBlock Text="In-window modal overlays on OverlayHost with focus trapping, 4-side sheets, drag-to-dismiss drawers, and Sonner toasts."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- Dialog & AlertDialog -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Dialog"
+                         Description="Declarative XAML and imperative ShowAsync dialogs hosted in OverlayHost."
+                         Margin="0,0,0,16">
+            <sh:CardHeader.Action>
+              <sh:Badge x:Name="DialogStatusBadge" Variant="Outline" Content="Ready" />
+            </sh:CardHeader.Action>
+          </sh:CardHeader>
+          <sh:CardContent>
+            <StackPanel>
+              <WrapPanel>
+                <sh:Button Variant="Default" Content="Open Profile Dialog" Margin="0,0,10,8" Click="OnOpenDeclarativeDialogClick" />
+                <sh:Button Variant="Outline" Content="Imperative ShowAsync" Margin="0,0,10,8" Click="OnOpenImperativeDialogClick" />
+              </WrapPanel>
+
+              <!-- Declarative XAML Dialog -->
+              <sh:Dialog x:Name="ProfileDialog"
+                         Title="Edit profile"
+                         Description="Make changes to your workspace profile here. Click save when you're done."
+                         DialogWidth="440">
+                <StackPanel>
+                  <sh:Label Content="Display Name" Margin="0,0,0,6" />
+                  <sh:Input x:Name="DialogNameInput" Text="Andi Pratama" Margin="0,0,0,12" />
+                  <sh:Label Content="Handle" Margin="0,0,0,6" />
+                  <sh:Input Text="@andipratama" />
+                </StackPanel>
+                <sh:Dialog.Footer>
+                  <StackPanel Orientation="Horizontal">
+                    <sh:Button Variant="Outline" Content="Cancel" Margin="0,0,8,0" Click="OnCancelProfileDialogClick" />
+                    <sh:Button Variant="Default" Content="Save changes" Click="OnSaveProfileDialogClick" />
+                  </StackPanel>
+                </sh:Dialog.Footer>
+              </sh:Dialog>
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="AlertDialog"
+                         Description="Critical confirmation with backdrop click locked by default."
+                         Margin="0,0,0,16">
+            <sh:CardHeader.Action>
+              <sh:Badge x:Name="AlertResultBadge" Variant="Outline" Content="No action yet" />
+            </sh:CardHeader.Action>
+          </sh:CardHeader>
+          <sh:CardContent>
+            <WrapPanel>
+              <sh:Button Variant="Outline" Content="Confirm Action" Margin="0,0,10,8" Click="OnConfirmAlertClick" />
+              <sh:Button Variant="Destructive" Content="Delete Project" Margin="0,0,10,8" Click="OnDestructiveAlertClick" />
+            </WrapPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- Sheet & Drawer -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Sheet (4 Sides)"
+                         Description="Slide-over panel anchored to Top, Right, Bottom, or Left."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <WrapPanel>
+              <sh:Button Variant="Outline" Content="Right" Margin="0,0,8,8" Click="OnOpenSheetRightClick" />
+              <sh:Button Variant="Outline" Content="Left" Margin="0,0,8,8" Click="OnOpenSheetLeftClick" />
+              <sh:Button Variant="Outline" Content="Top" Margin="0,0,8,8" Click="OnOpenSheetTopClick" />
+              <sh:Button Variant="Outline" Content="Bottom" Margin="0,0,8,8" Click="OnOpenSheetBottomClick" />
+            </WrapPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="Drawer (Drag-to-Dismiss)"
+                         Description="Grab the top grip bar and drag downward past 80px to dismiss."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <sh:Button Variant="Default" Content="Open Bottom Drawer" Click="OnOpenDrawerClick" />
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- Sonner Toast -->
+    <sh:Card>
+      <StackPanel>
+        <sh:CardHeader Title="Toast (Sonner)"
+                       Description="Stacked notifications with pause-on-hover, semantic variants, and action buttons."
+                       Margin="0,0,0,16">
+          <sh:CardHeader.Action>
+            <sh:Select x:Name="ToastPositionSelect" Width="160" SelectionChanged="OnToastPositionChanged">
+              <sh:SelectItem Value="BottomRight" Content="Bottom Right" />
+              <sh:SelectItem Value="BottomLeft" Content="Bottom Left" />
+              <sh:SelectItem Value="BottomCenter" Content="Bottom Center" />
+              <sh:SelectItem Value="TopRight" Content="Top Right" />
+              <sh:SelectItem Value="TopLeft" Content="Top Left" />
+              <sh:SelectItem Value="TopCenter" Content="Top Center" />
+            </sh:Select>
+          </sh:CardHeader.Action>
+        </sh:CardHeader>
+        <sh:CardContent>
+          <WrapPanel>
+            <sh:Button Variant="Outline" Content="Default" Margin="0,0,8,8" Click="OnToastDefaultClick" />
+            <sh:Button Variant="Outline" Content="Success" Margin="0,0,8,8" Click="OnToastSuccessClick" />
+            <sh:Button Variant="Outline" Content="Info" Margin="0,0,8,8" Click="OnToastInfoClick" />
+            <sh:Button Variant="Outline" Content="Warning" Margin="0,0,8,8" Click="OnToastWarningClick" />
+            <sh:Button Variant="Destructive" Content="Error" Margin="0,0,8,8" Click="OnToastErrorClick" />
+            <sh:Button Variant="Default" Content="With Action (Undo)" Margin="0,0,8,8" Click="OnToastActionClick" />
+            <sh:Button Variant="Ghost" Content="Dismiss All" Margin="0,0,8,8" Click="OnToastDismissAllClick" />
+          </WrapPanel>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+  </StackPanel>
+</UserControl>

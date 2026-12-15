@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SharpCN.Icons</RootNamespace>
+    <AssemblyName>SharpCN.Icons</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Optional expanded Lucide vector icon pack for SharpCN-UI WPF with zero third-party dependencies.</Description>
+    <PackageTags>wpf;ui;shadcn;lucide;icons;xaml;dotnet</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SharpCN\SharpCN.csproj" />
+  </ItemGroup>
+</Project>

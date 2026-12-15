@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:converters="clr-namespace:SharpCN.Converters"
+                    xmlns:primitives="clr-namespace:SharpCN.Primitives">
+  <converters:BooleanToVisibilityConverter x:Key="AvatarBoolToVis" />
+  <converters:BooleanToVisibilityConverter x:Key="AvatarInvBoolToVis" Invert="True" />
+
+  <Style TargetType="{x:Type controls:Avatar}">
+    <Setter Property="Width" Value="{Binding Diameter, RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Height" Value="{Binding Diameter, RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Muted}" />
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.MutedForeground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Sm}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:Avatar}">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{Binding ResolvedCornerRadius, RelativeSource={RelativeSource TemplatedParent}}"
+                  primitives:RoundedClipHelper.ClipToRoundedCorners="True"
+                  UseLayoutRounding="True"
+                  SnapsToDevicePixels="True">
+            <Grid>
+              <ContentPresenter Content="{TemplateBinding Fallback}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Visibility="{Binding IsImageLoaded, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource AvatarInvBoolToVis}}" />
+
+              <Image x:Name="PART_Image"
+                     Source="{TemplateBinding Source}"
+                     Stretch="UniformToFill"
+                     RenderOptions.BitmapScalingMode="HighQuality"
+                     Visibility="{Binding IsImageLoaded, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource AvatarBoolToVis}}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

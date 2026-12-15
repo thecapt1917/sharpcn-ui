@@ -1,0 +1,221 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:icons="clr-namespace:SharpCN.Icons"
+                    xmlns:primitives="clr-namespace:SharpCN.Primitives">
+  <Style TargetType="{x:Type controls:Button}">
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Primary}" />
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.PrimaryForeground}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Sh.Radius.Sm}" />
+    <Setter Property="Padding" Value="{DynamicResource Sh.Density.ButtonPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Sh.Density.ControlHeight}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Sm}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="FocusVisualStyle" Value="{DynamicResource Sh.FocusVisual.Default}" />
+    <Setter Property="primitives:FocusRingHelper.CornerRadius" Value="{Binding CornerRadius, RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:Button}">
+          <Border x:Name="PART_Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  RenderTransformOrigin="0.5,0.5"
+                  UseLayoutRounding="True"
+                  SnapsToDevicePixels="True">
+            <Grid>
+              <Border x:Name="PART_HoverOverlay"
+                      Background="{DynamicResource Sh.Brush.PrimaryHover}"
+                      CornerRadius="{TemplateBinding CornerRadius}"
+                      Opacity="0"
+                      IsHitTestVisible="False" />
+              <StackPanel Orientation="Horizontal"
+                          Margin="{TemplateBinding Padding}"
+                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                <icons:Icon x:Name="PART_Spinner"
+                            Kind="Loader2"
+                            Size="14"
+                            IsSpinning="True"
+                            Foreground="{TemplateBinding Foreground}"
+                            Margin="0,0,6,0"
+                            Visibility="Collapsed" />
+                <ContentPresenter x:Name="PART_Content"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  RecognizesAccessKey="True" />
+              </StackPanel>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <!-- Loading state -->
+            <Trigger Property="IsLoading" Value="True">
+              <Setter TargetName="PART_Spinner" Property="Visibility" Value="Visible" />
+              <Setter TargetName="PART_Border" Property="Opacity" Value="0.8" />
+              <Setter Property="IsHitTestVisible" Value="False" />
+              <Setter Property="Cursor" Value="Wait" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsLoading" Value="True" />
+                <Condition Property="Size" Value="Icon" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="PART_Spinner" Property="Margin" Value="0" />
+              <Setter TargetName="PART_Content" Property="Visibility" Value="Collapsed" />
+            </MultiTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsLoading" Value="True" />
+                <Condition Property="Size" Value="IconSm" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="PART_Spinner" Property="Margin" Value="0" />
+              <Setter TargetName="PART_Content" Property="Visibility" Value="Collapsed" />
+            </MultiTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsLoading" Value="True" />
+                <Condition Property="Size" Value="IconLg" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="PART_Spinner" Property="Margin" Value="0" />
+              <Setter TargetName="PART_Content" Property="Visibility" Value="Collapsed" />
+            </MultiTrigger>
+
+            <!-- Disabled state -->
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
+
+            <!-- Variant hover overlay brushes & smooth GPU opacity transition -->
+            <Trigger Property="Variant" Value="Destructive">
+              <Setter TargetName="PART_HoverOverlay" Property="Background" Value="{DynamicResource Sh.Brush.DestructiveHover}" />
+            </Trigger>
+            <Trigger Property="Variant" Value="Outline">
+              <Setter TargetName="PART_HoverOverlay" Property="Background" Value="{DynamicResource Sh.Brush.Accent}" />
+            </Trigger>
+            <Trigger Property="Variant" Value="Secondary">
+              <Setter TargetName="PART_HoverOverlay" Property="Background" Value="{DynamicResource Sh.Brush.SecondaryHover}" />
+            </Trigger>
+            <Trigger Property="Variant" Value="Ghost">
+              <Setter TargetName="PART_HoverOverlay" Property="Background" Value="{DynamicResource Sh.Brush.Accent}" />
+            </Trigger>
+            <Trigger Property="Variant" Value="Link">
+              <Setter TargetName="PART_HoverOverlay" Property="Background" Value="Transparent" />
+            </Trigger>
+
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="PART_HoverOverlay" Property="primitives:MotionHelper.IsHoverActive" Value="True" />
+              <Setter Property="Panel.ZIndex" Value="1" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Variant" Value="Outline" />
+                <Condition Property="IsMouseOver" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.AccentForeground}" />
+            </MultiTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Variant" Value="Ghost" />
+                <Condition Property="IsMouseOver" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.AccentForeground}" />
+            </MultiTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Variant" Value="Link" />
+                <Condition Property="IsMouseOver" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="PART_Content" Property="TextBlock.TextDecorations" Value="Underline" />
+            </MultiTrigger>
+
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="PART_Border" Property="primitives:MotionHelper.IsPressedTranslateActive" Value="True" />
+            </Trigger>
+
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter Property="Panel.ZIndex" Value="2" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+
+    <Style.Triggers>
+      <!-- Variant base colors -->
+      <Trigger Property="Variant" Value="Destructive">
+        <Setter Property="Background" Value="{DynamicResource Sh.Brush.Destructive}" />
+        <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.DestructiveForeground}" />
+        <Setter Property="BorderThickness" Value="0" />
+      </Trigger>
+      <Trigger Property="Variant" Value="Outline">
+        <Setter Property="Background" Value="{DynamicResource Sh.Brush.Background}" />
+        <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Input}" />
+        <Setter Property="BorderThickness" Value="1" />
+      </Trigger>
+      <Trigger Property="Variant" Value="Secondary">
+        <Setter Property="Background" Value="{DynamicResource Sh.Brush.Secondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.SecondaryForeground}" />
+        <Setter Property="BorderThickness" Value="0" />
+      </Trigger>
+      <Trigger Property="Variant" Value="Ghost">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+        <Setter Property="BorderThickness" Value="0" />
+      </Trigger>
+      <Trigger Property="Variant" Value="Link">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Primary}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="4,2" />
+      </Trigger>
+
+      <!-- Size presets -->
+      <Trigger Property="Size" Value="Xs">
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Xs}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource Sh.Radius.Xs}" />
+      </Trigger>
+      <Trigger Property="Size" Value="Sm">
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CornerRadius" Value="{DynamicResource Sh.Radius.Sm}" />
+      </Trigger>
+      <Trigger Property="Size" Value="Lg">
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Padding" Value="24,10" />
+        <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Sm}" />
+      </Trigger>
+      <Trigger Property="Size" Value="Icon">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Padding" Value="0" />
+      </Trigger>
+      <Trigger Property="Size" Value="IconSm">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="{DynamicResource Sh.Radius.Sm}" />
+      </Trigger>
+      <Trigger Property="Size" Value="IconLg">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Padding" Value="0" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

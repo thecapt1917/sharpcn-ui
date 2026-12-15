@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <Authors>thecapt1917</Authors>
+    <Company>SharpCN-UI</Company>
+    <Product>SharpCN-UI</Product>
+    <Copyright>Copyright (c) 2026 thecapt1917</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/thecapt1917/sharpcn-ui</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/thecapt1917/sharpcn-ui.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

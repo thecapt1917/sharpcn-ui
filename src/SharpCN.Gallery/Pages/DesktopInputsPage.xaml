@@ -1,0 +1,96 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.DesktopInputsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel MaxWidth="920">
+    <TextBlock Text="Desktop Specialist Inputs" Style="{DynamicResource Sh.Style.Heading2}" />
+    <TextBlock Text="NumberBox, TimePicker, FileDropZone, TagInput, ShortcutInput, ColorPicker, and Input Caps Lock badge."
+               Style="{DynamicResource Sh.Style.Muted}"
+               Margin="0,6,0,24" />
+
+    <!-- NumberBox, TimePicker & ColorPicker -->
+    <sh:Card Padding="20" Margin="0,0,0,20">
+      <StackPanel>
+        <TextBlock Text="NumberBox, TimePicker &amp; ColorPicker" FontWeight="SemiBold" FontSize="15" />
+        <TextBlock Text="Use keyboard Up/Down, Shift+Up/Down, mouse wheel, or interactive popups."
+                   Style="{DynamicResource Sh.Style.Muted}"
+                   Margin="0,4,0,14" />
+
+        <WrapPanel>
+          <StackPanel Width="180" Margin="0,0,16,12">
+            <sh:Label Content="Font Size (px)" Margin="0,0,0,6" />
+            <sh:NumberBox Value="14" Minimum="8" Maximum="72" Step="1" LargeStep="4" Suffix="px" />
+          </StackPanel>
+
+          <StackPanel Width="190" Margin="0,0,16,12">
+            <sh:Label Content="Price (USD)" Margin="0,0,0,6" />
+            <sh:NumberBox Value="49.99" Minimum="0" Maximum="9999" Step="0.50" LargeStep="10" DecimalPlaces="2" Prefix="$" />
+          </StackPanel>
+
+          <StackPanel Width="170" Margin="0,0,16,12">
+            <sh:Label Content="Schedule (24h)" Margin="0,0,0,6" />
+            <sh:TimePicker x:Name="DemoTime24" Is24Hour="True" MinuteStep="5" />
+          </StackPanel>
+
+          <StackPanel Width="170" Margin="0,0,16,12">
+            <sh:Label Content="Alarm (12h + Sec)" Margin="0,0,0,6" />
+            <sh:TimePicker x:Name="DemoTime12" Is24Hour="False" ShowSeconds="True" />
+          </StackPanel>
+
+          <StackPanel Width="170" Margin="0,0,0,12">
+            <sh:Label Content="Accent Color" Margin="0,0,0,6" />
+            <sh:ColorPicker x:Name="DemoColorPicker" ShowAlpha="True" ShowPresets="True" />
+          </StackPanel>
+        </WrapPanel>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- TagInput, ShortcutInput & Password CapsLock -->
+    <sh:Card Padding="20" Margin="0,0,0,20">
+      <StackPanel>
+        <TextBlock Text="TagInput, ShortcutInput &amp; Password Caps Lock" FontWeight="SemiBold" FontSize="15" />
+        <TextBlock Text="Type comma or Enter to commit tags, click ShortcutInput to record a hotkey, or toggle Caps Lock inside the password field."
+                   Style="{DynamicResource Sh.Style.Muted}"
+                   Margin="0,4,0,14" />
+
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+
+          <StackPanel Grid.Column="0">
+            <sh:Label Content="Project Tags" Margin="0,0,0,6" />
+            <sh:TagInput x:Name="DemoTagInput" Placeholder="Add tag (Enter or comma)..." />
+          </StackPanel>
+
+          <StackPanel Grid.Column="2">
+            <sh:Label Content="Command Palette Hotkey" Margin="0,0,0,6" />
+            <sh:ShortcutInput x:Name="DemoShortcutInput" RequireModifier="True" />
+          </StackPanel>
+        </Grid>
+
+        <StackPanel Margin="0,16,0,0" MaxWidth="360" HorizontalAlignment="Left">
+          <sh:Label Content="Password (with Caps Lock indicator)" Margin="0,0,0,6" />
+          <sh:Input IsPassword="True" ShowCapsLockIndicator="True" Placeholder="Enter password (try Caps Lock)..." />
+        </StackPanel>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- FileDropZone -->
+    <sh:Card Padding="20" Margin="0,0,0,20">
+      <StackPanel>
+        <TextBlock Text="FileDropZone" FontWeight="SemiBold" FontSize="15" />
+        <TextBlock Text="Drag files from Windows Explorer or click the dashed area to open the native file dialog."
+                   Style="{DynamicResource Sh.Style.Muted}"
+                   Margin="0,4,0,14" />
+
+        <sh:FileDropZone x:Name="DemoDropZone"
+                         AcceptExtensions=".png,.jpg,.pdf,.json,.xaml"
+                         MaxFileCount="5"
+                         Description="Max 5 files · PNG, JPG, PDF, JSON, or XAML" />
+      </StackPanel>
+    </sh:Card>
+  </StackPanel>
+</UserControl>

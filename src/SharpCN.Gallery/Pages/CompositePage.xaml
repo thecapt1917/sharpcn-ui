@@ -1,0 +1,169 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.CompositePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+      <TextBlock Text="Select, Tabs, Avatar, Skeleton &amp; ScrollArea" Style="{StaticResource Sh.Style.Heading2}" />
+      <sh:Badge Variant="Secondary" Content="Batch 1C" Margin="12,0,0,0" />
+    </StackPanel>
+    <TextBlock Text="Dropdown select with SharpPopup, pill &amp; underline Tabs, Avatar fallbacks, Skeleton pulse, and ScrollArea."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- Select & Avatar -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Select"
+                         Description="Grouped options, keyboard navigation, typeahead, and checkmark indicator."
+                         Margin="0,0,0,16">
+            <sh:CardHeader.Action>
+              <sh:Badge x:Name="SelectValueBadge" Variant="Outline" Content="Selected: wib" />
+            </sh:CardHeader.Action>
+          </sh:CardHeader>
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Label Content="Timezone" Margin="0,0,0,6" />
+              <sh:Select x:Name="TimezoneSelect"
+                         Placeholder="Select a timezone..."
+                         SelectedValue="wib"
+                         SelectionChanged="OnTimezoneSelectionChanged">
+                <sh:SelectGroup Label="Asia">
+                  <sh:SelectItem Value="wib" Content="Western Indonesia (WIB)" />
+                  <sh:SelectItem Value="wita" Content="Central Indonesia (WITA)" />
+                  <sh:SelectItem Value="wit" Content="Eastern Indonesia (WIT)" />
+                  <sh:SelectItem Value="jst" Content="Japan Standard Time (JST)" />
+                </sh:SelectGroup>
+                <sh:SelectSeparator />
+                <sh:SelectGroup Label="Global">
+                  <sh:SelectItem Value="utc" Content="Coordinated Universal Time (UTC)" />
+                  <sh:SelectItem Value="pst" Content="Pacific Time (Disabled)" IsEnabled="False" />
+                </sh:SelectGroup>
+              </sh:Select>
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="Avatar"
+                         Description="Circle &amp; Rounded shapes with automatic initials fallback."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <sh:Avatar Size="Xs" Fallback="XS" Margin="0,0,12,0" />
+              <sh:Avatar Size="Sm" Fallback="SM" Margin="0,0,12,0" />
+              <sh:Avatar Size="Default" Fallback="CN" Margin="0,0,12,0" />
+              <sh:Avatar Size="Lg" Shape="Rounded" Fallback="SH" Margin="0,0,12,0" />
+              <sh:Avatar Size="Xl" Fallback="UI" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- Tabs -->
+    <sh:Card Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="Tabs"
+                       Description="Default pill list and Line underline variants."
+                       Margin="0,0,0,16" />
+        <sh:CardContent>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="24" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="Default (Pill)" Style="{StaticResource Sh.Style.Muted}" FontSize="12" Margin="0,0,0,8" />
+              <sh:Tabs Variant="Default">
+                <TabItem Header="Account">
+                  <Border Background="{DynamicResource Sh.Brush.Muted}" CornerRadius="{DynamicResource Sh.Radius.Md}" Padding="14">
+                    <TextBlock Text="Make changes to your account details here." FontSize="13" />
+                  </Border>
+                </TabItem>
+                <TabItem Header="Password">
+                  <Border Background="{DynamicResource Sh.Brush.Muted}" CornerRadius="{DynamicResource Sh.Radius.Md}" Padding="14">
+                    <TextBlock Text="Update your password and two-factor settings." FontSize="13" />
+                  </Border>
+                </TabItem>
+                <TabItem Header="Billing" IsEnabled="False">
+                  <TextBlock Text="Disabled tab" />
+                </TabItem>
+              </sh:Tabs>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="Line (Underline)" Style="{StaticResource Sh.Style.Muted}" FontSize="12" Margin="0,0,0,8" />
+              <sh:Tabs Variant="Line">
+                <TabItem Header="Overview">
+                  <TextBlock Text="Clean underline tab indicator for workspace views." FontSize="13" />
+                </TabItem>
+                <TabItem Header="Analytics">
+                  <TextBlock Text="Traffic, retention, and conversion metrics." FontSize="13" />
+                </TabItem>
+                <TabItem Header="Logs">
+                  <TextBlock Text="Recent system events and audit logs." FontSize="13" />
+                </TabItem>
+              </sh:Tabs>
+            </StackPanel>
+          </Grid>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Skeleton & ScrollArea -->
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Skeleton"
+                         Description="Pulse loading placeholders with arbitrary CornerRadius."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <sh:Skeleton Width="48" Height="48" CornerRadius="24" Margin="0,0,14,0" />
+              <StackPanel VerticalAlignment="Center">
+                <sh:Skeleton Width="210" Height="16" Margin="0,0,0,8" />
+                <sh:Skeleton Width="150" Height="14" />
+              </StackPanel>
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="ScrollArea"
+                         Description="Thin auto-fade scrollbar on hover."
+                         Margin="0,0,0,14" />
+          <sh:CardContent>
+            <Border BorderBrush="{DynamicResource Sh.Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource Sh.Radius.Md}"
+                    sh:RoundedClipHelper.ClipToRoundedCorners="True">
+              <sh:ScrollArea Height="130" Padding="12">
+                <StackPanel x:Name="ScrollItemsHost" />
+              </sh:ScrollArea>
+            </Border>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+  </StackPanel>
+</UserControl>

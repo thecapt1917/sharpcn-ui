@@ -1,0 +1,202 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.FloatingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+      <TextBlock Text="Popover, Tooltip, HoverCard &amp; Menus" Style="{StaticResource Sh.Style.Heading2}" />
+      <sh:Badge Variant="Secondary" Content="Batch 2B" Margin="12,0,0,0" />
+    </StackPanel>
+    <TextBlock Text="Interactive popovers, high-contrast tooltips, hover preview cards, dropdown menus with submenus, and right-click context menus."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- Popover, Tooltip & HoverCard -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Popover"
+                         Description="Interactive floating form anchored via SharpPopup."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <sh:Popover Placement="BottomStart" PopoverWidth="280">
+              <sh:Popover.Trigger>
+                <sh:Button Variant="Outline" Content="Open Dimensions Popover" />
+              </sh:Popover.Trigger>
+              <StackPanel>
+                <TextBlock Text="Dimensions" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="Set the dimensions for the layer."
+                           Style="{StaticResource Sh.Style.Muted}"
+                           FontSize="12"
+                           Margin="0,2,0,12" />
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <sh:Label Grid.Column="0" Content="Width" VerticalAlignment="Center" />
+                  <sh:Input Grid.Column="1" Text="100%" MinHeight="32" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <sh:Label Grid.Column="0" Content="Max Width" VerticalAlignment="Center" />
+                  <sh:Input Grid.Column="1" Text="300px" MinHeight="32" />
+                </Grid>
+              </StackPanel>
+            </sh:Popover>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="Tooltip &amp; HoverCard"
+                         Description="Configurable delay tooltips and rich hover preview cards."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <WrapPanel VerticalAlignment="Center">
+              <sh:Tooltip Text="Top-centered SharpCN Tooltip" Placement="TopCenter" DelayMs="150" Margin="0,0,10,8">
+                <sh:Button Variant="Outline" Content="Hover Tooltip (Top)" />
+              </sh:Tooltip>
+
+              <sh:Tooltip Text="Right-aligned Tooltip" Placement="RightCenter" DelayMs="150" Margin="0,0,10,8">
+                <sh:Button Variant="Outline" Content="Hover Tooltip (Right)" />
+              </sh:Tooltip>
+
+              <sh:HoverCard Placement="BottomStart" OpenDelayMs="250" CloseDelayMs="180" Margin="0,0,0,8">
+                <sh:HoverCard.Trigger>
+                  <sh:Button Variant="Link" Content="@sharpcn" />
+                </sh:HoverCard.Trigger>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <sh:Avatar Grid.Column="0" Size="Default" Fallback="SC" Margin="0,0,12,0" VerticalAlignment="Top" />
+                  <StackPanel Grid.Column="1">
+                    <TextBlock Text="@sharpcn" FontWeight="SemiBold" FontSize="14" />
+                    <TextBlock Text="Zero-dependency shadcn/ui component library crafted natively for .NET 10 WPF."
+                               Style="{StaticResource Sh.Style.Muted}"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                      <sh:Icon Kind="Calendar" Size="12" Foreground="{DynamicResource Sh.Brush.MutedForeground}" Margin="0,0,6,0" />
+                      <TextBlock Text="Joined December 2026" Style="{StaticResource Sh.Style.Muted}" FontSize="11" />
+                    </StackPanel>
+                  </StackPanel>
+                </Grid>
+              </sh:HoverCard>
+            </WrapPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- DropdownMenu & ContextMenu -->
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="DropdownMenu"
+                         Description="Icons, shortcuts, nested submenu, checkbox &amp; radio items, and destructive actions."
+                         Margin="0,0,0,16">
+            <sh:CardHeader.Action>
+              <sh:Badge x:Name="MenuActionBadge" Variant="Outline" Content="No action" />
+            </sh:CardHeader.Action>
+          </sh:CardHeader>
+          <sh:CardContent>
+            <sh:DropdownMenu Placement="BottomStart" MinMenuWidth="220">
+              <sh:DropdownMenu.Trigger>
+                <sh:Button Variant="Outline">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Open Menu" Margin="0,0,8,0" />
+                    <sh:Icon Kind="ChevronDown" Size="14" />
+                  </StackPanel>
+                </sh:Button>
+              </sh:DropdownMenu.Trigger>
+
+              <sh:DropdownMenuLabel Content="My Workspace" />
+              <sh:DropdownMenuSeparator />
+              <sh:DropdownMenuItem Header="Settings" IconKind="Settings" Shortcut="Ctrl+," Click="OnMenuItemClick" />
+              <sh:DropdownMenuItem Header="Copy Link" IconKind="Copy" Shortcut="Ctrl+C" Click="OnMenuItemClick" />
+              <sh:DropdownMenuItem Header="Invite Users" IconKind="Plus">
+                <sh:DropdownMenuItem Header="Email Invite" IconKind="ExternalLink" Click="OnMenuItemClick" />
+                <sh:DropdownMenuItem Header="Copy Invite URL" IconKind="Copy" Click="OnMenuItemClick" />
+              </sh:DropdownMenuItem>
+              <sh:DropdownMenuSeparator />
+              <sh:DropdownMenuCheckboxItem Header="Show Status Bar" IsChecked="True" Shortcut="Ctrl+B" />
+              <sh:DropdownMenuCheckboxItem Header="Auto-Save Drafts" IsChecked="False" />
+              <sh:DropdownMenuSeparator />
+              <sh:DropdownMenuLabel Content="Panel Position" />
+              <sh:DropdownMenuRadioGroup SelectedValue="bottom" SelectionChanged="OnPanelPositionChanged">
+                <sh:DropdownMenuRadioItem Header="Top" Value="top" />
+                <sh:DropdownMenuRadioItem Header="Bottom" Value="bottom" />
+                <sh:DropdownMenuRadioItem Header="Right" Value="right" />
+              </sh:DropdownMenuRadioGroup>
+              <sh:DropdownMenuSeparator />
+              <sh:DropdownMenuItem Header="Delete Workspace" IconKind="Trash2" Shortcut="Del" IsDestructive="True" Click="OnMenuItemClick" />
+            </sh:DropdownMenu>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="ContextMenu"
+                         Description="Right-click anywhere inside the dashed surface below."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <Border Height="136"
+                    Background="{DynamicResource Sh.Brush.Muted}"
+                    BorderBrush="{DynamicResource Sh.Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource Sh.Radius.Md}"
+                    Cursor="Hand">
+              <Border.ContextMenu>
+                <sh:ContextMenu>
+                  <sh:ContextMenuLabel Content="Canvas Actions" />
+                  <sh:ContextMenuSeparator />
+                  <sh:ContextMenuItem Header="Back" IconKind="ArrowLeft" Shortcut="Alt+Left" Click="OnContextMenuItemClick" />
+                  <sh:ContextMenuItem Header="Reload" IconKind="RefreshCw" Shortcut="Ctrl+R" Click="OnContextMenuItemClick" />
+                  <sh:ContextMenuItem Header="More Tools" IconKind="Sparkles">
+                    <sh:ContextMenuItem Header="Inspect Tokens" IconKind="Code" Click="OnContextMenuItemClick" />
+                    <sh:ContextMenuItem Header="Copy XAML" IconKind="Copy" Click="OnContextMenuItemClick" />
+                  </sh:ContextMenuItem>
+                  <sh:ContextMenuSeparator />
+                  <sh:ContextMenuItem Header="Show Grid Overlay" IsCheckable="True" IsChecked="True" />
+                  <sh:ContextMenuSeparator />
+                  <sh:ContextMenuItem Header="Clear Selection" IconKind="Trash2" Shortcut="Del" IsDestructive="True" Click="OnContextMenuItemClick" />
+                </sh:ContextMenu>
+              </Border.ContextMenu>
+              <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Right click here"
+                           FontWeight="Medium"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Full visual parity with DropdownMenu"
+                           Style="{StaticResource Sh.Style.Muted}"
+                           FontSize="12"
+                           Margin="0,4,0,0"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+  </StackPanel>
+</UserControl>

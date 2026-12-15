@@ -1,0 +1,118 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.SurfacesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+      <TextBlock Text="Surfaces, Badges &amp; Alerts" Style="{StaticResource Sh.Style.Heading2}" />
+      <sh:Badge Variant="Secondary" Content="Batch 1A" Margin="12,0,0,0" />
+    </StackPanel>
+    <TextBlock Text="Card, Badge, Alert, Separator, Label, and AspectRatio components."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- Badges -->
+    <sh:Card Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="Badge"
+                       Description="Pill status indicators with optional leading and trailing Lucide icons."
+                       Margin="0,0,0,16" />
+        <sh:CardContent>
+          <WrapPanel>
+            <sh:Badge Variant="Default" Content="Default" Margin="0,0,10,8" />
+            <sh:Badge Variant="Secondary" Content="Secondary" Margin="0,0,10,8" />
+            <sh:Badge Variant="Outline" Content="Outline" Margin="0,0,10,8" />
+            <sh:Badge Variant="Destructive" Content="Destructive" Margin="0,0,10,8" />
+            <sh:Badge Variant="Default" LeadingIcon="CheckCircle2" Content="Verified" Margin="0,0,10,8" />
+            <sh:Badge Variant="Outline" TrailingIcon="ArrowRight" Content="Release v1.0" Margin="0,0,10,8" />
+          </WrapPanel>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Alerts -->
+    <sh:Card Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="Alert"
+                       Description="Semantic callouts with automatic variant icons or custom IconKind."
+                       Margin="0,0,0,16" />
+        <sh:CardContent>
+          <StackPanel>
+            <sh:Alert Variant="Default"
+                      Title="Heads up!"
+                      Description="You can paste any shadcn/ui CSS theme directly in the Theme Customizer."
+                      Margin="0,0,0,10" />
+            <sh:Alert Variant="Success"
+                      Title="Deployment succeeded"
+                      Description="All 34 unit tests passed with zero build warnings."
+                      Margin="0,0,0,10" />
+            <sh:Alert Variant="Warning"
+                      Title="Pending review"
+                      Description="Verify Light and Dark contrast before merging."
+                      Margin="0,0,0,10" />
+            <sh:Alert Variant="Destructive"
+                      Title="Connection failed"
+                      Description="Your session expired. Please re-authenticate to continue." />
+          </StackPanel>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Card + Label + Separator + AspectRatio -->
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Card, Label &amp; Separator"
+                         Description="Toggle target state to test Label disabled synchronization."
+                         Margin="0,0,0,14">
+            <sh:CardHeader.Action>
+              <sh:Button Variant="Ghost" Size="Sm" Content="Toggle" Click="OnToggleTargetClick" />
+            </sh:CardHeader.Action>
+          </sh:CardHeader>
+          <sh:Separator Margin="0,0,0,14" />
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Label Content="Project Name" Target="{Binding ElementName=SampleTargetInput}" Margin="0,0,0,6" />
+              <sh:Input x:Name="SampleTargetInput" Text="sharpcn-desktop" Placeholder="Enter project name" />
+            </StackPanel>
+          </sh:CardContent>
+          <sh:CardFooter Margin="0,16,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <sh:Button Variant="Outline" Size="Sm" Content="Cancel" Margin="0,0,8,0" />
+              <sh:Button Variant="Default" Size="Sm" Content="Create" />
+            </StackPanel>
+          </sh:CardFooter>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="AspectRatio (16:9)"
+                         Description="Maintains exact width-to-height ratio inside any responsive container."
+                         Margin="0,0,0,14" />
+          <sh:CardContent>
+            <sh:AspectRatio Ratio="1.77777778">
+              <Border Background="{DynamicResource Sh.Brush.Muted}"
+                      BorderBrush="{DynamicResource Sh.Brush.Border}"
+                      BorderThickness="1"
+                      CornerRadius="{DynamicResource Sh.Radius.Md}">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <sh:Icon Kind="Monitor" Size="24" Foreground="{DynamicResource Sh.Brush.MutedForeground}" />
+                  <TextBlock Text="16 : 9 Viewport"
+                             Style="{StaticResource Sh.Style.Muted}"
+                             Margin="0,8,0,0" />
+                </StackPanel>
+              </Border>
+            </sh:AspectRatio>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,75 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.TypographyPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel MaxWidth="860" HorizontalAlignment="Left">
+    <TextBlock Text="Typography, Radii &amp; Elevation" Style="{StaticResource Sh.Style.Heading2}" />
+    <TextBlock Text="Type scale, dynamic CornerRadius tokens, and theme-adaptive shadows."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,6,0,20" />
+
+    <!-- Type Scale -->
+    <sh:Card Padding="20" Margin="0,0,0,20">
+      <StackPanel>
+        <TextBlock Text="Type Scale" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Sh.Brush.MutedForeground}" Margin="0,0,0,12" />
+        <TextBlock Text="Heading 1 — 30px Bold" Style="{StaticResource Sh.Style.Heading1}" Margin="0,0,0,8" />
+        <TextBlock Text="Heading 2 — 24px SemiBold" Style="{StaticResource Sh.Style.Heading2}" Margin="0,0,0,8" />
+        <TextBlock Text="Heading 3 — 20px SemiBold" Style="{StaticResource Sh.Style.Heading3}" Margin="0,0,0,8" />
+        <TextBlock Text="Heading 4 — 18px SemiBold" Style="{StaticResource Sh.Style.Heading4}" Margin="0,0,0,8" />
+        <TextBlock Text="Body text — 14px Regular. The quick brown fox jumps over the lazy dog." Margin="0,0,0,8" />
+        <TextBlock Text="Muted text — 14px MutedForeground for secondary descriptions." Style="{StaticResource Sh.Style.Muted}" Margin="0,0,0,8" />
+        <Border Background="{DynamicResource Sh.Brush.Muted}" CornerRadius="{DynamicResource Sh.Radius.Xs}" Padding="8,4" HorizontalAlignment="Left">
+          <TextBlock Text="Code — Sh.Font.Mono (12px): ThemeManager.SetMode(SharpThemeMode.Dark);" Style="{StaticResource Sh.Style.Code}" />
+        </Border>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Dynamic Radii -->
+    <sh:Card Padding="20" Margin="0,0,0,20">
+      <StackPanel>
+        <TextBlock Text="Dynamic Radius Scale (live from Theme Customizer)" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Sh.Brush.MutedForeground}" Margin="0,0,0,14" />
+        <WrapPanel>
+          <Border Width="110" Height="64" Margin="0,0,12,12" Background="{DynamicResource Sh.Brush.Muted}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Xs}">
+            <TextBlock Text="Radius.Xs" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+          <Border Width="110" Height="64" Margin="0,0,12,12" Background="{DynamicResource Sh.Brush.Muted}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Sm}">
+            <TextBlock Text="Radius.Sm" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+          <Border Width="110" Height="64" Margin="0,0,12,12" Background="{DynamicResource Sh.Brush.Muted}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Md}">
+            <TextBlock Text="Radius.Md" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+          <Border Width="110" Height="64" Margin="0,0,12,12" Background="{DynamicResource Sh.Brush.Muted}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Lg}">
+            <TextBlock Text="Radius.Lg" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+          <Border Width="110" Height="64" Margin="0,0,12,12" Background="{DynamicResource Sh.Brush.Muted}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Xl}">
+            <TextBlock Text="Radius.Xl" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+          <Border Width="110" Height="64" Margin="0,0,12,12" Background="{DynamicResource Sh.Brush.Muted}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Full}">
+            <TextBlock Text="Radius.Full" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+        </WrapPanel>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Elevation -->
+    <sh:Card Padding="20">
+      <StackPanel>
+        <TextBlock Text="Elevation Shadows" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Sh.Brush.MutedForeground}" Margin="0,0,0,14" />
+        <WrapPanel>
+          <Border Width="150" Height="74" Margin="0,0,16,12" Background="{DynamicResource Sh.Brush.Card}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Md}" Effect="{DynamicResource Sh.Shadow.Xs}">
+            <TextBlock Text="Shadow.Xs" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+          <Border Width="150" Height="74" Margin="0,0,16,12" Background="{DynamicResource Sh.Brush.Card}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Md}" Effect="{DynamicResource Sh.Shadow.Sm}">
+            <TextBlock Text="Shadow.Sm" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+          <Border Width="150" Height="74" Margin="0,0,16,12" Background="{DynamicResource Sh.Brush.Card}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Md}" Effect="{DynamicResource Sh.Shadow.Md}">
+            <TextBlock Text="Shadow.Md" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+          <Border Width="150" Height="74" Margin="0,0,16,12" Background="{DynamicResource Sh.Brush.Card}" BorderBrush="{DynamicResource Sh.Brush.Border}" BorderThickness="1" CornerRadius="{DynamicResource Sh.Radius.Md}" Effect="{DynamicResource Sh.Shadow.Lg}">
+            <TextBlock Text="Shadow.Lg" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+          </Border>
+        </WrapPanel>
+      </StackPanel>
+    </sh:Card>
+  </StackPanel>
+</UserControl>

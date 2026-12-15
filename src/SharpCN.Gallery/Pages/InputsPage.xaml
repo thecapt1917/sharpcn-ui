@@ -1,0 +1,110 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.InputsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+      <TextBlock Text="Input &amp; Textarea" Style="{StaticResource Sh.Style.Heading2}" />
+      <sh:Badge Variant="Secondary" Content="Batch 1B" Margin="12,0,0,0" />
+    </StackPanel>
+    <TextBlock Text="Single-line Input with slots, validation, and password reveal toggle, plus multi-line Textarea with AutoGrow."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- Input Variants -->
+    <sh:Card Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="Input"
+                       Description="Placeholder, LeadingContent/TrailingContent slots, IsPassword mode, and IsInvalid state."
+                       Margin="0,0,0,16">
+          <sh:CardHeader.Action>
+            <sh:Button Variant="Outline" Size="Sm" Click="OnCopySnippetClick">
+              <StackPanel Orientation="Horizontal">
+                <sh:Icon Kind="Copy" Size="13" Margin="0,0,6,0" />
+                <TextBlock x:Name="CopyInputSnippetText" Text="Copy XAML" />
+              </StackPanel>
+            </sh:Button>
+          </sh:CardHeader.Action>
+        </sh:CardHeader>
+        <sh:CardContent>
+          <UniformGrid Columns="2">
+            <StackPanel Margin="0,0,16,14">
+              <sh:Label Content="Email" Target="{Binding ElementName=EmailInput}" Margin="0,0,0,6" />
+              <sh:Input x:Name="EmailInput" Placeholder="name@example.com" />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,14">
+              <sh:Label Content="Search with Leading Icon" Target="{Binding ElementName=SearchInput}" Margin="0,0,0,6" />
+              <sh:Input x:Name="SearchInput" Placeholder="Search components...">
+                <sh:Input.LeadingContent>
+                  <sh:Icon Kind="Search" Size="15" />
+                </sh:Input.LeadingContent>
+              </sh:Input>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,16,14">
+              <sh:Label Content="Password (with Reveal Toggle)" Target="{Binding ElementName=PasswordInput}" Margin="0,0,0,6" />
+              <sh:Input x:Name="PasswordInput"
+                        IsPassword="True"
+                        Placeholder="Enter password"
+                        Text="sharpcn-secret" />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,14">
+              <sh:Label Content="URL with Prefix &amp; Suffix" Target="{Binding ElementName=UrlInput}" Margin="0,0,0,6" />
+              <sh:Input x:Name="UrlInput" Placeholder="myapp">
+                <sh:Input.LeadingContent>
+                  <TextBlock Text="https://" FontSize="12" />
+                </sh:Input.LeadingContent>
+                <sh:Input.TrailingContent>
+                  <TextBlock Text=".sharpcn.dev" FontSize="12" />
+                </sh:Input.TrailingContent>
+              </sh:Input>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,16,0">
+              <sh:Label Content="Invalid State" Target="{Binding ElementName=InvalidInput}" Margin="0,0,0,6" />
+              <sh:Input x:Name="InvalidInput" Text="invalid-email" IsInvalid="True" />
+              <TextBlock Text="Please enter a valid email address."
+                         FontSize="12"
+                         Foreground="{DynamicResource Sh.Brush.Destructive}"
+                         Margin="0,4,0,0" />
+            </StackPanel>
+
+            <StackPanel>
+              <sh:Label Content="Disabled Input" Target="{Binding ElementName=DisabledInput}" Margin="0,0,0,6" />
+              <sh:Input x:Name="DisabledInput" Text="Read-only workspace" IsEnabled="False" />
+            </StackPanel>
+          </UniformGrid>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Textarea -->
+    <sh:Card>
+      <StackPanel>
+        <sh:CardHeader Title="Textarea"
+                       Description="Multi-line text input with Placeholder, IsInvalid, and optional AutoGrow."
+                       Margin="0,0,0,16" />
+        <sh:CardContent>
+          <UniformGrid Columns="2">
+            <StackPanel Margin="0,0,16,0">
+              <sh:Label Content="Bio (AutoGrow up to 160px)" Target="{Binding ElementName=BioTextarea}" Margin="0,0,0,6" />
+              <sh:Textarea x:Name="BioTextarea"
+                           AutoGrow="True"
+                           MaxHeight="160"
+                           Placeholder="Tell us a little bit about yourself..." />
+            </StackPanel>
+
+            <StackPanel>
+              <sh:Label Content="Invalid Notes" Target="{Binding ElementName=InvalidTextarea}" Margin="0,0,0,6" />
+              <sh:Textarea x:Name="InvalidTextarea"
+                           IsInvalid="True"
+                           Placeholder="Required release notes..." />
+            </StackPanel>
+          </UniformGrid>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+  </StackPanel>
+</UserControl>

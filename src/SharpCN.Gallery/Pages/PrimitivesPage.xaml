@@ -1,0 +1,86 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.PrimitivesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel MaxWidth="880" HorizontalAlignment="Left">
+    <TextBlock Text="OverlayHost, SharpPopup &amp; Focus Ring" Style="{StaticResource Sh.Style.Heading2}" />
+    <TextBlock Text="Interactive testbed for foundation overlay, popup, and focus ring primitives."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,6,0,20" />
+
+    <!-- OverlayHost Tests -->
+    <sh:Card Padding="20" Margin="0,0,0,20">
+      <StackPanel>
+        <TextBlock Text="OverlayHost (In-Window Modal Stack)" FontSize="15" FontWeight="SemiBold" />
+        <TextBlock Text="Supports nested modals, Escape dismissal, backdrop click control, and Tab focus trapping."
+                   Style="{StaticResource Sh.Style.Muted}"
+                   FontSize="12"
+                   Margin="0,4,0,14" />
+        <WrapPanel>
+          <sh:Button Variant="Default" Content="FadeScale Modal" Margin="0,0,10,8" Click="OnOpenFadeModalClick" />
+          <sh:Button Variant="Outline" Content="Nested Stack Modal" Margin="0,0,10,8" Click="OnOpenNestedModalClick" />
+          <sh:Button Variant="Outline" Content="Right Sheet (SlideRight)" Margin="0,0,10,8" Click="OnOpenRightSheetClick" />
+          <sh:Button Variant="Outline" Content="Locked Alert (No Backdrop Dismiss)" Margin="0,0,10,8" Click="OnOpenLockedAlertClick" />
+        </WrapPanel>
+        <TextBlock x:Name="OverlayResultText" Style="{StaticResource Sh.Style.Muted}" FontSize="12" Margin="0,8,0,0" />
+      </StackPanel>
+    </sh:Card>
+
+    <!-- SharpPopup Tests -->
+    <sh:Card Padding="20" Margin="0,0,0,20">
+      <StackPanel>
+        <TextBlock Text="SharpPopup (12 Placements &amp; Auto-Flip)" FontSize="15" FontWeight="SemiBold" />
+        <TextBlock Text="Select a placement mode and open the popup. Move the window near a screen edge to verify work-area collision flipping."
+                   Style="{StaticResource Sh.Style.Muted}"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Margin="0,4,0,14" />
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+          <sh:Select x:Name="PlacementCombo" Width="180" Margin="0,0,12,0" SelectionChanged="OnPlacementChanged" />
+          <sh:Button x:Name="PopupAnchorButton" Variant="Default" Content="Toggle SharpPopup" Click="OnTogglePopupClick" />
+        </StackPanel>
+
+        <sh:SharpPopup x:Name="DemoPopup"
+                       PlacementTarget="{Binding ElementName=PopupAnchorButton}"
+                       PlacementMode="BottomStart"
+                       SideOffset="6">
+          <Border Background="{DynamicResource Sh.Brush.Popover}"
+                  BorderBrush="{DynamicResource Sh.Brush.Border}"
+                  BorderThickness="1"
+                  CornerRadius="{DynamicResource Sh.Radius.Md}"
+                  Effect="{DynamicResource Sh.Shadow.Md}"
+                  Padding="14"
+                  Width="240"
+                  Margin="6">
+            <StackPanel>
+              <TextBlock Text="SharpPopup Content" FontWeight="SemiBold" FontSize="13" />
+              <TextBlock Text="DPI-aware placement with work-area collision flip and light-dismiss."
+                         Style="{StaticResource Sh.Style.Muted}"
+                         FontSize="12"
+                         TextWrapping="Wrap"
+                         Margin="0,4,0,0" />
+            </StackPanel>
+          </Border>
+        </sh:SharpPopup>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Keyboard Focus Ring Tests -->
+    <sh:Card Padding="20">
+      <StackPanel>
+        <TextBlock Text="Keyboard-Only Focus Ring" FontSize="15" FontWeight="SemiBold" />
+        <TextBlock Text="Press Tab to cycle through these buttons. Notice the 3px shadcn focus ring only appears on keyboard focus, not mouse click."
+                   Style="{StaticResource Sh.Style.Muted}"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Margin="0,4,0,14" />
+        <WrapPanel>
+          <sh:Button Variant="Outline" Content="Tab Stop 1" Margin="0,0,10,8" />
+          <sh:Button Variant="Outline" Content="Tab Stop 2" Margin="0,0,10,8" />
+          <sh:Button Variant="Default" Content="Tab Stop 3" Margin="0,0,10,8" />
+        </WrapPanel>
+      </StackPanel>
+    </sh:Card>
+  </StackPanel>
+</UserControl>

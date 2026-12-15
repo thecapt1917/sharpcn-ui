@@ -1,0 +1,93 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries>
+    <!-- Fallback Design Tokens & Foundation Resources -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Tokens/DefaultTokens.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Tokens/Typography.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Tokens/Elevation.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Tokens/FocusVisual.xaml" />
+
+    <!-- Core Controls & Primitives -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Icon.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/SharpWindow.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/OverlayHost.xaml" />
+
+    <!-- Wave 1 Batch 1A Controls -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Button.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/ButtonGroup.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Badge.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Card.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Separator.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Label.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Alert.xaml" />
+
+    <!-- Wave 1 Batch 1B Controls -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Input.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Textarea.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Checkbox.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/RadioGroup.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Switch.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Slider.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Progress.xaml" />
+
+    <!-- Wave 1 Batch 1C Controls -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/ScrollArea.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Select.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Tabs.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Avatar.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Skeleton.xaml" />
+
+    <!-- Wave 2 Batch 2A Controls -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Dialog.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Sheet.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Drawer.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Toast.xaml" />
+
+    <!-- Wave 2 Batch 2B Controls -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Popover.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Tooltip.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/HoverCard.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/DropdownMenu.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/ContextMenu.xaml" />
+
+    <!-- Wave 2 Batch 2C Controls -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Accordion.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Collapsible.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Toggle.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/ToggleGroup.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Breadcrumb.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Pagination.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/NavigationMenu.xaml" />
+
+    <!-- Wave 3 Batch 3A, 3B & 3C Controls -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Command.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Combobox.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/InputOTP.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Calendar.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/DatePicker.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Table.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/DataTable.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Menubar.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Sidebar.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Resizable.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Carousel.xaml" />
+
+    <!-- Wave 4 Batch 4A & 4B Desktop-First Controls -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/TreeView.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/DocumentTabs.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/StatusBar.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/ToolBar.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/SplitButton.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/NumberBox.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/TimePicker.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/FileDropZone.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/TagInput.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/ShortcutInput.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/ColorPicker.xaml" />
+
+    <!-- Wave 4 Batch 4C Desktop Inspector, States & Flows -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/PropertyGrid.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/EmptyState.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Stepper.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

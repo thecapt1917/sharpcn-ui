@@ -1,0 +1,327 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.NavigationPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+      <TextBlock Text="Disclosure, Toggles &amp; Navigation" Style="{StaticResource Sh.Style.Heading2}" />
+      <sh:Badge Variant="Secondary" Content="Batch 2C" Margin="12,0,0,0" />
+    </StackPanel>
+    <TextBlock Text="Accordions, collapsible sections, two-state toggles, toggle groups, breadcrumbs, auto-windowed pagination, and horizontal navigation menus."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- NavigationMenu -->
+    <sh:Card Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="NavigationMenu"
+                       Description="Horizontal top-level navigation bar with SharpPopup dropdown viewports and rich NavigationMenuLink tiles."
+                       Margin="0,0,0,16" />
+        <sh:CardContent>
+          <StackPanel>
+            <Border Background="{DynamicResource Sh.Brush.Background}"
+                    BorderBrush="{DynamicResource Sh.Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource Sh.Radius.Md}"
+                    Padding="8,6">
+              <sh:NavigationMenu>
+                <sh:NavigationMenuItem Header="Getting Started" ViewportWidth="440">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="160" />
+                      <ColumnDefinition Width="12" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0"
+                            Background="{DynamicResource Sh.Brush.Muted}"
+                            CornerRadius="{DynamicResource Sh.Radius.Sm}"
+                            Padding="14">
+                      <StackPanel VerticalAlignment="Bottom">
+                        <sh:Icon Kind="Sparkles" Size="20" Margin="0,0,0,8" />
+                        <TextBlock Text="SharpCN" FontWeight="SemiBold" FontSize="15" />
+                        <TextBlock Text="Zero-dependency shadcn/ui controls built natively for .NET 10 WPF."
+                                   Style="{StaticResource Sh.Style.Muted}"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   Margin="0,4,0,0" />
+                      </StackPanel>
+                    </Border>
+                    <StackPanel Grid.Column="2">
+                      <sh:NavigationMenuLink Title="Introduction"
+                                             Description="Design tokens, OKLCH themes, and composable WPF templates."
+                                             Click="OnNavMenuLinkClick" />
+                      <sh:NavigationMenuLink Title="Installation"
+                                             Description="Reference SharpCN and register SharpThemeDictionary in App.xaml."
+                                             Click="OnNavMenuLinkClick" />
+                      <sh:NavigationMenuLink Title="Typography"
+                                             Description="Type scale tokens, headings, and muted utility styles."
+                                             Click="OnNavMenuLinkClick" />
+                    </StackPanel>
+                  </Grid>
+                </sh:NavigationMenuItem>
+
+                <sh:NavigationMenuItem Header="Components" ViewportWidth="460">
+                  <UniformGrid Columns="2">
+                    <sh:NavigationMenuLink Title="Alert Dialog"
+                                           Description="Modal dialog that interrupts the user with important confirmation."
+                                           Click="OnNavMenuLinkClick" />
+                    <sh:NavigationMenuLink Title="Hover Card"
+                                           Description="Preview content available behind a trigger on pointer hover."
+                                           Click="OnNavMenuLinkClick" />
+                    <sh:NavigationMenuLink Title="Progress"
+                                           Description="Displays an indicator showing the completion progress of a task."
+                                           Click="OnNavMenuLinkClick" />
+                    <sh:NavigationMenuLink Title="Tabs"
+                                           Description="Layered sections of content displayed one panel at a time."
+                                           Click="OnNavMenuLinkClick" />
+                  </UniformGrid>
+                </sh:NavigationMenuItem>
+
+                <sh:NavigationMenuItem Header="Documentation" Click="OnNavMenuDirectClick" />
+              </sh:NavigationMenu>
+            </Border>
+            <TextBlock x:Name="NavMenuStatusText"
+                       Text="Click any NavigationMenu item or dropdown link."
+                       Style="{StaticResource Sh.Style.Muted}"
+                       FontSize="12"
+                       Margin="2,10,0,0" />
+          </StackPanel>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Accordion & Collapsible -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Accordion"
+                         Description="Single-collapsible mode (default) and independent multiple mode."
+                         Margin="0,0,0,12" />
+          <sh:CardContent>
+            <sh:Accordion SelectionMode="Single" IsCollapsible="True">
+              <sh:AccordionItem Header="Is it accessible?" IsExpanded="True">
+                <TextBlock Text="Yes. Every trigger supports keyboard focus rings, Space/Enter activation, and respects system Reduced Motion."
+                           TextWrapping="Wrap" />
+              </sh:AccordionItem>
+              <sh:AccordionItem Header="Is it zero-dependency?">
+                <TextBlock Text="Yes. SharpCN targets .NET 10 WPF with zero third-party NuGet dependencies."
+                           TextWrapping="Wrap" />
+              </sh:AccordionItem>
+              <sh:AccordionItem Header="Can I customize themes at runtime?">
+                <TextBlock Text="Yes. Switch between 5 base themes, 8 accents, Light/Dark modes, and custom border radii live via ThemeManager."
+                           TextWrapping="Wrap" />
+              </sh:AccordionItem>
+            </sh:Accordion>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="Collapsible"
+                         Description="Expand or collapse a single supporting section on demand."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <sh:Collapsible IsExpanded="False">
+              <sh:Collapsible.Header>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0"
+                             Text="@sharpcn starred 3 repositories"
+                             FontWeight="SemiBold"
+                             FontSize="13"
+                             VerticalAlignment="Center" />
+                  <Border Grid.Column="1"
+                          Background="{DynamicResource Sh.Brush.Secondary}"
+                          CornerRadius="{DynamicResource Sh.Radius.Sm}"
+                          Padding="8,5">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                      <sh:Icon Kind="ChevronsUpDown" Size="14" />
+                    </StackPanel>
+                  </Border>
+                </Grid>
+              </sh:Collapsible.Header>
+
+              <StackPanel>
+                <Border Background="{DynamicResource Sh.Brush.Background}"
+                        BorderBrush="{DynamicResource Sh.Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource Sh.Radius.Sm}"
+                        Padding="12,8"
+                        Margin="0,0,0,6">
+                  <TextBlock Text="sharpcn/core — Zero-dependency WPF controls" FontFamily="{DynamicResource Sh.Font.Mono}" FontSize="12" />
+                </Border>
+                <Border Background="{DynamicResource Sh.Brush.Background}"
+                        BorderBrush="{DynamicResource Sh.Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource Sh.Radius.Sm}"
+                        Padding="12,8"
+                        Margin="0,0,0,6">
+                  <TextBlock Text="sharpcn/gallery — Interactive component showcase" FontFamily="{DynamicResource Sh.Font.Mono}" FontSize="12" />
+                </Border>
+                <Border Background="{DynamicResource Sh.Brush.Background}"
+                        BorderBrush="{DynamicResource Sh.Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource Sh.Radius.Sm}"
+                        Padding="12,8">
+                  <TextBlock Text="sharpcn/themes — OKLCH CSS theme parser" FontFamily="{DynamicResource Sh.Font.Mono}" FontSize="12" />
+                </Border>
+              </StackPanel>
+            </sh:Collapsible>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- Toggle & ToggleGroup -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Toggle"
+                         Description="Two-state toggle button in Default and Outline variants across Sm, Default, and Lg sizes."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <WrapPanel VerticalAlignment="Center">
+              <sh:Toggle Variant="Default" IsChecked="True" Margin="0,0,8,8">
+                <StackPanel Orientation="Horizontal">
+                  <sh:Icon Kind="Code" Size="14" Margin="0,0,6,0" />
+                  <TextBlock Text="Code" />
+                </StackPanel>
+              </sh:Toggle>
+              <sh:Toggle Variant="Outline" Margin="0,0,8,8">
+                <StackPanel Orientation="Horizontal">
+                  <sh:Icon Kind="Terminal" Size="14" Margin="0,0,6,0" />
+                  <TextBlock Text="Console" />
+                </StackPanel>
+              </sh:Toggle>
+              <sh:Toggle Variant="Outline" Size="Sm" Content="Small" Margin="0,0,8,8" />
+              <sh:Toggle Variant="Outline" Size="Lg" Content="Large" Margin="0,0,8,8" />
+              <sh:Toggle Variant="Outline" Content="Disabled" IsEnabled="False" Margin="0,0,0,8" />
+            </WrapPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="ToggleGroup"
+                         Description="Single-exclusive and multi-select toggle button groups."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel>
+              <TextBlock Text="Single Selection (Alignment)" FontSize="12" FontWeight="Medium" Margin="0,0,0,6" />
+              <sh:ToggleGroup x:Name="SingleToggleGroup"
+                              SelectionMode="Single"
+                              Variant="Outline"
+                              SelectedValue="center"
+                              SelectionChanged="OnToggleGroupChanged"
+                              Margin="0,0,0,14">
+                <sh:ToggleGroupItem Content="Left" Value="left" />
+                <sh:ToggleGroupItem Content="Center" Value="center" />
+                <sh:ToggleGroupItem Content="Right" Value="right" />
+              </sh:ToggleGroup>
+
+              <TextBlock Text="Multiple Selection (Formatting)" FontSize="12" FontWeight="Medium" Margin="0,0,0,6" />
+              <sh:ToggleGroup x:Name="MultiToggleGroup"
+                              SelectionMode="Multiple"
+                              Variant="Default"
+                              SelectionChanged="OnToggleGroupChanged">
+                <sh:ToggleGroupItem Content="Bold" Value="bold" IsChecked="True" />
+                <sh:ToggleGroupItem Content="Italic" Value="italic" />
+                <sh:ToggleGroupItem Content="Underline" Value="underline" IsChecked="True" />
+              </sh:ToggleGroup>
+
+              <TextBlock x:Name="ToggleGroupStatusText"
+                         Text="Single: center · Multiple: bold, underline"
+                         Style="{StaticResource Sh.Style.Muted}"
+                         FontSize="12"
+                         Margin="0,10,0,0" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- Breadcrumb & Pagination -->
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Breadcrumb"
+                         Description="Displays the current resource path with clickable ancestors and ellipsis."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Breadcrumb Margin="0,0,0,12">
+                <sh:BreadcrumbItem Content="Home" Click="OnBreadcrumbClick" />
+                <sh:BreadcrumbSeparator />
+                <sh:BreadcrumbItem Content="Components" Click="OnBreadcrumbClick" />
+                <sh:BreadcrumbSeparator />
+                <sh:BreadcrumbItem Content="Breadcrumb" IsCurrent="True" />
+              </sh:Breadcrumb>
+
+              <sh:Breadcrumb>
+                <sh:BreadcrumbItem Content="Workspace" Click="OnBreadcrumbClick" />
+                <sh:BreadcrumbSeparator />
+                <sh:BreadcrumbEllipsis />
+                <sh:BreadcrumbSeparator />
+                <sh:BreadcrumbItem Content="Components" Click="OnBreadcrumbClick" />
+                <sh:BreadcrumbSeparator />
+                <sh:BreadcrumbItem Content="Navigation" IsCurrent="True" />
+              </sh:Breadcrumb>
+
+              <TextBlock x:Name="BreadcrumbStatusText"
+                         Text="Click any ancestor breadcrumb item."
+                         Style="{StaticResource Sh.Style.Muted}"
+                         FontSize="12"
+                         Margin="0,12,0,0" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="Pagination"
+                         Description="Previous/Next controls with automatic ellipsis windowing."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Pagination x:Name="DemoPagination"
+                             CurrentPage="5"
+                             TotalPages="12"
+                             SiblingCount="1"
+                             PageChanged="OnPaginationChanged" />
+              <TextBlock x:Name="PaginationStatusText"
+                         Text="Showing page 5 of 12"
+                         Style="{StaticResource Sh.Style.Muted}"
+                         FontSize="12"
+                         HorizontalAlignment="Center"
+                         Margin="0,12,0,0" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+  </StackPanel>
+</UserControl>

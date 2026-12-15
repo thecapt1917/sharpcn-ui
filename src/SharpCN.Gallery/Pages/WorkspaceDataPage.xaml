@@ -1,0 +1,240 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.WorkspaceDataPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <TextBlock Text="Data Display &amp; Desktop Workspace" Style="{StaticResource Sh.Style.Heading2}" Margin="0,0,0,6" />
+    <TextBlock Text="Virtualized DataTable (Tasks Dashboard), semantic Table, desktop Menubar, collapsible Sidebar, Resizable split panels, and Carousel."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- Tasks Dashboard Example Block (DataTable) -->
+    <sh:Card Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="DataTable — Tasks Dashboard"
+                       Description="Virtualized DataGrid with live search filtering, column visibility toggles, column sorting, and pagination."
+                       Margin="0,0,0,16" />
+        <sh:CardContent>
+          <sh:DataTable x:Name="TasksDataTable"
+                        FilterPlaceholder="Search tasks by ID, title, status, or owner..."
+                        PageSize="5" />
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Menubar & Carousel -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Menubar"
+                         Description="Desktop top menu bar with hover-switch while open, shortcuts, and checkbox items."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Menubar>
+                <sh:MenubarMenu Header="File">
+                  <sh:MenubarItem Header="New Tab" IconKind="Plus" Shortcut="Ctrl+T" Click="OnMenubarAction" />
+                  <sh:MenubarItem Header="New Window" Shortcut="Ctrl+N" Click="OnMenubarAction" />
+                  <sh:MenubarSeparator />
+                  <sh:MenubarItem Header="Export Theme CSS" IconKind="Code" Click="OnMenubarAction" />
+                  <sh:MenubarSeparator />
+                  <sh:MenubarItem Header="Close Workspace" IsDestructive="True" Shortcut="Ctrl+W" Click="OnMenubarAction" />
+                </sh:MenubarMenu>
+                <sh:MenubarMenu Header="Edit">
+                  <sh:MenubarItem Header="Undo" Shortcut="Ctrl+Z" Click="OnMenubarAction" />
+                  <sh:MenubarItem Header="Redo" Shortcut="Ctrl+Y" Click="OnMenubarAction" />
+                  <sh:MenubarSeparator />
+                  <sh:MenubarItem Header="Copy" IconKind="Copy" Shortcut="Ctrl+C" Click="OnMenubarAction" />
+                </sh:MenubarMenu>
+                <sh:MenubarMenu Header="View">
+                  <sh:MenubarCheckboxItem Header="Always Show Bookmarks" IsChecked="True" />
+                  <sh:MenubarCheckboxItem Header="Show Full URLs" IsChecked="False" />
+                  <sh:MenubarSeparator />
+                  <sh:MenubarItem Header="Reload" IconKind="RefreshCw" Shortcut="Ctrl+R" Click="OnMenubarAction" />
+                </sh:MenubarMenu>
+              </sh:Menubar>
+
+              <TextBlock x:Name="MenubarStatusText"
+                         Text="Click any menu and hover across File / Edit / View."
+                         Style="{StaticResource Sh.Style.Muted}"
+                         FontSize="12"
+                         Margin="2,14,0,0" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="Carousel"
+                         Description="Slide transitions with Previous/Next buttons, Loop mode, and indicator dots."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <sh:Carousel Loop="True" ShowIndicators="True">
+              <sh:CarouselItem>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,12">
+                  <sh:Badge Variant="Secondary" Content="01 · OKLCH Themes" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                  <TextBlock Text="5 Base Palettes × 8 Accents" FontWeight="SemiBold" FontSize="16" HorizontalAlignment="Center" />
+                  <TextBlock Text="Instant live switching with frozen SolidColorBrush tokens." Style="{StaticResource Sh.Style.Muted}" FontSize="12" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                </StackPanel>
+              </sh:CarouselItem>
+              <sh:CarouselItem>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,12">
+                  <sh:Badge Variant="Secondary" Content="02 · Zero Dependencies" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                  <TextBlock Text="Pure .NET 10 WPF Core" FontWeight="SemiBold" FontSize="16" HorizontalAlignment="Center" />
+                  <TextBlock Text="48 shadcn/ui components crafted cleanly without third-party NuGet packages." Style="{StaticResource Sh.Style.Muted}" FontSize="12" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                </StackPanel>
+              </sh:CarouselItem>
+              <sh:CarouselItem>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,12">
+                  <sh:Badge Variant="Secondary" Content="03 · Desktop Native" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                  <TextBlock Text="DWM Chrome &amp; High DPI" FontWeight="SemiBold" FontSize="16" HorizontalAlignment="Center" />
+                  <TextBlock Text="PerMonitorV2 DPI awareness, Ctrl+K palette, and keyboard-first UX." Style="{StaticResource Sh.Style.Muted}" FontSize="12" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                </StackPanel>
+              </sh:CarouselItem>
+            </sh:Carousel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- Resizable & Sidebar -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Resizable"
+                         Description="Draggable split panes with grip handles and min-size constraints."
+                         Margin="0,0,0,14" />
+          <sh:CardContent>
+            <sh:ResizablePanelGroup Orientation="Horizontal" Height="220">
+              <sh:ResizablePanel DefaultSize="35" MinSize="90">
+                <Border Background="{DynamicResource Sh.Brush.Muted}" Padding="16">
+                  <TextBlock Text="Explorer" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+              </sh:ResizablePanel>
+              <sh:ResizableHandle WithHandle="True" />
+              <sh:ResizablePanel DefaultSize="65" MinSize="120">
+                <sh:ResizablePanelGroup Orientation="Vertical" BorderThickness="0">
+                  <sh:ResizablePanel DefaultSize="60" MinSize="60">
+                    <Border Padding="16">
+                      <TextBlock Text="Editor Canvas" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                  </sh:ResizablePanel>
+                  <sh:ResizableHandle WithHandle="True" />
+                  <sh:ResizablePanel DefaultSize="40" MinSize="55">
+                    <Border Background="{DynamicResource Sh.Brush.Muted}" Padding="16">
+                      <TextBlock Text="Output Terminal" Style="{StaticResource Sh.Style.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                  </sh:ResizablePanel>
+                </sh:ResizablePanelGroup>
+              </sh:ResizablePanel>
+            </sh:ResizablePanelGroup>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="Sidebar"
+                         Description="Collapsible icon/expanded workspace sidebar (click toggle icon or press Ctrl+B)."
+                         Margin="0,0,0,14" />
+          <sh:CardContent>
+            <Border BorderBrush="{DynamicResource Sh.Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource Sh.Radius.Md}"
+                    sh:RoundedClipHelper.ClipToRoundedCorners="True"
+                    Height="220">
+              <DockPanel>
+                <sh:Sidebar x:Name="DemoSidebar"
+                            DockPanel.Dock="Left"
+                            ExpandedWidth="188"
+                            CollapsedWidth="54"
+                            EnableKeyboardShortcut="False">
+                  <sh:Sidebar.Header>
+                    <TextBlock Text="Acme Studio" FontWeight="SemiBold" FontSize="13" Margin="6,0,0,0" />
+                  </sh:Sidebar.Header>
+                  <sh:Sidebar.Footer>
+                    <TextBlock Text="v1.0.0 · Pro" FontSize="11" Foreground="{DynamicResource Sh.Brush.MutedForeground}" Margin="4,0" />
+                  </sh:Sidebar.Footer>
+                  <sh:SidebarGroup Header="WORKSPACE">
+                    <sh:SidebarMenuItem Label="Overview" IconKind="Home" IsActive="True" Click="OnSidebarItemClick" />
+                    <sh:SidebarMenuItem Label="Projects" IconKind="Layers" BadgeText="4" Click="OnSidebarItemClick" />
+                    <sh:SidebarMenuItem Label="Settings" IconKind="Settings" Click="OnSidebarItemClick" />
+                  </sh:SidebarGroup>
+                </sh:Sidebar>
+
+                <Grid Background="{DynamicResource Sh.Brush.Background}" Margin="16">
+                  <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock x:Name="SidebarActiveText" Text="Active view: Overview" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="Use the PanelLeft button to collapse or expand." Style="{StaticResource Sh.Style.Muted}" FontSize="12" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                  </StackPanel>
+                </Grid>
+              </DockPanel>
+            </Border>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- Semantic Table -->
+    <sh:Card>
+      <StackPanel>
+        <sh:CardHeader Title="Table"
+                       Description="Lightweight semantic shadcn table with custom column widths, header, footer, and caption."
+                       Margin="0,0,0,16" />
+        <sh:CardContent>
+          <sh:Table Caption="A list of your recent SharpCN license invoices."
+                    ColumnWidths="120,120,*,120">
+            <sh:Table.HeaderRow>
+              <sh:TableRow>
+                <sh:TableHead Content="Invoice" />
+                <sh:TableHead Content="Status" />
+                <sh:TableHead Content="Method" />
+                <sh:TableHead Content="Amount" HorizontalContentAlignment="Right" />
+              </sh:TableRow>
+            </sh:Table.HeaderRow>
+            <sh:Table.FooterRow>
+              <sh:TableRow>
+                <sh:TableCell Content="Total" FontWeight="SemiBold" />
+                <sh:TableCell Content="" />
+                <sh:TableCell Content="3 invoices" Foreground="{DynamicResource Sh.Brush.MutedForeground}" />
+                <sh:TableCell Content="$950.00" FontWeight="SemiBold" HorizontalContentAlignment="Right" />
+              </sh:TableRow>
+            </sh:Table.FooterRow>
+
+            <sh:TableRow>
+              <sh:TableCell Content="INV-001" FontWeight="Medium" />
+              <sh:TableCell Content="Paid" />
+              <sh:TableCell Content="Credit Card" />
+              <sh:TableCell Content="$250.00" HorizontalContentAlignment="Right" />
+            </sh:TableRow>
+            <sh:TableRow>
+              <sh:TableCell Content="INV-002" FontWeight="Medium" />
+              <sh:TableCell Content="Pending" />
+              <sh:TableCell Content="Bank Transfer" />
+              <sh:TableCell Content="$450.00" HorizontalContentAlignment="Right" />
+            </sh:TableRow>
+            <sh:TableRow>
+              <sh:TableCell Content="INV-003" FontWeight="Medium" />
+              <sh:TableCell Content="Paid" />
+              <sh:TableCell Content="PayPal" />
+              <sh:TableCell Content="$250.00" HorizontalContentAlignment="Right" />
+            </sh:TableRow>
+          </sh:Table>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+  </StackPanel>
+</UserControl>

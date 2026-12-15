@@ -1,0 +1,88 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.OverviewPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel MaxWidth="880" HorizontalAlignment="Left">
+    <TextBlock Text="SharpCN-UI" Style="{StaticResource Sh.Style.Heading1}" />
+    <TextBlock Text="Modern shadcn/ui-inspired WPF UI library for .NET 10 with zero third-party dependencies, native OKLCH color math, and runtime CSS theme import."
+               Style="{StaticResource Sh.Style.Muted}"
+               FontSize="15"
+               TextWrapping="Wrap"
+               Margin="0,8,0,24" />
+
+    <!-- Quick Actions -->
+    <WrapPanel Margin="0,0,0,24">
+      <sh:Button Variant="Default" Margin="0,0,10,8" Click="OnOpenCustomizerClick">
+        <StackPanel Orientation="Horizontal">
+          <sh:Icon Kind="Palette" Size="15" Margin="0,0,8,0" />
+          <TextBlock Text="Open Theme Customizer" Foreground="{DynamicResource Sh.Brush.PrimaryForeground}" />
+        </StackPanel>
+      </sh:Button>
+      <sh:Button Variant="Outline" Margin="0,0,10,8" Click="OnToggleThemeClick">
+        <StackPanel Orientation="Horizontal">
+          <sh:Icon Kind="Sun" Size="15" Margin="0,0,8,0" />
+          <TextBlock Text="Toggle Light / Dark" />
+        </StackPanel>
+      </sh:Button>
+      <sh:Button Variant="Outline" Margin="0,0,10,8" Click="OnTestModalClick">
+        <StackPanel Orientation="Horizontal">
+          <sh:Icon Kind="Layers" Size="15" Margin="0,0,8,0" />
+          <TextBlock Text="Test OverlayHost Modal" />
+        </StackPanel>
+      </sh:Button>
+    </WrapPanel>
+
+    <!-- Architecture Highlights -->
+    <UniformGrid Columns="3" Margin="0,0,0,24">
+      <sh:Card Padding="20" Margin="0,0,12,0">
+        <StackPanel>
+          <sh:Icon Kind="Palette" Size="20" HorizontalAlignment="Left" Margin="0,0,0,10" />
+          <TextBlock Text="OKLCH &amp; CSS Importer" FontWeight="SemiBold" FontSize="15" />
+          <TextBlock Text="31 semantic tokens via DynamicResource with built-in Neutral, Zinc, Slate, Stone, Gray &amp; 8 accents."
+                     Style="{StaticResource Sh.Style.Muted}"
+                     FontSize="12"
+                     TextWrapping="Wrap"
+                     Margin="0,6,0,0" />
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Padding="20" Margin="6,0,6,0">
+        <StackPanel>
+          <sh:Icon Kind="Sparkles" Size="20" HorizontalAlignment="Left" Margin="0,0,0,10" />
+          <TextBlock Text="Zero Dependencies" FontWeight="SemiBold" FontSize="15" />
+          <TextBlock Text="Pure .NET 10 WPF + minimal Win32 DWM P/Invoke. Built-in frozen Lucide vector icons."
+                     Style="{StaticResource Sh.Style.Muted}"
+                     FontSize="12"
+                     TextWrapping="Wrap"
+                     Margin="0,6,0,0" />
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Padding="20" Margin="12,0,0,0">
+        <StackPanel>
+          <sh:Icon Kind="Layers" Size="20" HorizontalAlignment="Left" Margin="0,0,0,10" />
+          <TextBlock Text="Overlay &amp; Popup Primitives" FontWeight="SemiBold" FontSize="15" />
+          <TextBlock Text="In-window OverlayHost with focus trap + DPI-aware SharpPopup with 12 placements and auto-flip."
+                     Style="{StaticResource Sh.Style.Muted}"
+                     FontSize="12"
+                     TextWrapping="Wrap"
+                     Margin="0,6,0,0" />
+        </StackPanel>
+      </sh:Card>
+    </UniformGrid>
+
+    <!-- XAML Quick Setup -->
+    <sh:Card Padding="20">
+      <StackPanel>
+        <TextBlock Text="One-Line Setup in App.xaml" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,8" />
+        <Border Background="{DynamicResource Sh.Brush.Muted}"
+                CornerRadius="{DynamicResource Sh.Radius.Sm}"
+                Padding="14">
+          <TextBlock Style="{StaticResource Sh.Style.Code}" TextWrapping="Wrap">
+            &lt;sh:SharpThemeDictionary xmlns:sh="urn:sharpcn" Mode="System" BaseColor="Neutral" AccentColor="Default" Radius="10" /&gt;
+          </TextBlock>
+        </Border>
+      </StackPanel>
+    </sh:Card>
+  </StackPanel>
+</UserControl>

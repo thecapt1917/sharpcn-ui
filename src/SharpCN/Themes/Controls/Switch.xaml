@@ -1,0 +1,72 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:converters="clr-namespace:SharpCN.Converters"
+                    xmlns:primitives="clr-namespace:SharpCN.Primitives">
+  <converters:NullToVisibilityConverter x:Key="SwitchNullToVis" />
+
+  <Style TargetType="{x:Type controls:Switch}">
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Sm}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="FocusVisualStyle" Value="{DynamicResource Sh.FocusVisual.Default}" />
+    <Setter Property="primitives:FocusRingHelper.CornerRadius" Value="10" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:Switch}">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+            <Border x:Name="PART_Track"
+                    Width="36"
+                    Height="20"
+                    Background="{DynamicResource Sh.Brush.Input}"
+                    CornerRadius="10"
+                    Padding="2"
+                    VerticalAlignment="Center"
+                    UseLayoutRounding="True"
+                    SnapsToDevicePixels="True">
+              <Border x:Name="PART_Thumb"
+                      Width="16"
+                      Height="16"
+                      CornerRadius="8"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Center"
+                      Background="{DynamicResource Sh.Brush.Background}"
+                      Effect="{DynamicResource Sh.Shadow.Xs}">
+                <Border.RenderTransform>
+                  <TranslateTransform x:Name="PART_ThumbTransform" X="0" />
+                </Border.RenderTransform>
+              </Border>
+            </Border>
+
+            <ContentPresenter Margin="8,0,0,0"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True"
+                              Visibility="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource SwitchNullToVis}}" />
+          </StackPanel>
+
+          <ControlTemplate.Triggers>
+            <Trigger Property="Size" Value="Sm">
+              <Setter TargetName="PART_Track" Property="Width" Value="28" />
+              <Setter TargetName="PART_Track" Property="Height" Value="16" />
+              <Setter TargetName="PART_Track" Property="CornerRadius" Value="8" />
+              <Setter TargetName="PART_Thumb" Property="Width" Value="12" />
+              <Setter TargetName="PART_Thumb" Property="Height" Value="12" />
+              <Setter TargetName="PART_Thumb" Property="CornerRadius" Value="6" />
+              <Setter Property="primitives:FocusRingHelper.CornerRadius" Value="8" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="PART_Track" Property="Background" Value="{DynamicResource Sh.Brush.Primary}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

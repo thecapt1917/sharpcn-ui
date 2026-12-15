@@ -1,0 +1,134 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:primitives="clr-namespace:SharpCN.Primitives">
+  <Style x:Key="Sh.Tabs.ItemStyle" TargetType="TabItem">
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.MutedForeground}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="12,5" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="FontSize" Value="{DynamicResource Sh.Text.Sm}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{DynamicResource Sh.FocusVisual.Default}" />
+    <Setter Property="primitives:FocusRingHelper.CornerRadius" Value="{DynamicResource Sh.Radius.Xs}" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabItem">
+          <Grid>
+            <Border x:Name="PART_HoverOverlay"
+                    Background="{DynamicResource Sh.Brush.Background}"
+                    CornerRadius="{DynamicResource Sh.Radius.Xs}"
+                    Opacity="0"
+                    primitives:MotionHelper.HoverOpacity="0.5"
+                    IsHitTestVisible="False" />
+            <Border x:Name="PART_PillBorder"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{DynamicResource Sh.Radius.Xs}"
+                    Padding="{TemplateBinding Padding}"
+                    SnapsToDevicePixels="True">
+              <ContentPresenter x:Name="PART_Header"
+                                ContentSource="Header"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True" />
+            </Border>
+            <Border x:Name="PART_LineIndicator"
+                    Height="2"
+                    VerticalAlignment="Bottom"
+                    Background="{DynamicResource Sh.Brush.Primary}"
+                    Visibility="Collapsed"
+                    SnapsToDevicePixels="True" />
+          </Grid>
+
+          <ControlTemplate.Triggers>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding Variant, RelativeSource={RelativeSource AncestorType={x:Type controls:Tabs}}}" Value="Default" />
+                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <Setter TargetName="PART_PillBorder" Property="Background" Value="{DynamicResource Sh.Brush.Background}" />
+              <Setter TargetName="PART_PillBorder" Property="Effect" Value="{DynamicResource Sh.Shadow.Xs}" />
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+            </MultiDataTrigger>
+
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding Variant, RelativeSource={RelativeSource AncestorType={x:Type controls:Tabs}}}" Value="Line" />
+                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <Setter TargetName="PART_LineIndicator" Property="Visibility" Value="Visible" />
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+            </MultiDataTrigger>
+
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsSelected" Value="False" />
+                <Condition Property="IsMouseOver" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="PART_HoverOverlay" Property="primitives:MotionHelper.IsHoverActive" Value="True" />
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+            </MultiTrigger>
+
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:Tabs}">
+    <Setter Property="ItemContainerStyle" Value="{StaticResource Sh.Tabs.ItemStyle}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Sh.Radius.Sm}" />
+    <Setter Property="Padding" Value="0,12,0,0" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:Tabs}">
+          <DockPanel>
+            <Border x:Name="PART_TabListBorder"
+                    DockPanel.Dock="{TemplateBinding TabStripPlacement}"
+                    Background="{DynamicResource Sh.Brush.Muted}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Padding="3"
+                    HorizontalAlignment="Left"
+                    SnapsToDevicePixels="True">
+              <TabPanel x:Name="HeaderPanel"
+                        IsItemsHost="True"
+                        KeyboardNavigation.TabIndex="1" />
+            </Border>
+
+            <ContentPresenter x:Name="PART_SelectedContentHost"
+                              Margin="{TemplateBinding Padding}"
+                              ContentSource="SelectedContent"
+                              KeyboardNavigation.TabIndex="2" />
+          </DockPanel>
+
+          <ControlTemplate.Triggers>
+            <Trigger Property="Variant" Value="Line">
+              <Setter TargetName="PART_TabListBorder" Property="Background" Value="Transparent" />
+              <Setter TargetName="PART_TabListBorder" Property="BorderBrush" Value="{DynamicResource Sh.Brush.Border}" />
+              <Setter TargetName="PART_TabListBorder" Property="BorderThickness" Value="0,0,0,1" />
+              <Setter TargetName="PART_TabListBorder" Property="CornerRadius" Value="0" />
+              <Setter TargetName="PART_TabListBorder" Property="Padding" Value="0" />
+              <Setter TargetName="PART_TabListBorder" Property="HorizontalAlignment" Value="Stretch" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Left">
+              <Setter Property="Padding" Value="16,0,0,0" />
+              <Setter TargetName="PART_TabListBorder" Property="VerticalAlignment" Value="Top" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Right">
+              <Setter Property="Padding" Value="0,0,16,0" />
+              <Setter TargetName="PART_TabListBorder" Property="VerticalAlignment" Value="Top" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

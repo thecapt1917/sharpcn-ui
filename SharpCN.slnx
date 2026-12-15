@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SharpCN/SharpCN.csproj" />
+    <Project Path="src/SharpCN.Icons/SharpCN.Icons.csproj" />
+    <Project Path="src/SharpCN.Gallery/SharpCN.Gallery.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SharpCN.Tests/SharpCN.Tests.csproj" />
+  </Folder>
+</Solution>

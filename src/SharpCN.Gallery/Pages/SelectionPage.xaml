@@ -1,0 +1,143 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.SelectionPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+      <TextBlock Text="Selection, Slider &amp; Progress" Style="{StaticResource Sh.Style.Heading2}" />
+      <sh:Badge Variant="Secondary" Content="Batch 1B" Margin="12,0,0,0" />
+    </StackPanel>
+    <TextBlock Text="Checkbox, RadioGroup, Switch, single &amp; range Slider, and animated Progress."
+               Style="{StaticResource Sh.Style.Muted}"
+               Margin="0,0,0,24" />
+
+    <!-- Checkbox & Switch -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Checkbox"
+                         Description="Checked, indeterminate, invalid, and disabled states."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Checkbox Content="Accept terms and conditions" IsChecked="True" Margin="0,0,0,10" />
+              <sh:Checkbox Content="Indeterminate selection" IsThreeState="True" IsChecked="{x:Null}" Margin="0,0,0,10" />
+              <sh:Checkbox Content="Required field (IsInvalid)" IsInvalid="True" Margin="0,0,0,10" />
+              <sh:Checkbox Content="Disabled option" IsEnabled="False" IsChecked="True" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="Switch"
+                         Description="150ms thumb slide animation in Default and Sm sizes."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Switch Content="Airplane Mode" IsChecked="True" Margin="0,0,0,12" />
+              <sh:Switch Content="Compact Switch (Sm)" Size="Sm" IsChecked="True" Margin="0,0,0,12" />
+              <sh:Switch Content="Notifications" Margin="0,0,0,12" />
+              <sh:Switch Content="Disabled Switch" IsEnabled="False" IsChecked="True" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- RadioGroup -->
+    <sh:Card Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="RadioGroup"
+                       Description="TwoWay SelectedValue binding with arrow-key navigation."
+                       Margin="0,0,0,16">
+          <sh:CardHeader.Action>
+            <sh:Badge x:Name="RadioSelectionBadge" Variant="Outline" Content="Selected: comfortable" />
+          </sh:CardHeader.Action>
+        </sh:CardHeader>
+        <sh:CardContent>
+          <sh:RadioGroup x:Name="DensityRadioGroup"
+                         Orientation="Horizontal"
+                         SelectedValue="comfortable"
+                         SelectionChanged="OnRadioSelectionChanged">
+            <sh:RadioGroupItem Value="default" Content="Default" />
+            <sh:RadioGroupItem Value="comfortable" Content="Comfortable" />
+            <sh:RadioGroupItem Value="compact" Content="Compact" />
+            <sh:RadioGroupItem Value="disabled" Content="Disabled" IsEnabled="False" />
+          </sh:RadioGroup>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Slider & Progress -->
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0">
+        <StackPanel>
+          <sh:CardHeader Title="Slider"
+                         Description="Single value and dual-thumb range selection."
+                         Margin="0,0,0,16" />
+          <sh:CardContent>
+            <StackPanel>
+              <Grid Margin="0,0,0,6">
+                <TextBlock Text="Volume" FontSize="13" FontWeight="Medium" />
+                <TextBlock x:Name="SingleSliderText" Text="60%" Style="{StaticResource Sh.Style.Muted}" HorizontalAlignment="Right" FontSize="12" />
+              </Grid>
+              <sh:Slider x:Name="SingleSlider" Minimum="0" Maximum="100" Value="60" ValueChanged="OnSingleSliderChanged" Margin="0,0,0,18" />
+
+              <Grid Margin="0,0,0,6">
+                <TextBlock Text="Price Range" FontSize="13" FontWeight="Medium" />
+                <TextBlock x:Name="RangeSliderText" Text="25 – 75" Style="{StaticResource Sh.Style.Muted}" HorizontalAlignment="Right" FontSize="12" />
+              </Grid>
+              <sh:Slider x:Name="RangeSlider"
+                         IsRange="True"
+                         Minimum="0"
+                         Maximum="100"
+                         RangeStart="25"
+                         RangeEnd="75"
+                         RangeChanged="OnRangeSliderChanged" />
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2">
+        <StackPanel>
+          <sh:CardHeader Title="Progress"
+                         Description="Smoothly animated progress indicator and indeterminate mode."
+                         Margin="0,0,0,16">
+            <sh:CardHeader.Action>
+              <sh:Badge x:Name="ProgressValueBadge" Variant="Outline" Content="64%" />
+            </sh:CardHeader.Action>
+          </sh:CardHeader>
+          <sh:CardContent>
+            <StackPanel>
+              <sh:Progress x:Name="DemoProgress" Value="64" Margin="0,0,0,16" />
+              <StackPanel Orientation="Horizontal">
+                <sh:Button Variant="Outline" Size="Sm" Content="-15%" Margin="0,0,8,0" Click="OnDecreaseProgressClick" />
+                <sh:Button Variant="Outline" Size="Sm" Content="+15%" Margin="0,0,12,0" Click="OnIncreaseProgressClick" />
+                <sh:Switch x:Name="IndeterminateSwitch"
+                           Size="Sm"
+                           Content="Indeterminate"
+                           Checked="OnIndeterminateChanged"
+                           Unchecked="OnIndeterminateChanged" />
+              </StackPanel>
+            </StackPanel>
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+  </StackPanel>
+</UserControl>

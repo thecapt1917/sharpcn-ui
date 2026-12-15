@@ -1,0 +1,199 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:icons="clr-namespace:SharpCN.Icons"
+                    xmlns:converters="clr-namespace:SharpCN.Converters"
+                    xmlns:primitives="clr-namespace:SharpCN.Primitives">
+  <converters:BooleanToVisibilityConverter x:Key="Sh.Window.BoolToVis" />
+
+  <Style x:Key="Sh.Window.CaptionButton" TargetType="Button">
+    <Setter Property="Width" Value="42" />
+    <Setter Property="Height" Value="38" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.MutedForeground}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Bd"
+                  Background="{TemplateBinding Background}"
+                  SnapsToDevicePixels="True">
+            <Grid>
+              <Border x:Name="HoverOverlay"
+                      Background="{DynamicResource Sh.Brush.Accent}"
+                      Opacity="0"
+                      IsHitTestVisible="False" />
+              <ContentPresenter HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="HoverOverlay" Property="primitives:MotionHelper.IsHoverActive" Value="True" />
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.AccentForeground}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Sh.Brush.Muted}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Sh.Window.CloseButton" TargetType="Button" BasedOn="{StaticResource Sh.Window.CaptionButton}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Bd"
+                  Background="{TemplateBinding Background}"
+                  SnapsToDevicePixels="True">
+            <Grid>
+              <Border x:Name="HoverOverlay"
+                      Background="{DynamicResource Sh.Brush.Destructive}"
+                      Opacity="0"
+                      IsHitTestVisible="False" />
+              <ContentPresenter HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="HoverOverlay" Property="primitives:MotionHelper.IsHoverActive" Value="True" />
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.DestructiveForeground}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="HoverOverlay" Property="Background" Value="{DynamicResource Sh.Brush.DestructiveHover}" />
+              <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.DestructiveForeground}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="{x:Type controls:SharpWindow}">
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Background}" />
+    <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Sh.Brush.Border}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="WindowChrome.WindowChrome">
+      <Setter.Value>
+        <WindowChrome CaptionHeight="38"
+                      CornerRadius="0"
+                      GlassFrameThickness="0,0,0,1"
+                      ResizeBorderThickness="6"
+                      UseAeroCaptionButtons="False" />
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:SharpWindow}">
+          <Border x:Name="RootBorder"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  UseLayoutRounding="True"
+                  SnapsToDevicePixels="True">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+
+              <!-- TitleBar -->
+              <Border x:Name="TitleBarBorder"
+                      Grid.Row="0"
+                      Height="{TemplateBinding TitleBarHeight}"
+                      Background="{DynamicResource Sh.Brush.Background}"
+                      BorderBrush="{DynamicResource Sh.Brush.Border}"
+                      BorderThickness="0,0,0,1"
+                      Visibility="{Binding ShowTitleBar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Sh.Window.BoolToVis}}">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+
+                  <!-- App Title -->
+                  <StackPanel Grid.Column="0"
+                              Orientation="Horizontal"
+                              VerticalAlignment="Center"
+                              Margin="14,0,12,0">
+                    <TextBlock Text="{TemplateBinding Title}"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource Sh.Brush.Foreground}"
+                               VerticalAlignment="Center" />
+                  </StackPanel>
+
+                  <!-- Custom Center/Left Slot -->
+                  <ContentPresenter Grid.Column="1"
+                                    Content="{TemplateBinding TitleBarContent}"
+                                    VerticalAlignment="Center"
+                                    WindowChrome.IsHitTestVisibleInChrome="True" />
+
+                  <!-- Custom Right Slot -->
+                  <ContentPresenter Grid.Column="2"
+                                    Content="{TemplateBinding TitleBarRightContent}"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,4,0"
+                                    WindowChrome.IsHitTestVisibleInChrome="True" />
+
+                  <!-- Caption Buttons -->
+                  <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Stretch">
+                    <Button x:Name="PART_MinimizeButton"
+                            Style="{StaticResource Sh.Window.CaptionButton}"
+                            Height="{TemplateBinding TitleBarHeight}"
+                            ToolTip="Minimize">
+                      <icons:Icon Kind="Minus" Size="14" StrokeThickness="1.75" />
+                    </Button>
+                    <Button x:Name="PART_MaximizeRestoreButton"
+                            Style="{StaticResource Sh.Window.CaptionButton}"
+                            Height="{TemplateBinding TitleBarHeight}"
+                            ToolTip="Maximize">
+                      <icons:Icon x:Name="MaximizeIcon" Kind="Square" Size="12" StrokeThickness="1.75" />
+                    </Button>
+                    <Button x:Name="PART_CloseButton"
+                            Style="{StaticResource Sh.Window.CloseButton}"
+                            Height="{TemplateBinding TitleBarHeight}"
+                            ToolTip="Close">
+                      <icons:Icon Kind="X" Size="14" StrokeThickness="1.75" />
+                    </Button>
+                  </StackPanel>
+                </Grid>
+              </Border>
+
+              <!-- Main Content -->
+              <AdornerDecorator Grid.Row="1">
+                <ContentPresenter />
+              </AdornerDecorator>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="WindowState" Value="Maximized">
+              <Setter TargetName="RootBorder" Property="Padding" Value="7" />
+              <Setter TargetName="MaximizeIcon" Property="Kind" Value="CopyRestore" />
+              <Setter TargetName="PART_MaximizeRestoreButton" Property="ToolTip" Value="Restore" />
+            </Trigger>
+            <Trigger Property="ResizeMode" Value="NoResize">
+              <Setter TargetName="PART_MinimizeButton" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="PART_MaximizeRestoreButton" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="ResizeMode" Value="CanMinimize">
+              <Setter TargetName="PART_MaximizeRestoreButton" Property="IsEnabled" Value="False" />
+              <Setter TargetName="PART_MaximizeRestoreButton" Property="Opacity" Value="0.4" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

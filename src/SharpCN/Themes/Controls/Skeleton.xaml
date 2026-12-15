@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls">
+  <Style TargetType="{x:Type controls:Skeleton}">
+    <Setter Property="Background" Value="{DynamicResource Sh.Brush.Muted}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Sh.Radius.Sm}" />
+    <Setter Property="MinHeight" Value="16" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type controls:Skeleton}">
+          <Border x:Name="PART_Pulse"
+                  Background="{TemplateBinding Background}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  UseLayoutRounding="True"
+                  SnapsToDevicePixels="True" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>
