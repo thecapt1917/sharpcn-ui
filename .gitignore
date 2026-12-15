@@ -17,6 +17,7 @@ artifacts/
 # Internal Planning / Docs
 *.md
 !README.md
+!DOCS.md
 
 # Rider / VS Code
 .idea/
