@@ -6,7 +6,7 @@ on:
       - "v*"
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -41,6 +41,19 @@ jobs:
       - name: Pack NuGet Packages
         run: dotnet pack SharpCN.slnx -c Release --no-build /p:Version=${{ steps.version.outputs.value }} -o artifacts/packages
 
+      - name: Publish Gallery (win-x64)
+        run: >
+          dotnet publish src/SharpCN.Gallery/SharpCN.Gallery.csproj
+          -c Release
+          -r win-x64
+          --self-contained false
+          -p:Version=${{ steps.version.outputs.value }}
+          -o artifacts/gallery
+
+      - name: Zip Gallery
+        shell: pwsh
+        run: Compress-Archive -Path artifacts/gallery/* -DestinationPath artifacts/SharpCN.Gallery-v${{ steps.version.outputs.value }}-win-x64.zip
+
       - name: NuGet Login (OIDC)
         id: login
         uses: NuGet/login@v1
@@ -61,4 +74,19 @@ jobs:
               --source https://api.nuget.org/v3/index.json `
               --skip-duplicate
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $ver = "${{ steps.version.outputs.value }}"
+          $zip = "artifacts/SharpCN.Gallery-v$ver-win-x64.zip"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $zip --clobber
+          } else {
+            gh release create $tag $zip --title "v$ver" --notes-file CHANGELOG.md
           }
