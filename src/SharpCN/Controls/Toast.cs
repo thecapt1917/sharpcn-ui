@@ -163,16 +163,7 @@ public class ToastCard : Control
 
         _actionButton = GetTemplateChild(PartActionButton) as System.Windows.Controls.Primitives.ButtonBase;
         _closeButton = GetTemplateChild(PartCloseButton) as System.Windows.Controls.Primitives.ButtonBase;
-
-        if (_actionButton is not null)
-        {
-            _actionButton.Click += OnActionClick;
-        }
-
-        if (_closeButton is not null)
-        {
-            _closeButton.Click += OnCloseClick;
-        }
+        AttachButtons();
     }
 
     /// <inheritdoc />
@@ -218,8 +209,24 @@ public class ToastCard : Control
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
+        AttachButtons();
         StartTimer();
         AnimateEntrance();
+    }
+
+    private void AttachButtons()
+    {
+        if (_actionButton is not null)
+        {
+            _actionButton.Click -= OnActionClick;
+            _actionButton.Click += OnActionClick;
+        }
+
+        if (_closeButton is not null)
+        {
+            _closeButton.Click -= OnCloseClick;
+            _closeButton.Click += OnCloseClick;
+        }
     }
 
     private void AnimateEntrance()
@@ -803,13 +810,24 @@ public static class ToastService
     /// <summary>Gets or sets the screen position used for the <see cref="Toaster"/>.</summary>
     public static ToastPosition Position
     {
-        get => _position;
+        get
+        {
+            lock (SyncLock)
+            {
+                return _position;
+            }
+        }
         set
         {
-            _position = value;
-            if (OverlayHost.GetDefault()?.ToastLayerContent is Toaster toaster)
+            lock (SyncLock)
             {
-                toaster.Position = value;
+                _position = value;
+            }
+
+            var toaster = OverlayHost.GetDefault()?.ToastLayerContent as Toaster;
+            if (toaster is not null)
+            {
+                toaster.Dispatcher.BeginInvoke(new Action(() => toaster.Position = value));
             }
         }
     }
@@ -817,8 +835,20 @@ public static class ToastService
     /// <summary>Gets or sets the maximum number of simultaneous visible toasts (default 5).</summary>
     public static int MaxVisible
     {
-        get => _maxVisible;
-        set => _maxVisible = Math.Max(1, value);
+        get
+        {
+            lock (SyncLock)
+            {
+                return _maxVisible;
+            }
+        }
+        set
+        {
+            lock (SyncLock)
+            {
+                _maxVisible = Math.Max(1, value);
+            }
+        }
     }
 
     /// <summary>Displays a new toast notification and returns its unique identifier.</summary>
@@ -892,21 +922,27 @@ public static class ToastService
     private static void EnsureToasterAttached(DependencyObject? owner)
     {
         OverlayHost? host = OverlayHost.GetFor(owner);
-        if (host is null || !host.CheckAccess())
+        if (host is null)
         {
+            return;
+        }
+
+        if (!host.CheckAccess())
+        {
+            host.Dispatcher.BeginInvoke(new Action(() => EnsureToasterAttached(owner)));
             return;
         }
 
         if (host.ToastLayerContent is Toaster existing)
         {
-            existing.Position = _position;
+            existing.Position = Position;
             return;
         }
 
         host.ToastLayerContent = new Toaster
         {
             ItemsSource = ActiveToasts,
-            Position = _position
+            Position = Position
         };
     }
 }

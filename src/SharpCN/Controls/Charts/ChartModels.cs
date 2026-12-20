@@ -227,6 +227,22 @@ public abstract class ChartBase : Control
     /// <summary>Gets whether a hover tooltip is currently active.</summary>
     protected internal bool IsHoverVisible { get; private set; }
 
+    /// <summary>Resolves the active series list from <see cref="Series"/> or a single-series <see cref="Points"/>.</summary>
+    protected List<ChartSeries> ResolveSeries()
+    {
+        if (Series is not null)
+        {
+            return Series.ToList();
+        }
+
+        if (Points is not null)
+        {
+            return [new ChartSeries(string.Empty, Points)];
+        }
+
+        return [];
+    }
+
     /// <summary>Resolves a series brush from the active theme (<c>Sh.Brush.Chart1..5</c>) with fallback.</summary>
     protected Brush ResolvePaletteBrush(int index, Brush? customBrush = null)
     {
@@ -512,6 +528,12 @@ public abstract class ChartBase : Control
 
     private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
+        if (ReferenceEquals(sender, _observedSeries))
+        {
+            // Series list changed: reconcile per-series Points subscriptions (add new, drop removed).
+            AttachCollections();
+        }
+
         RebuildLegend();
         InvalidateChartSurface();
     }

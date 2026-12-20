@@ -308,11 +308,14 @@ public class Calendar : Control
             DisplayMonth = new DateTime(d.Year, d.Month, 1);
         }
 
-        RebuildDays();
-        if (SelectionMode != CalendarSelectionMode.Multiple)
+        if (SelectionMode == CalendarSelectionMode.Multiple)
         {
-            RaiseEvent(new RoutedEventArgs(SelectionChangedEvent, this));
+            // The SelectedDates handler already rebuilds the grid and raises SelectionChanged.
+            return;
         }
+
+        RebuildDays();
+        RaiseEvent(new RoutedEventArgs(SelectionChangedEvent, this));
     }
 
     /// <inheritdoc />

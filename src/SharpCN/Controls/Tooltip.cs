@@ -272,7 +272,11 @@ public class Tooltip : ContentControl
             if ((bool)e.NewValue)
             {
                 tooltip.AttachWindowHooks();
-                tooltip.StartHoverWatch();
+                // The window PreviewMouseMove hook is cheaper than a timer; polling is fallback only.
+                if (tooltip._hookedWindow is null)
+                {
+                    tooltip.StartHoverWatch();
+                }
             }
             else
             {

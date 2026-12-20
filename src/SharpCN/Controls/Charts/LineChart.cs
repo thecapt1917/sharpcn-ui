@@ -293,18 +293,4 @@ public class LineChart : ChartBase
         base.HandleSurfaceMouseLeave();
     }
 
-    private List<ChartSeries> ResolveSeries()
-    {
-        if (Series is not null)
-        {
-            return Series.ToList();
-        }
-
-        if (Points is not null)
-        {
-            return [new ChartSeries(string.Empty, Points)];
-        }
-
-        return [];
-    }
 }

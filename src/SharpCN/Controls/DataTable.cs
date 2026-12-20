@@ -108,7 +108,7 @@ public class DataTable : Control
             nameof(FilterDebounceMs),
             typeof(int),
             typeof(DataTable),
-            new FrameworkPropertyMetadata(0));
+            new FrameworkPropertyMetadata(150));
 
     static DataTable()
     {
@@ -143,7 +143,7 @@ public class DataTable : Control
 
     /// <summary>
     /// Gets or sets the optional debounce delay in milliseconds before applying <see cref="FilterText"/> changes.
-    /// Set to <c>0</c> (default) for immediate filtering, or e.g. <c>150</c> for large datasets.
+    /// Defaults to <c>150</c> (set <c>0</c> for immediate filtering).
     /// </summary>
     public int FilterDebounceMs
     {
@@ -640,13 +640,12 @@ public class DataTable : Control
 
     private void ScheduleFilterRefresh()
     {
-        if (FilterDebounceMs <= 0)
+        if (FilterDebounceMs <= 0 || !IsLoaded)
         {
             _filterDebounceTimer?.Stop();
             RefreshData(resetPage: true);
             return;
         }
-
         if (_filterDebounceTimer is null)
         {
             _filterDebounceTimer = new System.Windows.Threading.DispatcherTimer();

@@ -50,7 +50,13 @@ public class LucideIcon : Control
             nameof(IsSpinning),
             typeof(bool),
             typeof(LucideIcon),
-            new FrameworkPropertyMetadata(false));
+            new FrameworkPropertyMetadata(false, null, CoerceIsSpinning));
+
+    private static object CoerceIsSpinning(DependencyObject d, object baseValue)
+    {
+        // Respect OS reduced-motion preference; the spinner becomes static.
+        return baseValue is true && !SharpCN.Primitives.MotionHelper.IsReducedMotionEnabled;
+    }
 
     static LucideIcon()
     {

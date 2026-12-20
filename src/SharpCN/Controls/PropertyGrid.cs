@@ -586,13 +586,31 @@ public class PropertyGrid : Control
             return;
         }
 
-        object? oldValue = entry.PropertyInfo.GetValue(target);
+        object? oldValue;
+        try
+        {
+            oldValue = entry.PropertyInfo.GetValue(target);
+        }
+        catch
+        {
+            return;
+        }
+
         if (Equals(oldValue, newValue))
         {
             return;
         }
 
-        entry.PropertyInfo.SetValue(target, newValue);
+        try
+        {
+            entry.PropertyInfo.SetValue(target, newValue);
+        }
+        catch
+        {
+            // A property setter that validates and throws must not crash the inspector.
+            return;
+        }
+
         RaiseEvent(new PropertyGridValueChangedEventArgs(
             PropertyValueChangedEvent,
             this,

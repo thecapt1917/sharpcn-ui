@@ -35,7 +35,8 @@ public class ColorPicker : Control
             new FrameworkPropertyMetadata(
                 Color.FromRgb(24, 24, 27),
                 FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
-                OnSelectedColorChanged));
+                OnSelectedColorChanged,
+                CoerceSelectedColor));
 
     /// <summary>Identifies the <see cref="Hue"/> dependency property.</summary>
     public static readonly DependencyProperty HueProperty =
@@ -75,7 +76,7 @@ public class ColorPicker : Control
             nameof(ShowAlpha),
             typeof(bool),
             typeof(ColorPicker),
-            new FrameworkPropertyMetadata(true));
+            new FrameworkPropertyMetadata(true, OnShowAlphaChanged));
 
     /// <summary>Identifies the <see cref="ShowPresets"/> dependency property.</summary>
     public static readonly DependencyProperty ShowPresetsProperty =
@@ -461,6 +462,24 @@ public class ColorPicker : Control
             picker.SyncFromSelectedColor(newColor);
             picker.RaiseEvent(new RoutedPropertyChangedEventArgs<Color>((Color)e.OldValue, newColor, SelectedColorChangedEvent));
         }
+    }
+
+    private static void OnShowAlphaChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is ColorPicker picker)
+        {
+            picker.CoerceValue(SelectedColorProperty);
+        }
+    }
+
+    private static object CoerceSelectedColor(DependencyObject d, object baseValue)
+    {
+        if (d is ColorPicker picker && !picker.ShowAlpha && baseValue is Color c && c.A != 255)
+        {
+            return Color.FromRgb(c.R, c.G, c.B);
+        }
+
+        return baseValue;
     }
 
     private static void OnHsvPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

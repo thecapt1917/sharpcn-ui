@@ -365,6 +365,8 @@ public static class ThemeManager
         PopulateDictionary(dictionary, ActiveTokens, IsDark, _radius, _density);
     }
 
+    private static bool _isConfigured;
+
     internal static void ApplyInitialConfiguration(
         SharpThemeMode mode,
         BaseColorPreset baseColor,
@@ -372,6 +374,13 @@ public static class ThemeManager
         double radius,
         SharpDensity density = SharpDensity.Default)
     {
+        if (_isConfigured)
+        {
+            // Later SharpThemeDictionary instances must not reset the live theme chosen by the app.
+            // RegisterDictionary already populated this dictionary from the current ThemeManager state.
+            return;
+        }
+
         _mode = mode;
         _baseColor = baseColor;
         _accentColor = accentColor;
@@ -379,6 +388,7 @@ public static class ThemeManager
         _density = density;
         _isCustomTheme = false;
         _currentTheme = BuiltInThemes.GetTheme(_baseColor, _accentColor, _radius);
+        _isConfigured = true;
 
         if (mode == SharpThemeMode.System)
         {
@@ -507,6 +517,19 @@ public static class ThemeManager
 
     private static void ApplyAll()
     {
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher is not null &&
+            !dispatcher.CheckAccess() &&
+            !dispatcher.HasShutdownStarted &&
+            System.Threading.Thread.CurrentThread.GetApartmentState() != System.Threading.ApartmentState.STA)
+        {
+            // Background worker thread (e.g. ThreadPool / Task): marshal to the WPF UI thread.
+            dispatcher.BeginInvoke(ApplyAll);
+            return;
+        }
+
+        _isConfigured = true;
+
         bool isDark = IsDark;
         SharpColorTokens tokens = isDark ? _currentTheme.Dark : _currentTheme.Light;
 

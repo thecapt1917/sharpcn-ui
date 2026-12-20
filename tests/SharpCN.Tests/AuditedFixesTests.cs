@@ -397,6 +397,91 @@ public class AuditedFixesTests
     });
 
     [Fact]
+    public void AuditFixes_SecondThemeDictionaryDoesNotResetActiveTheme() => RunOnSta(() =>
+    {
+        ThemeManager.Apply(
+            mode: SharpThemeMode.Dark,
+            baseColor: BaseColorPreset.Slate,
+            accentColor: AccentColorPreset.Blue,
+            radius: 8.0,
+            density: SharpDensity.Default);
+
+        var second = new SharpThemeDictionary();
+        System.ComponentModel.ISupportInitialize init = second;
+        init.BeginInit();
+        second.Mode = SharpThemeMode.Light;
+        second.BaseColor = BaseColorPreset.Neutral;
+        second.AccentColor = AccentColorPreset.Default;
+        second.Radius = 12.0;
+        init.EndInit();
+
+        Assert.Equal(SharpThemeMode.Dark, ThemeManager.Mode);
+        Assert.Equal(BaseColorPreset.Slate, ThemeManager.BaseColor);
+        Assert.Equal(8.0, ThemeManager.Radius);
+
+        ThemeManager.Apply(
+            mode: SharpThemeMode.Light,
+            baseColor: BaseColorPreset.Neutral,
+            accentColor: AccentColorPreset.Default,
+            radius: 10.0,
+            density: SharpDensity.Default);
+    });
+
+    [Fact]
+    public void AuditFixes_ThrowingPropertySetterDoesNotCrashPropertyGrid() => RunOnSta(() =>
+    {
+        var model = new ThrowOnSetModel();
+        var grid = new PropertyGrid { SelectedObject = model };
+        var entry = PropertyGrid.InspectType(typeof(ThrowOnSetModel))
+            .First(e => e.PropertyInfo.Name == nameof(ThrowOnSetModel.Value));
+
+        var apply = typeof(PropertyGrid).GetMethod("ApplyValue", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+        apply.Invoke(grid, new object?[] { model, entry, 42 });
+        Assert.Equal(0, model.Value);    });
+
+    [Fact]
+    public void AuditFixes_ColorPickerCoercesAlphaWhenShowAlphaIsFalse() => RunOnSta(() =>
+    {
+        var picker = new ColorPicker { ShowAlpha = false };
+        picker.SelectedColor = Color.FromArgb(100, 255, 0, 0);
+        Assert.Equal(255, picker.SelectedColor.A);
+
+        picker.ShowAlpha = true;
+        picker.SelectedColor = Color.FromArgb(100, 255, 0, 0);
+        Assert.Equal(100, picker.SelectedColor.A);
+    });
+
+    [Fact]
+    public void AuditFixes_ChartTracksSeriesAddedAfterLoad() => RunOnSta(() =>
+    {
+        var series1 = new ChartSeries("S1", [new ChartDataPoint("A", 1)]);
+        var series2 = new ChartSeries("S2", [new ChartDataPoint("B", 2)]);
+        var chart = new BarChart { Series = [series1] };
+
+        var field = typeof(ChartBase).GetField("_observedPointCollections", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+        var observed = (System.Collections.IList)field.GetValue(chart)!;
+        Assert.Single(observed.Cast<object>());
+
+        if (chart.Series is System.Collections.ObjectModel.ObservableCollection<ChartSeries> list)
+        {
+            list.Add(series2);
+            Assert.Equal(2, observed.Count);
+        }
+    });
+
+    [Fact]
+    public void AuditFixes_ComboboxDataBackedSelectionVisibleBeforeContainers() => RunOnSta(() =>
+    {
+        var combobox = new Combobox { SelectionMode = ComboboxSelectionMode.Single, SelectedValue = "Beta" };
+        combobox.Items.Add("Alpha");
+        combobox.Items.Add("Beta");
+
+        Assert.Equal("Beta", combobox.DisplayText);
+        Assert.Single(combobox.GetSelectedValues());
+        Assert.Equal("Beta", combobox.GetSelectedValues()[0]);
+    });
+
+    [Fact]
     public void Stepper_DataItemsSyncStatusAfterContainersGenerated() => RunOnSta(() =>
     {
         var generic = EnsureGenericDictionary();
@@ -431,6 +516,22 @@ public class AuditedFixesTests
     }
 
     private static string ThrowHelper() => throw new InvalidOperationException("boom");
+
+    private sealed class ThrowOnSetModel
+    {
+        private readonly int _value;
+
+        public ThrowOnSetModel()
+        {
+            _value = 0;
+        }
+
+        public int Value
+        {
+            get => _value;
+            set => throw new InvalidOperationException("setter rejected");
+        }
+    }
 
     private sealed class TestSelectGroup : SelectGroup
     {

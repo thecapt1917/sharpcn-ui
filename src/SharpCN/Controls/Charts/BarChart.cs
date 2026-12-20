@@ -214,21 +214,6 @@ public class BarChart : ChartBase
         base.HandleSurfaceMouseLeave();
     }
 
-    private List<ChartSeries> ResolveSeries()
-    {
-        if (Series is not null)
-        {
-            return Series.ToList();
-        }
-
-        if (Points is not null)
-        {
-            return [new ChartSeries(string.Empty, Points)];
-        }
-
-        return [];
-    }
-
     private static void DrawTopRoundedBar(DrawingContext dc, Brush brush, Rect rect, double radius)
     {
         if (rect.Width <= 0 || rect.Height <= 0)

@@ -57,8 +57,10 @@ public class Combobox : ItemsControl
     private bool _syncing;
     private int _activeIndex = -1;
     private readonly ObservableCollection<ComboboxChipItem> _visibleSelectedItems = [];
+    private readonly Dictionary<string, double> _chipWidthCache = [];
     private FontFamily? _cachedChipFontFamily;
     private Typeface? _cachedChipTypeface;
+    private double _cachedChipPixelsPerDip;
 
     /// <summary>Identifies the <see cref="SelectionChanged"/> routed event.</summary>
     public static readonly RoutedEvent SelectionChangedEvent =
@@ -441,6 +443,12 @@ public class Combobox : ItemsControl
             }
         }
 
+        // Single-mode SelectedValue is authoritative even before data-item containers are generated.
+        if (values.Count == 0 && SelectionMode == ComboboxSelectionMode.Single && SelectedValue is not null)
+        {
+            values.Add(SelectedValue);
+        }
+
         return values;
     }
 
@@ -648,14 +656,20 @@ public class Combobox : ItemsControl
             }
         }
 
+        // Single-mode SelectedValue is authoritative before data-item containers are generated.
+        if (labels.Count == 0 && SelectionMode == ComboboxSelectionMode.Single && SelectedValue is not null)
+        {
+            labels.Add(SelectedValue.ToString() ?? string.Empty);
+        }
+
         DisplayText = labels.Count == 0 ? null : string.Join(", ", labels);
 
-        bool hasSelection = selected.Count > 0;
+        bool hasSelection = labels.Count > 0;
         ShowChipStrip = ShowChips && hasSelection;
         ShowPlainDisplayText = !ShowChips && hasSelection;
         ShowClearButton = AllowClear && hasSelection;
 
-        int visibleCount = ComputeVisibleChipCount(labels, ShowClearButton);
+        int visibleCount = selected.Count == 0 ? 0 : ComputeVisibleChipCount(labels, ShowClearButton);
         bool chipsChanged = _visibleSelectedItems.Count != visibleCount;
         if (!chipsChanged)
         {
@@ -705,28 +719,37 @@ public class Combobox : ItemsControl
 
         double ppd = VisualTreeHelper.GetDpi(this).PixelsPerDip;
         FontFamily family = TryFindResource("Sh.Font.Sans") as FontFamily ?? FontFamily ?? SystemFonts.MessageFontFamily;
-        if (!ReferenceEquals(family, _cachedChipFontFamily) || _cachedChipTypeface is null)
+        if (!ReferenceEquals(family, _cachedChipFontFamily) || _cachedChipTypeface is null || Math.Abs(_cachedChipPixelsPerDip - ppd) > 0.01)
         {
             _cachedChipFontFamily = family;
             _cachedChipTypeface = new Typeface(family, FontStyles.Normal, FontWeights.Medium, FontStretches.Normal);
+            _cachedChipPixelsPerDip = ppd;
+            _chipWidthCache.Clear();
         }
 
         Typeface typeface = _cachedChipTypeface;
 
-        // Measure every candidate chip width once.
+        // Measure each unique candidate chip label once (cache keyed by label; invalidated on font/DPI change).
         double[] chipWidths = new double[hardCap];
         for (int i = 0; i < hardCap; i++)
         {
-            var ft = new FormattedText(
-                labels[i],
-                CultureInfo.CurrentCulture,
-                FlowDirection.LeftToRight,
-                typeface,
-                12.0,
-                Brushes.Black,
-                ppd);
-            // Chip chrome: Padding(7+4) + Border(2) + RemoveBtn(4+4+11) + Margin(4) + buffer(2) = 38px.
-            chipWidths[i] = Math.Ceiling(ft.WidthIncludingTrailingWhitespace) + 38.0;
+            string label = labels[i];
+            if (!_chipWidthCache.TryGetValue(label, out double width))
+            {
+                var ft = new FormattedText(
+                    label,
+                    CultureInfo.CurrentCulture,
+                    FlowDirection.LeftToRight,
+                    typeface,
+                    12.0,
+                    Brushes.Black,
+                    ppd);
+                // Chip chrome: Padding(7+4) + Border(2) + RemoveBtn(4+4+11) + Margin(4) + buffer(2) = 38px.
+                width = Math.Ceiling(ft.WidthIncludingTrailingWhitespace) + 38.0;
+                _chipWidthCache[label] = width;
+            }
+
+            chipWidths[i] = width;
         }
 
         // Fast path: if all chips fit (and no hard-cap overflow), show all of them without reserving +N space.

@@ -93,6 +93,7 @@ public class LogViewer : Control
     private ButtonBase? _copyButton;
     private ButtonBase? _clearButton;
     private bool _userScrolledAway;
+    private System.Windows.Threading.DispatcherTimer? _filterDebounceTimer;
 
     /// <summary>Identifies the <see cref="ClearRequested"/> routed event.</summary>
     public static readonly RoutedEvent ClearRequestedEvent =
@@ -125,6 +126,14 @@ public class LogViewer : Control
             typeof(LogLevel),
             typeof(LogViewer),
             new FrameworkPropertyMetadata(LogLevel.Trace, OnFilterChanged));
+
+    /// <summary>Identifies the <see cref="SearchDebounceMs"/> dependency property.</summary>
+    public static readonly DependencyProperty SearchDebounceMsProperty =
+        DependencyProperty.Register(
+            nameof(SearchDebounceMs),
+            typeof(int),
+            typeof(LogViewer),
+            new FrameworkPropertyMetadata(150));
 
     /// <summary>Identifies the <see cref="AutoScroll"/> dependency property.</summary>
     public static readonly DependencyProperty AutoScrollProperty =
@@ -269,6 +278,13 @@ public class LogViewer : Control
         set => SetValue(ShowToolbarProperty, value);
     }
 
+    /// <summary>Gets or sets the debounce delay in milliseconds for <see cref="SearchText"/> filtering while loaded (default 150).</summary>
+    public int SearchDebounceMs
+    {
+        get => (int)GetValue(SearchDebounceMsProperty);
+        set => SetValue(SearchDebounceMsProperty, value);
+    }
+
     /// <summary>Gets or sets whether long log lines wrap instead of scrolling horizontally.</summary>
     public bool WrapText
     {
@@ -378,7 +394,11 @@ public class LogViewer : Control
 
     private void OnLoaded(object sender, RoutedEventArgs e) => AttachSource(ItemsSource);
 
-    private void OnUnloaded(object sender, RoutedEventArgs e) => DetachSource();
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        DetachSource();
+        DisposeFilterDebounceTimer();
+    }
 
     private void OnListBoxLoaded(object sender, RoutedEventArgs e)
     {
@@ -428,9 +448,50 @@ public class LogViewer : Control
 
     private static void OnFilterChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is LogViewer viewer)
+        if (d is not LogViewer viewer)
         {
-            viewer.RebuildFilteredEntries();
+            return;
+        }
+
+        // Only SearchText keystrokes are debounced while loaded; programmatic/filter changes stay immediate.
+        if (e.Property == SearchTextProperty && viewer.IsLoaded && viewer.SearchDebounceMs > 0)
+        {
+            viewer.ScheduleFilterRefresh();
+            return;
+        }
+
+        viewer.RebuildFilteredEntries();
+    }
+
+    private void ScheduleFilterRefresh()
+    {
+        if (_filterDebounceTimer is null)
+        {
+            _filterDebounceTimer = new System.Windows.Threading.DispatcherTimer();
+            _filterDebounceTimer.Tick += OnFilterDebounceTick;
+        }
+        else
+        {
+            _filterDebounceTimer.Stop();
+        }
+
+        _filterDebounceTimer.Interval = TimeSpan.FromMilliseconds(Math.Max(1, SearchDebounceMs));
+        _filterDebounceTimer.Start();
+    }
+
+    private void OnFilterDebounceTick(object? sender, EventArgs e)
+    {
+        _filterDebounceTimer?.Stop();
+        RebuildFilteredEntries();
+    }
+
+    private void DisposeFilterDebounceTimer()
+    {
+        if (_filterDebounceTimer is not null)
+        {
+            _filterDebounceTimer.Stop();
+            _filterDebounceTimer.Tick -= OnFilterDebounceTick;
+            _filterDebounceTimer = null;
         }
     }
 

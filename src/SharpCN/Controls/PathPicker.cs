@@ -2,6 +2,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Threading;
 using Microsoft.Win32;
 
 namespace SharpCN.Controls;
@@ -32,6 +33,7 @@ public class PathPicker : Control
 
     private ButtonBase? _browseButton;
     private ButtonBase? _clearButton;
+    private DispatcherTimer? _validationDebounceTimer;
 
     /// <summary>Identifies the <see cref="PathChanged"/> routed event.</summary>
     public static readonly RoutedEvent PathChangedEvent =
@@ -154,6 +156,12 @@ public class PathPicker : Control
         FocusableProperty.OverrideMetadata(
             typeof(PathPicker),
             new FrameworkPropertyMetadata(false));
+    }
+
+    /// <summary>Initializes a new instance of the <see cref="PathPicker"/> class.</summary>
+    public PathPicker()
+    {
+        Unloaded += (_, _) => _validationDebounceTimer?.Stop();
     }
 
     /// <summary>Occurs when <see cref="Path"/> changes.</summary>
@@ -380,11 +388,49 @@ public class PathPicker : Control
 
         if (!ValidateExistence || !hasPath)
         {
+            _validationDebounceTimer?.Stop();
             IsPathValid = true;
             HasValidationError = false;
             return;
         }
 
+        // While the user is typing in a loaded control, defer filesystem checks so slow/network
+        // paths do not block the UI thread on every keystroke.
+        if (IsLoaded)
+        {
+            if (_validationDebounceTimer is null)
+            {
+                _validationDebounceTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+                _validationDebounceTimer.Tick += OnValidationDebounceTick;
+            }
+            else
+            {
+                _validationDebounceTimer.Stop();
+            }
+
+            _validationDebounceTimer.Start();
+            return;
+        }
+
+        ValidateExistenceNow(trimmed);
+    }
+
+    private void OnValidationDebounceTick(object? sender, EventArgs e)
+    {
+        _validationDebounceTimer?.Stop();
+        string trimmed = (Path ?? string.Empty).Trim();
+        if (!ValidateExistence || string.IsNullOrEmpty(trimmed))
+        {
+            IsPathValid = true;
+            HasValidationError = false;
+            return;
+        }
+
+        ValidateExistenceNow(trimmed);
+    }
+
+    private void ValidateExistenceNow(string trimmed)
+    {
         bool exists = Mode switch
         {
             PathPickerMode.OpenFolder => Directory.Exists(trimmed),

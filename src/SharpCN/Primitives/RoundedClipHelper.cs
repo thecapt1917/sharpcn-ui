@@ -48,19 +48,17 @@ public static class RoundedClipHelper
         if ((bool)e.NewValue)
         {
             border.Loaded += OnBorderLayoutTrigger;
+            border.Unloaded += OnBorderUnloadedTrigger;
             border.SizeChanged += OnBorderSizeChanged;
-            DependencyPropertyDescriptor.FromProperty(Border.CornerRadiusProperty, typeof(Border))?.AddValueChanged(border, OnBorderCornerRadiusChanged);
-            DependencyPropertyDescriptor.FromProperty(Border.BorderThicknessProperty, typeof(Border))?.AddValueChanged(border, OnBorderThicknessChanged);
-            DependencyPropertyDescriptor.FromProperty(Border.PaddingProperty, typeof(Border))?.AddValueChanged(border, OnBorderPaddingChanged);
+            SubscribePropertyChanges(border);
             UpdateClip(border);
         }
         else
         {
             border.Loaded -= OnBorderLayoutTrigger;
+            border.Unloaded -= OnBorderUnloadedTrigger;
             border.SizeChanged -= OnBorderSizeChanged;
-            DependencyPropertyDescriptor.FromProperty(Border.CornerRadiusProperty, typeof(Border))?.RemoveValueChanged(border, OnBorderCornerRadiusChanged);
-            DependencyPropertyDescriptor.FromProperty(Border.BorderThicknessProperty, typeof(Border))?.RemoveValueChanged(border, OnBorderThicknessChanged);
-            DependencyPropertyDescriptor.FromProperty(Border.PaddingProperty, typeof(Border))?.RemoveValueChanged(border, OnBorderPaddingChanged);
+            UnsubscribePropertyChanges(border);
             border.ClearValue(LastClipKeyProperty);
             if (border.Child is not null)
             {
@@ -69,11 +67,36 @@ public static class RoundedClipHelper
         }
     }
 
+    private static void SubscribePropertyChanges(Border border)
+    {
+        DependencyPropertyDescriptor.FromProperty(Border.CornerRadiusProperty, typeof(Border))?.AddValueChanged(border, OnBorderCornerRadiusChanged);
+        DependencyPropertyDescriptor.FromProperty(Border.BorderThicknessProperty, typeof(Border))?.AddValueChanged(border, OnBorderThicknessChanged);
+        DependencyPropertyDescriptor.FromProperty(Border.PaddingProperty, typeof(Border))?.AddValueChanged(border, OnBorderPaddingChanged);
+    }
+
+    private static void UnsubscribePropertyChanges(Border border)
+    {
+        DependencyPropertyDescriptor.FromProperty(Border.CornerRadiusProperty, typeof(Border))?.RemoveValueChanged(border, OnBorderCornerRadiusChanged);
+        DependencyPropertyDescriptor.FromProperty(Border.BorderThicknessProperty, typeof(Border))?.RemoveValueChanged(border, OnBorderThicknessChanged);
+        DependencyPropertyDescriptor.FromProperty(Border.PaddingProperty, typeof(Border))?.RemoveValueChanged(border, OnBorderPaddingChanged);
+    }
+
     private static void OnBorderLayoutTrigger(object sender, RoutedEventArgs e)
     {
         if (sender is Border border)
         {
+            // Re-subscribe after reload so unloaded borders do not retain DPD value-changed handlers.
+            UnsubscribePropertyChanges(border);
+            SubscribePropertyChanges(border);
             UpdateClip(border);
+        }
+    }
+
+    private static void OnBorderUnloadedTrigger(object sender, RoutedEventArgs e)
+    {
+        if (sender is Border border)
+        {
+            UnsubscribePropertyChanges(border);
         }
     }
 
