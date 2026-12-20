@@ -103,11 +103,11 @@ dotnet add package SharpCN.Icons
 ```csharp
 using SharpCN.Theming;
 
-ThemeManager.Mode = SharpThemeMode.Dark;
-ThemeManager.BaseColor = SharpBaseColor.Zinc;
-ThemeManager.AccentColor = SharpAccentColor.Blue;
-ThemeManager.Density = SharpDensity.Compact;
-ThemeManager.Radius = 8;
+ThemeManager.SetMode(SharpThemeMode.Dark);
+ThemeManager.SetBaseColor(BaseColorPreset.Zinc);
+ThemeManager.SetAccentColor(AccentColorPreset.Blue);
+ThemeManager.SetDensity(SharpDensity.Compact);
+ThemeManager.SetRadius(8);
 ```
 
 ## Control Catalog

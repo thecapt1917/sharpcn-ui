@@ -55,6 +55,25 @@ public sealed class CssThemeParserTests
     }
 
     [Fact]
+    public void Parse_CombinedRootAndDarkSelector_AppliesToBothModesOnce()
+    {
+        const string css = """
+            :root, .dark {
+              --radius: 8px;
+              --background: #000000;
+            }
+            """;
+
+        CssThemeParseResult result = CssThemeParser.Parse(css);
+
+        Assert.Equal(8.0, result.Theme.BaseRadius);
+        Assert.Equal(Color.FromRgb(0, 0, 0), result.Theme.Light.Background);
+        Assert.Equal(Color.FromRgb(0, 0, 0), result.Theme.Dark.Background);
+        Assert.Equal(2, result.AppliedLightTokens);
+        Assert.Equal(1, result.AppliedDarkTokens);
+    }
+
+    [Fact]
     public void Parse_MalformedValues_ProducesWarningsGracefully()
     {
         const string css = """

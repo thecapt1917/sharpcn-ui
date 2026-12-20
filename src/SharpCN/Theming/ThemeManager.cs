@@ -131,6 +131,9 @@ public static class ThemeManager
     /// <summary>Gets the active UI density preset.</summary>
     public static SharpDensity Density => _density;
 
+    /// <summary>Gets whether the active <see cref="SharpTheme"/> was applied as a custom theme (via <see cref="ApplyTheme"/> or <see cref="ApplyCssTheme"/>) rather than a built-in preset.</summary>
+    public static bool IsCustomTheme => _isCustomTheme;
+
     /// <summary>Gets the currently applied <see cref="SharpTheme"/>.</summary>
     public static SharpTheme CurrentTheme => _currentTheme;
 
@@ -185,6 +188,8 @@ public static class ThemeManager
     /// Applies one or more theme settings in a single batched update, refreshing all registered
     /// <see cref="SharpThemeDictionary"/> instances and raising <see cref="ThemeChanged"/> only once.
     /// Any parameter left <see langword="null"/> retains its current value.
+    /// Setting <paramref name="baseColor"/> or <paramref name="accentColor"/> replaces any custom theme
+    /// applied via <see cref="ApplyTheme"/> with the corresponding built-in preset.
     /// </summary>
     public static void Apply(
         SharpThemeMode? mode = null,
@@ -220,7 +225,11 @@ public static class ThemeManager
         if (radius is double newRadius)
         {
             _radius = Math.Max(0.0, newRadius);
-            if (!_isCustomTheme)
+            if (_isCustomTheme)
+            {
+                _currentTheme = new SharpTheme(_currentTheme.Name, _currentTheme.Light, _currentTheme.Dark, _radius);
+            }
+            else
             {
                 presetChanged = true;
             }
@@ -273,6 +282,7 @@ public static class ThemeManager
 
     /// <summary>
     /// Sets the built-in base color preset and refreshes the active theme.
+    /// This replaces any custom theme applied via <see cref="ApplyTheme"/>.
     /// </summary>
     public static void SetBaseColor(BaseColorPreset baseColor)
     {
@@ -284,6 +294,7 @@ public static class ThemeManager
 
     /// <summary>
     /// Sets the built-in accent color preset and refreshes the active theme.
+    /// This replaces any custom theme applied via <see cref="ApplyTheme"/>.
     /// </summary>
     public static void SetAccentColor(AccentColorPreset accentColor)
     {
@@ -299,10 +310,9 @@ public static class ThemeManager
     public static void SetRadius(double baseRadius)
     {
         _radius = Math.Max(0.0, baseRadius);
-        if (!_isCustomTheme)
-        {
-            _currentTheme = BuiltInThemes.GetTheme(_baseColor, _accentColor, _radius);
-        }
+        _currentTheme = _isCustomTheme
+            ? new SharpTheme(_currentTheme.Name, _currentTheme.Light, _currentTheme.Dark, _radius)
+            : BuiltInThemes.GetTheme(_baseColor, _accentColor, _radius);
 
         ApplyAll();
     }
@@ -327,7 +337,7 @@ public static class ThemeManager
     /// <returns>The parse result including applied token counts and warnings.</returns>
     public static CssThemeParseResult ApplyCssTheme(string css, string themeName = "Custom CSS")
     {
-        var result = CssThemeParser.Parse(css, BuiltInThemes.GetTheme(_baseColor, _accentColor, _radius), themeName);
+        var result = CssThemeParser.Parse(css, _currentTheme, themeName);
         if (result.HasAppliedChanges)
         {
             ApplyTheme(result.Theme);
@@ -338,6 +348,7 @@ public static class ThemeManager
 
     /// <summary>
     /// Resets the theme back to the built-in presets (<see cref="BaseColor"/> and <see cref="AccentColor"/>).
+    /// This replaces any custom theme applied via <see cref="ApplyTheme"/>.
     /// </summary>
     public static void ResetToBuiltIn()
     {

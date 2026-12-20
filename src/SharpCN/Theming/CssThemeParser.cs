@@ -101,19 +101,37 @@ public static partial class CssThemeParser
                 string selector = block.Groups[1].Value.Trim();
                 string body = block.Groups[2].Value;
 
-                bool isDark = selector.Contains(".dark", StringComparison.OrdinalIgnoreCase) ||
-                              selector.Contains("[data-theme=\"dark\"]", StringComparison.OrdinalIgnoreCase);
-                bool isLight = selector.Contains(":root", StringComparison.OrdinalIgnoreCase) ||
-                               selector.Contains(".light", StringComparison.OrdinalIgnoreCase) ||
-                               (!isDark && selector.Contains("html", StringComparison.OrdinalIgnoreCase));
+                // A selector list like ":root, .dark" applies the same declarations to both modes.
+                bool hasDark = false;
+                bool hasLight = false;
+                foreach (string part in selector.Split(','))
+                {
+                    string trimmed = part.Trim();
+                    bool partDark = trimmed.Contains(".dark", StringComparison.OrdinalIgnoreCase) ||
+                                    trimmed.Contains("[data-theme=\"dark\"]", StringComparison.OrdinalIgnoreCase);
+                    bool partLight = !partDark &&
+                                     (trimmed.Contains(":root", StringComparison.OrdinalIgnoreCase) ||
+                                      trimmed.Contains(".light", StringComparison.OrdinalIgnoreCase) ||
+                                      trimmed.Contains("html", StringComparison.OrdinalIgnoreCase));
 
-                if (isDark)
-                {
-                    ApplyDeclarations(body, ref dark, ref baseRadius, ref appliedDark, warnings, ignored);
+                    if (partDark)
+                    {
+                        hasDark = true;
+                    }
+                    else if (partLight)
+                    {
+                        hasLight = true;
+                    }
                 }
-                else if (isLight)
+
+                if (hasLight)
                 {
-                    ApplyDeclarations(body, ref light, ref baseRadius, ref appliedLight, warnings, ignored);
+                    ApplyDeclarations(body, ref light, ref baseRadius, ref appliedLight, warnings, ignored, processRadius: true);
+                }
+
+                if (hasDark)
+                {
+                    ApplyDeclarations(body, ref dark, ref baseRadius, ref appliedDark, warnings, ignored, processRadius: !hasLight);
                 }
             }
         }
@@ -128,7 +146,8 @@ public static partial class CssThemeParser
         ref double baseRadius,
         ref int appliedCount,
         List<string> warnings,
-        List<string> ignored)
+        List<string> ignored,
+        bool processRadius = true)
     {
         foreach (Match match in CssDeclarationRegex().Matches(body))
         {
@@ -137,6 +156,11 @@ public static partial class CssThemeParser
 
             if (name == "radius")
             {
+                if (!processRadius)
+                {
+                    continue;
+                }
+
                 if (TryParseRadius(rawValue, out double parsedRadius))
                 {
                     baseRadius = parsedRadius;

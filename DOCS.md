@@ -14,7 +14,7 @@ Comprehensive, concise technical reference for developing, theming, extending, a
 ### Core Namespaces (`xmlns:sh="urn:sharpcn"`)
 
 - `SharpCN.Controls` — 50+ WPF controls (`Button`, `Input`, `Select`, `DataTable`, `Toaster`, `SharpWindow`, `DocumentTabs`, `PropertyGrid`, etc.)
-- `SharpCN.Theming` — `SharpThemeDictionary`, `ThemeManager`, `SharpThemeMode`, `SharpBaseColor`, `SharpAccentColor`, `SharpDensity`, `CssThemeParser`
+- `SharpCN.Theming` — `SharpThemeDictionary`, `ThemeManager`, `SharpThemeMode`, `BaseColorPreset`, `AccentColorPreset`, `SharpDensity`, `SharpTheme`, `SharpColorTokens`, `CssThemeParser`
 - `SharpCN.Primitives` — `MotionHelper`, `RoundedClipHelper`, `FocusRingHelper`, `SharpPopup`, `OverlayHost`
 - `SharpCN.Icons` — Built-in core `Icon` (`SharpIconKind`) and optional `LucideIcon` (`LucideIconKind` in `SharpCN.Icons`)
 - `SharpCN.Converters` — Zero-dependency value converters (`CornerRadiusClampConverter`, `BooleanToVisibilityConverter`, `NullToVisibilityConverter`, etc.)
@@ -71,11 +71,23 @@ All control templates bind via `{DynamicResource ...}` so theme, accent, radius,
 ```csharp
 using SharpCN.Theming;
 
-ThemeManager.Mode = SharpThemeMode.Dark;        // Light, Dark, System
-ThemeManager.BaseColor = SharpBaseColor.Zinc;   // Neutral, Slate, Zinc, Gray, Stone
-ThemeManager.AccentColor = SharpAccentColor.Blue;
-ThemeManager.Density = SharpDensity.Compact;    // Default, Compact
-ThemeManager.Radius = 8;                        // 0..16 px
+ThemeManager.SetMode(SharpThemeMode.Dark);          // Light, Dark, System
+ThemeManager.SetBaseColor(BaseColorPreset.Zinc);    // Neutral, Slate, Zinc, Gray, Stone
+ThemeManager.SetAccentColor(AccentColorPreset.Blue);
+ThemeManager.SetDensity(SharpDensity.Compact);      // Default, Compact
+ThemeManager.SetRadius(8);                          // 0..16 px
+
+// Custom palettes: build any SharpTheme and apply it (IsCustomTheme becomes true;
+// SetBaseColor/SetAccentColor/ResetToBuiltIn replace it again).
+var baseTheme = BuiltInThemes.GetTheme();
+ThemeManager.ApplyTheme(new SharpTheme(
+    "Brand",
+    baseTheme.Light with { Primary = ColorMath.FromOklch(0.55, 0.20, 150) },
+    baseTheme.Dark with { Primary = ColorMath.FromOklch(0.70, 0.17, 150) },
+    baseRadius: 8));
+
+// Or apply a shadcn/ui CSS snippet (:root / .dark); omitted tokens keep the active theme.
+ThemeManager.ApplyCssTheme(":root { --primary: oklch(0.55 0.2 150); }", "Brand CSS");
 ```
 
 > **Note:** SharpCN intentionally uses `SharpThemeMode` (not `ThemeMode`) to avoid `CS0104` ambiguity with `.NET 10` WPF's built-in `System.Windows.ThemeMode`.

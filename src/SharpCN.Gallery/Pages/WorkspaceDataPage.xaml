@@ -166,7 +166,7 @@
                     <TextBlock Text="Acme Studio" FontWeight="SemiBold" FontSize="13" Margin="6,0,0,0" />
                   </sh:Sidebar.Header>
                   <sh:Sidebar.Footer>
-                    <TextBlock Text="v1.0.0 · Pro" FontSize="11" Foreground="{DynamicResource Sh.Brush.MutedForeground}" Margin="4,0" />
+                    <TextBlock Text="v1.1.0 · Pro" FontSize="11" Foreground="{DynamicResource Sh.Brush.MutedForeground}" Margin="4,0" />
                   </sh:Sidebar.Footer>
                   <sh:SidebarGroup Header="WORKSPACE">
                     <sh:SidebarMenuItem Label="Overview" IconKind="Home" IsActive="True" Click="OnSidebarItemClick" />
