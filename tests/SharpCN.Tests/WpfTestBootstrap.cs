@@ -3,6 +3,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using SharpCN.Primitives;
+using Xunit;
+
+// WPF STA tests share global Application and ThemeManager state; parallel execution is unsafe.
+[assembly: CollectionBehavior(DisableTestParallelization = true)]
 
 namespace SharpCN.Tests;
 
