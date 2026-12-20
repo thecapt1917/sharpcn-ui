@@ -22,6 +22,15 @@ SharpCN-UI brings the clean design tokens, live theming, fluid micro-interaction
 | :---: | :---: |
 | ![SharpCN-UI Preview 2](https://i.postimg.cc/28F96vPh/image2.png) | ![SharpCN-UI Preview 3](https://i.postimg.cc/kMWf1KXC/image.png) |
 
+### Live Demo Gallery
+
+Download the latest **SharpCN.Gallery** desktop showcase from the [Releases page](https://github.com/thecapt1917/sharpcn-ui/releases/latest) (`SharpCN.Gallery-v<version>-win-x64.zip`, requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)). It includes every control with live theme customizer, `Ctrl+K` command palette, charts, and workspace demos.
+
+Or run it from source:
+```powershell
+dotnet run --project src/SharpCN.Gallery
+```
+
 ## Highlights
 
 - **Zero Third-Party Dependencies:** Both `SharpCN` and `SharpCN.Icons` have zero external `<PackageReference>` dependencies.
@@ -110,6 +119,21 @@ ThemeManager.SetDensity(SharpDensity.Compact);
 ThemeManager.SetRadius(8);
 ```
 
+### Using an AI coding agent?
+
+Copy this prompt into your agent (Claude Code, Cursor, Copilot, OpenCode, Codex, ...) inside your WPF project:
+
+```text
+Install and use SharpCN in this project. First read the LLM usage guide:
+https://raw.githubusercontent.com/thecapt1917/sharpcn-ui/main/LLM.md
+
+Then:
+1. Add the SharpCN NuGet package (dotnet add package SharpCN).
+2. Register SharpThemeDictionary in App.xaml.
+3. Wrap the main window content in SharpWindow > OverlayHost.
+4. Rewrite/build the UI using SharpCN controls and Sh.* DynamicResource tokens, following LLM.md.
+```
+
 ## Control Catalog
 
 - **Inputs & Forms:** `Button`, `SplitButton`, `Toggle`, `ToggleGroup`, `Input` (with password reveal & Caps Lock indicator), `Textarea`, `Checkbox`, `RadioGroup`, `Switch`, `Slider` (single & range), `Select`, `Combobox` (single, multi-select & removable chips), `NumberBox`, `ColorPicker`, `DatePicker`, `Calendar`, `TimePicker`, `TagInput`, `ShortcutInput`, `FileDropZone`, `PathPicker` (`OpenFile`, `SaveFile`, `OpenFolder`), `FormField`
@@ -138,6 +162,7 @@ dotnet pack SharpCN.slnx -c Release --no-build -o artifacts/packages
 ## Documentation
 
 - **[Developer Guide (`DOCS.md`)](DOCS.md)** — Architecture, resource tokens, GPU hover/press motion (`MotionHelper`), rounded-corner clipping (`RoundedClipHelper`), `ToastService`, and coding standards.
+- **[LLM Usage Guide (`LLM.md`)](LLM.md)** — Compact, task-oriented reference for AI coding agents (setup, control cheat sheet, theming API, gotchas).
 - **[GitHub Repository](https://github.com/thecapt1917/sharpcn-ui)** — Source code, issues, and releases by [@thecapt1917](https://github.com/thecapt1917).
 
 ## License
