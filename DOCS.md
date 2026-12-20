@@ -9,7 +9,7 @@ Comprehensive, concise technical reference for developing, theming, extending, a
 | **SharpCN** | `src/SharpCN` | Core controls, theming engine, motion/clip primitives, built-in icons | **0** |
 | **SharpCN.Icons** | `src/SharpCN.Icons` | Optional expanded Lucide vector icon pack (120 icons) | **0** |
 | **SharpCN.Gallery** | `src/SharpCN.Gallery` | Interactive showcase app with live Theme Customizer & `Ctrl+K` palette | Project refs only |
-| **SharpCN.Tests** | `tests/SharpCN.Tests` | xUnit STA test suite (`96` tests) with deterministic `WpfTestBootstrap` | xUnit / Test SDK |
+| **SharpCN.Tests** | `tests/SharpCN.Tests` | xUnit STA test suite (`137` tests) with deterministic `WpfTestBootstrap` | xUnit / Test SDK |
 
 ### Core Namespaces (`xmlns:sh="urn:sharpcn"`)
 
@@ -187,7 +187,7 @@ Toasts automatically stack as a Sonner-style depth deck (`Scale`, `TranslateY`, 
 # Build (Release, must produce 0 warnings and 0 errors)
 dotnet build SharpCN.slnx -c Release
 
-# Run full STA test suite (96 tests)
+# Run full STA test suite (137 tests)
 dotnet test SharpCN.slnx -c Release --no-build
 
 # Launch interactive Gallery showcase
