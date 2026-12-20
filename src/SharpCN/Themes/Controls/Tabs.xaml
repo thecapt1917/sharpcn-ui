@@ -50,7 +50,8 @@
                 <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
               </MultiDataTrigger.Conditions>
               <Setter TargetName="PART_PillBorder" Property="Background" Value="{DynamicResource Sh.Brush.Background}" />
-              <Setter TargetName="PART_PillBorder" Property="Effect" Value="{DynamicResource Sh.Shadow.Xs}" />
+              <Setter TargetName="PART_PillBorder" Property="BorderBrush" Value="{DynamicResource Sh.Brush.Border}" />
+              <Setter TargetName="PART_PillBorder" Property="BorderThickness" Value="1" />
               <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.Foreground}" />
             </MultiDataTrigger>
 

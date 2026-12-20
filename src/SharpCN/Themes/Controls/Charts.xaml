@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:SharpCN.Controls"
+                    xmlns:converters="clr-namespace:SharpCN.Converters">
+  <converters:BooleanToVisibilityConverter x:Key="ChartBoolToVis" />
+
+  <ControlTemplate x:Key="Sh.Template.ChartBase" TargetType="{x:Type controls:ChartBase}">
+    <Grid UseLayoutRounding="True" SnapsToDevicePixels="True">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <controls:ChartSurface x:Name="PART_Surface"
+                             Grid.Row="0"
+                             MinHeight="180" />
+
+      <ItemsControl Grid.Row="1"
+                    ItemsSource="{Binding LegendItems, RelativeSource={RelativeSource TemplatedParent}}"
+                    HorizontalAlignment="Center"
+                    Margin="0,10,0,0"
+                    Focusable="False"
+                    IsTabStop="False"
+                    Visibility="{TemplateBinding ShowLegend, Converter={StaticResource ChartBoolToVis}}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="{x:Type controls:ChartLegendItem}">
+            <StackPanel Orientation="Horizontal" Margin="8,2">
+              <Border Width="10"
+                      Height="10"
+                      CornerRadius="3"
+                      Background="{Binding Brush}"
+                      VerticalAlignment="Center"
+                      Margin="0,0,6,0" />
+              <TextBlock Text="{Binding Label}"
+                         FontFamily="{DynamicResource Sh.Font.Sans}"
+                         FontSize="11.5"
+                         Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                         VerticalAlignment="Center" />
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Grid>
+  </ControlTemplate>
+
+  <Style TargetType="{x:Type controls:BarChart}">
+    <Setter Property="MinHeight" Value="220" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="Template" Value="{StaticResource Sh.Template.ChartBase}" />
+  </Style>
+
+  <Style TargetType="{x:Type controls:LineChart}">
+    <Setter Property="MinHeight" Value="220" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="Template" Value="{StaticResource Sh.Template.ChartBase}" />
+  </Style>
+
+  <Style TargetType="{x:Type controls:DonutChart}">
+    <Setter Property="MinHeight" Value="220" />
+    <Setter Property="FontFamily" Value="{DynamicResource Sh.Font.Sans}" />
+    <Setter Property="Template" Value="{StaticResource Sh.Template.ChartBase}" />
+  </Style>
+</ResourceDictionary>

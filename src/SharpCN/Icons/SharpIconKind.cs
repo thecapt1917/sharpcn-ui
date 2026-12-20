@@ -118,5 +118,9 @@ public enum SharpIconKind
     /// <summary>Upload arrow tray icon.</summary>
     Upload,
     /// <summary>Keyboard icon.</summary>
-    Keyboard
+    Keyboard,
+    /// <summary>Closed padlock icon.</summary>
+    Lock,
+    /// <summary>Open padlock icon.</summary>
+    LockOpen
 }

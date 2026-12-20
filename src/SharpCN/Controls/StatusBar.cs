@@ -161,6 +161,27 @@ public class StatusBarItem : ContentControl
             return;
         }
 
+        Activate();
+    }
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!IsEnabled || e.Key is not (Key.Enter or Key.Space))
+        {
+            return;
+        }
+
+        if (IsInteractive || Command is not null)
+        {
+            Activate();
+            e.Handled = true;
+        }
+    }
+
+    private void Activate()
+    {
         RaiseEvent(new RoutedEventArgs(ClickEvent, this));
         if (Command?.CanExecute(CommandParameter) == true)
         {

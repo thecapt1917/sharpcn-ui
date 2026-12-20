@@ -126,6 +126,13 @@
                             Foreground="{TemplateBinding Foreground}"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center" />
+                <ContentPresenter x:Name="CustomIconPresenter"
+                                  Grid.Column="0"
+                                  Content="{TemplateBinding Icon}"
+                                  TextElement.Foreground="{TemplateBinding Foreground}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Visibility="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource SbNullToVis}}" />
                 <TextBlock Grid.Column="1"
                            Text="{TemplateBinding Label}"
                            Foreground="{TemplateBinding Foreground}"
@@ -136,19 +143,15 @@
                            VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis"
                            Visibility="{Binding IsCollapsed, RelativeSource={RelativeSource AncestorType={x:Type controls:Sidebar}}, Converter={StaticResource SbBoolInvToVis}}" />
-                <Border Grid.Column="2"
-                        Background="{DynamicResource Sh.Brush.Muted}"
-                        CornerRadius="{DynamicResource Sh.Radius.Xs}"
-                        Padding="5,1"
-                        Margin="6,0,0,0"
-                        VerticalAlignment="Center"
-                        Visibility="{Binding BadgeText, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource SbStringToVis}}">
-                  <TextBlock Text="{TemplateBinding BadgeText}"
-                             Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                             FontSize="11"
-                             FontWeight="Medium"
-                             Visibility="{Binding IsCollapsed, RelativeSource={RelativeSource AncestorType={x:Type controls:Sidebar}}, Converter={StaticResource SbBoolInvToVis}}" />
-                </Border>
+                <controls:Badge x:Name="ItemBadge"
+                                Grid.Column="2"
+                                Content="{TemplateBinding BadgeText}"
+                                Variant="{TemplateBinding BadgeVariant}"
+                                Padding="6,1"
+                                FontSize="11"
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                Visibility="{Binding BadgeText, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource SbStringToVis}}" />
               </Grid>
             </Grid>
           </Border>
@@ -156,6 +159,12 @@
             <Trigger Property="IconKind" Value="None">
               <Setter TargetName="ItemIcon" Property="Visibility" Value="Collapsed" />
             </Trigger>
+            <DataTrigger Binding="{Binding Icon, RelativeSource={RelativeSource Self}, Converter={StaticResource SbNullToVis}}" Value="Visible">
+              <Setter TargetName="ItemIcon" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsCollapsed, RelativeSource={RelativeSource AncestorType={x:Type controls:Sidebar}}}" Value="True">
+              <Setter TargetName="ItemBadge" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
             <Trigger Property="IsMouseOver" Value="True">
               <Setter TargetName="PART_HoverOverlay" Property="primitives:MotionHelper.IsHoverActive" Value="True" />
               <Setter Property="Foreground" Value="{DynamicResource Sh.Brush.SidebarAccentForeground}" />

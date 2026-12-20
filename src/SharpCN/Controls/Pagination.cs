@@ -160,6 +160,7 @@ public class Pagination : Control
         RebuildItems();
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1859:Use concrete types when possible for improved performance", Justification = "Signature required by WPF CoerceValueCallback delegate.")]
     private static object CoerceCurrentPage(DependencyObject d, object baseValue)
     {
         if (d is Pagination pagination && baseValue is int page)
@@ -248,7 +249,7 @@ public class Pagination : Control
                 {
                     Variant = isActive ? ButtonVariant.Outline : ButtonVariant.Ghost,
                     Size = ButtonSize.IconSm,
-                    Content = pageNum.ToString(),
+                    Content = pageNum.ToString(System.Globalization.CultureInfo.InvariantCulture),
                     Margin = new Thickness(2, 0, 2, 0)
                 };
                 pageBtn.Click += (_, _) => CurrentPage = pageNum;

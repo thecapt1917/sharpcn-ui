@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
@@ -137,6 +138,16 @@ public class Calendar : Control
     public Calendar()
     {
         SelectedDates = [];
+        SelectedDates.CollectionChanged += OnSelectedDatesChanged;
+    }
+
+    private void OnSelectedDatesChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (SelectionMode == CalendarSelectionMode.Multiple)
+        {
+            RebuildDays();
+            RaiseEvent(new RoutedEventArgs(SelectionChangedEvent, this));
+        }
     }
 
     /// <summary>Occurs when the selected date, dates, or range changes.</summary>
@@ -266,15 +277,13 @@ public class Calendar : Control
                 break;
 
             case CalendarSelectionMode.Multiple:
-                if (SelectedDates.Contains(d))
-                {
-                    SelectedDates.Remove(d);
-                }
-                else
+                if (!SelectedDates.Remove(d))
                 {
                     SelectedDates.Add(d);
                 }
                 break;
+
+            // SelectionChanged is raised by OnSelectedDatesChanged for Multiple mode.
 
             case CalendarSelectionMode.Range:
                 if (!SelectedRangeStart.HasValue || SelectedRangeEnd.HasValue)
@@ -300,7 +309,10 @@ public class Calendar : Control
         }
 
         RebuildDays();
-        RaiseEvent(new RoutedEventArgs(SelectionChangedEvent, this));
+        if (SelectionMode != CalendarSelectionMode.Multiple)
+        {
+            RaiseEvent(new RoutedEventArgs(SelectionChangedEvent, this));
+        }
     }
 
     /// <inheritdoc />

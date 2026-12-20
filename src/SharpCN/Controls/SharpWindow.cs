@@ -30,7 +30,7 @@ public class SharpWindow : Window
             nameof(ShowTitleBar),
             typeof(bool),
             typeof(SharpWindow),
-            new FrameworkPropertyMetadata(true));
+            new FrameworkPropertyMetadata(true, OnTitleBarPropertyChanged));
 
     /// <summary>Identifies the <see cref="TitleBarHeight"/> dependency property.</summary>
     public static readonly DependencyProperty TitleBarHeightProperty =
@@ -38,7 +38,7 @@ public class SharpWindow : Window
             nameof(TitleBarHeight),
             typeof(double),
             typeof(SharpWindow),
-            new FrameworkPropertyMetadata(38.0));
+            new FrameworkPropertyMetadata(38.0, OnTitleBarPropertyChanged));
 
     /// <summary>Identifies the <see cref="TitleBarContent"/> dependency property.</summary>
     public static readonly DependencyProperty TitleBarContentProperty =
@@ -91,7 +91,12 @@ public class SharpWindow : Window
 
         SourceInitialized += OnSourceInitialized;
         Closed += OnWindowClosed;
-        ThemeManager.ThemeChanged += OnThemeChanged;
+        Loaded += OnLoaded;
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        SyncWindowChrome();
     }
 
     /// <summary>Gets or sets whether the built-in SharpCN titlebar is shown.</summary>
@@ -178,6 +183,8 @@ public class SharpWindow : Window
 
     private void OnSourceInitialized(object? sender, EventArgs e)
     {
+        ThemeManager.ThemeChanged -= OnThemeChanged;
+        ThemeManager.ThemeChanged += OnThemeChanged;
         ApplyDwmAttributes();
     }
 
@@ -198,6 +205,52 @@ public class SharpWindow : Window
         ThemeManager.ThemeChanged -= OnThemeChanged;
         SourceInitialized -= OnSourceInitialized;
         Closed -= OnWindowClosed;
+        Loaded -= OnLoaded;
+    }
+
+    private static void OnTitleBarPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is SharpWindow window)
+        {
+            window.SyncWindowChrome();
+        }
+    }
+
+    private void SyncWindowChrome()
+    {
+        System.Windows.Shell.WindowChrome? current = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
+        if (current is null)
+        {
+            return;
+        }
+
+        double captionHeight;
+        if (ShowTitleBar)
+        {
+            captionHeight = double.IsNaN(TitleBarHeight) || TitleBarHeight < 0 ? 0.0 : TitleBarHeight;
+        }
+        else
+        {
+            captionHeight = 0.0;
+        }
+
+        if (Math.Abs(current.CaptionHeight - captionHeight) < 0.01)
+        {
+            return;
+        }
+
+        var chrome = new System.Windows.Shell.WindowChrome
+        {
+            CaptionHeight = captionHeight,
+            CornerRadius = current.CornerRadius,
+            GlassFrameThickness = current.GlassFrameThickness,
+            ResizeBorderThickness = current.ResizeBorderThickness,
+            UseAeroCaptionButtons = current.UseAeroCaptionButtons
+        };
+
+        // Set the attached WindowChrome property to a value with unchanged key fields; WPF compares
+        // the resolved operation and applies the new caption height on the live chrome.
+        System.Windows.Shell.WindowChrome.SetWindowChrome(this, chrome);
     }
 
     private static void OnDwmPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

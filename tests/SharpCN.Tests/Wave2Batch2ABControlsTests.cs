@@ -163,6 +163,26 @@ public class Wave2Batch2ABControlsTests
     }
 
     [Fact]
+    public void Tooltip_ClosesWhenDisabledOrHidden()
+    {
+        RunOnSta(() =>
+        {
+            var tooltip = new Tooltip { Text = "Tip", IsOpen = true };
+            Assert.True(tooltip.IsOpen);
+
+            tooltip.IsEnabled = false;
+            Assert.False(tooltip.IsOpen);
+
+            tooltip.IsEnabled = true;
+            tooltip.IsOpen = true;
+            Assert.True(tooltip.IsOpen);
+
+            tooltip.Visibility = Visibility.Collapsed;
+            Assert.False(tooltip.IsOpen);
+        });
+    }
+
+    [Fact]
     public void Batch2AB_AllControlTemplatesInstantiateWithoutError()
     {
         RunOnSta(() =>

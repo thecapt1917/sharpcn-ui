@@ -61,6 +61,12 @@ public class Accordion : ItemsControl
         set => SetValue(IsCollapsibleProperty, value);
     }
 
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) => item is AccordionItem;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new AccordionItem();
+
     internal void HandleItemToggleRequest(AccordionItem item)
     {
         if (item.IsExpanded)
@@ -77,7 +83,8 @@ public class Accordion : ItemsControl
         {
             foreach (object? obj in Items)
             {
-                if (obj is AccordionItem other && !ReferenceEquals(other, item) && other.IsExpanded)
+                AccordionItem? other = obj as AccordionItem ?? (obj is not null ? ItemContainerGenerator.ContainerFromItem(obj) as AccordionItem : null);
+                if (other is not null && !ReferenceEquals(other, item) && other.IsExpanded)
                 {
                     other.IsExpanded = false;
                 }

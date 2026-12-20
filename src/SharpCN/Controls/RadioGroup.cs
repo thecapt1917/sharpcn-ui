@@ -110,6 +110,26 @@ public class RadioGroup : ItemsControl
     protected override bool IsItemItsOwnContainerOverride(object item) => item is RadioGroupItem;
 
     /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() =>
+        new RadioGroupItem { GroupName = _groupName, OwnerGroup = this };
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is RadioGroupItem radio)
+        {
+            radio.GroupName = _groupName;
+            radio.OwnerGroup = this;
+            if (!ReferenceEquals(radio, item))
+            {
+                radio.Value = item;
+                radio.IsChecked = SelectedValue is not null && Equals(item, SelectedValue);
+            }
+        }
+    }
+
+    /// <inheritdoc />
     protected override void OnItemsChanged(NotifyCollectionChangedEventArgs e)
     {
         base.OnItemsChanged(e);
@@ -137,7 +157,8 @@ public class RadioGroup : ItemsControl
         {
             foreach (object obj in Items)
             {
-                if (obj is RadioGroupItem item)
+                RadioGroupItem? item = obj as RadioGroupItem ?? ItemContainerGenerator.ContainerFromItem(obj) as RadioGroupItem;
+                if (item is not null)
                 {
                     item.GroupName = _groupName;
                     item.OwnerGroup = this;
@@ -170,15 +191,7 @@ public class RadioGroup : ItemsControl
             return;
         }
 
-        List<RadioGroupItem> enabledItems = [];
-        foreach (object obj in Items)
-        {
-            if (obj is RadioGroupItem item && item.IsEnabled)
-            {
-                enabledItems.Add(item);
-            }
-        }
-
+        List<RadioGroupItem> enabledItems = GetEnabledRadioItems();
         if (enabledItems.Count == 0)
         {
             return;
@@ -195,6 +208,24 @@ public class RadioGroup : ItemsControl
         nextItem.IsChecked = true;
         nextItem.Focus();
         e.Handled = true;
+    }
+
+    private List<RadioGroupItem> GetEnabledRadioItems()
+    {
+        var enabledItems = new List<RadioGroupItem>();
+        int count = Items.Count;
+        for (int i = 0; i < count; i++)
+        {
+            object? obj = Items[i];
+            RadioGroupItem? item = obj as RadioGroupItem
+                ?? ItemContainerGenerator.ContainerFromIndex(i) as RadioGroupItem;
+            if (item is not null && item.IsEnabled)
+            {
+                enabledItems.Add(item);
+            }
+        }
+
+        return enabledItems;
     }
 }
 

@@ -332,16 +332,16 @@ public class TimePicker : Control
     private void StepTime(int hours, int minutes, int seconds)
     {
         TimeSpan t = CurrentOrZero();
-        int h = (t.Hours + hours + 24) % 24;
-        int m = (t.Minutes + minutes + 60) % 60;
-        int s = (t.Seconds + seconds + 60) % 60;
-        SelectedTime = new TimeSpan(h, m, s);
+        TimeSpan stepped = t.Add(TimeSpan.FromHours(hours))
+            .Add(TimeSpan.FromMinutes(minutes))
+            .Add(TimeSpan.FromSeconds(seconds));
+        SelectedTime = NormalizeTime(stepped);
     }
 
     private void OnHourUpClick(object sender, RoutedEventArgs e) => StepTime(1, 0, 0);
     private void OnHourDownClick(object sender, RoutedEventArgs e) => StepTime(-1, 0, 0);
-    private void OnMinuteUpClick(object sender, RoutedEventArgs e) => StepTime(0, Math.Max(1, MinuteStep), 0);
-    private void OnMinuteDownClick(object sender, RoutedEventArgs e) => StepTime(0, -Math.Max(1, MinuteStep), 0);
+    private void OnMinuteUpClick(object sender, RoutedEventArgs e) => StepTime(0, Math.Clamp(MinuteStep, 1, 59), 0);
+    private void OnMinuteDownClick(object sender, RoutedEventArgs e) => StepTime(0, -Math.Clamp(MinuteStep, 1, 59), 0);
     private void OnSecondUpClick(object sender, RoutedEventArgs e) => StepTime(0, 0, 1);
     private void OnSecondDownClick(object sender, RoutedEventArgs e) => StepTime(0, 0, -1);
 
@@ -364,6 +364,7 @@ public class TimePicker : Control
         IsOpen = false;
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1859:Use concrete types when possible for improved performance", Justification = "Signature required by WPF CoerceValueCallback delegate.")]
     private static object? CoerceSelectedTime(DependencyObject d, object? baseValue)
     {
         return baseValue is TimeSpan ts ? NormalizeTime(ts) : null;

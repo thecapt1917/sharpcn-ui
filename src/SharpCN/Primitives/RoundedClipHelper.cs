@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -48,12 +49,18 @@ public static class RoundedClipHelper
         {
             border.Loaded += OnBorderLayoutTrigger;
             border.SizeChanged += OnBorderSizeChanged;
+            DependencyPropertyDescriptor.FromProperty(Border.CornerRadiusProperty, typeof(Border))?.AddValueChanged(border, OnBorderCornerRadiusChanged);
+            DependencyPropertyDescriptor.FromProperty(Border.BorderThicknessProperty, typeof(Border))?.AddValueChanged(border, OnBorderThicknessChanged);
+            DependencyPropertyDescriptor.FromProperty(Border.PaddingProperty, typeof(Border))?.AddValueChanged(border, OnBorderPaddingChanged);
             UpdateClip(border);
         }
         else
         {
             border.Loaded -= OnBorderLayoutTrigger;
             border.SizeChanged -= OnBorderSizeChanged;
+            DependencyPropertyDescriptor.FromProperty(Border.CornerRadiusProperty, typeof(Border))?.RemoveValueChanged(border, OnBorderCornerRadiusChanged);
+            DependencyPropertyDescriptor.FromProperty(Border.BorderThicknessProperty, typeof(Border))?.RemoveValueChanged(border, OnBorderThicknessChanged);
+            DependencyPropertyDescriptor.FromProperty(Border.PaddingProperty, typeof(Border))?.RemoveValueChanged(border, OnBorderPaddingChanged);
             border.ClearValue(LastClipKeyProperty);
             if (border.Child is not null)
             {
@@ -71,6 +78,30 @@ public static class RoundedClipHelper
     }
 
     private static void OnBorderSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (sender is Border border)
+        {
+            UpdateClip(border);
+        }
+    }
+
+    private static void OnBorderCornerRadiusChanged(object? sender, EventArgs e)
+    {
+        if (sender is Border border)
+        {
+            UpdateClip(border);
+        }
+    }
+
+    private static void OnBorderThicknessChanged(object? sender, EventArgs e)
+    {
+        if (sender is Border border)
+        {
+            UpdateClip(border);
+        }
+    }
+
+    private static void OnBorderPaddingChanged(object? sender, EventArgs e)
     {
         if (sender is Border border)
         {

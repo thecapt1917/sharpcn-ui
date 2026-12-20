@@ -107,6 +107,9 @@ public class ResizablePanelGroup : Control
             }
             else if (element is ResizablePanel panel)
             {
+                panel.SetCurrentValue(HorizontalAlignmentProperty, HorizontalAlignment.Stretch);
+                panel.SetCurrentValue(VerticalAlignmentProperty, VerticalAlignment.Stretch);
+
                 double weight = Math.Max(1, panel.DefaultSize);
                 if (isHorizontal)
                 {

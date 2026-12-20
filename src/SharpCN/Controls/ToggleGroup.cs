@@ -112,15 +112,41 @@ public class ToggleGroup : ItemsControl
     public IReadOnlyList<object?> GetSelectedValues()
     {
         var list = new List<object?>();
-        foreach (object? obj in Items)
+        foreach (ToggleGroupItem item in EnumerateToggleItems())
         {
-            if (obj is ToggleGroupItem { IsChecked: true } item)
+            if (item.IsChecked == true)
             {
                 list.Add(item.Value ?? item.Content);
             }
         }
 
         return list;
+    }
+
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) => item is ToggleGroupItem;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() =>
+        new ToggleGroupItem { Variant = Variant, Size = Size };
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is ToggleGroupItem toggle)
+        {
+            toggle.Variant = Variant;
+            toggle.Size = Size;
+            if (!ReferenceEquals(toggle, item))
+            {
+                toggle.Value = item;
+                if (SelectionMode == ToggleGroupSelectionMode.Single)
+                {
+                    toggle.IsChecked = SelectedValue is not null && Equals(item, SelectedValue);
+                }
+            }
+        }
     }
 
     /// <inheritdoc />
@@ -145,9 +171,9 @@ public class ToggleGroup : ItemsControl
             {
                 if (changedItem.IsChecked == true)
                 {
-                    foreach (object? obj in Items)
+                    foreach (ToggleGroupItem other in EnumerateToggleItems())
                     {
-                        if (obj is ToggleGroupItem other && !ReferenceEquals(other, changedItem) && other.IsChecked == true)
+                        if (!ReferenceEquals(other, changedItem) && other.IsChecked == true)
                         {
                             other.IsChecked = false;
                         }
@@ -187,13 +213,10 @@ public class ToggleGroup : ItemsControl
 
     private void SyncChildrenAppearance()
     {
-        foreach (object? obj in Items)
+        foreach (ToggleGroupItem item in EnumerateToggleItems())
         {
-            if (obj is ToggleGroupItem item)
-            {
-                item.Variant = Variant;
-                item.Size = Size;
-            }
+            item.Variant = Variant;
+            item.Size = Size;
         }
     }
 
@@ -207,18 +230,30 @@ public class ToggleGroup : ItemsControl
         _syncing = true;
         try
         {
-            foreach (object? obj in Items)
+            foreach (ToggleGroupItem item in EnumerateToggleItems())
             {
-                if (obj is ToggleGroupItem item)
-                {
-                    object? itemVal = item.Value ?? item.Content;
-                    item.IsChecked = SelectedValue is not null && Equals(itemVal, SelectedValue);
-                }
+                object? itemVal = item.Value ?? item.Content;
+                item.IsChecked = SelectedValue is not null && Equals(itemVal, SelectedValue);
             }
         }
         finally
         {
             _syncing = false;
+        }
+    }
+
+    private IEnumerable<ToggleGroupItem> EnumerateToggleItems()
+    {
+        foreach (object? obj in Items)
+        {
+            if (obj is ToggleGroupItem item)
+            {
+                yield return item;
+            }
+            else if (obj is not null && ItemContainerGenerator.ContainerFromItem(obj) is ToggleGroupItem generated)
+            {
+                yield return generated;
+            }
         }
     }
 

@@ -48,6 +48,22 @@ public class NavigationMenu : ItemsControl
 
         return null;
     }
+
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) => item is NavigationMenuItem;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new NavigationMenuItem();
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is NavigationMenuItem menuItem && !ReferenceEquals(menuItem, item))
+        {
+            menuItem.Header = item;
+        }
+    }
 }
 
 /// <summary>

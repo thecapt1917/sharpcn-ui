@@ -20,6 +20,13 @@ public class Breadcrumb : ItemsControl
             typeof(Breadcrumb),
             new FrameworkPropertyMetadata(false));
     }
+
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) =>
+        item is BreadcrumbItem || item is BreadcrumbSeparator || item is BreadcrumbEllipsis;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new BreadcrumbItem();
 }
 
 /// <summary>
@@ -103,13 +110,34 @@ public class BreadcrumbItem : ContentControl
             return;
         }
 
+        Activate();
+        e.Handled = true;
+    }
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!IsEnabled || e.Key is not (Key.Enter or Key.Space))
+        {
+            return;
+        }
+
+        if (!IsCurrent)
+        {
+            Activate();
+        }
+
+        e.Handled = true;
+    }
+
+    private void Activate()
+    {
         RaiseEvent(new RoutedEventArgs(ClickEvent, this));
         if (Command?.CanExecute(CommandParameter) == true)
         {
             Command.Execute(CommandParameter);
         }
-
-        e.Handled = true;
     }
 }
 

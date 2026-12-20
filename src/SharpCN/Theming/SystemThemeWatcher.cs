@@ -10,8 +10,8 @@ internal static class SystemThemeWatcher
     private const string PersonalizeSubKey = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
     private const string AppsUseLightThemeValue = "AppsUseLightTheme";
 
-    private static bool _isListening;
-    private static bool _lastIsDark = ReadSystemIsDark();
+    private static int _isListening;
+    private static volatile bool _lastIsDark = ReadSystemIsDark();
 
     /// <summary>
     /// Raised when the Windows system light/dark preference changes.
@@ -21,19 +21,18 @@ internal static class SystemThemeWatcher
     /// <summary>
     /// Gets whether Windows is currently configured to use dark mode for apps.
     /// </summary>
-    public static bool IsSystemDark => ReadSystemIsDark();
+    public static bool IsSystemDark => Volatile.Read(ref _isListening) == 1 ? _lastIsDark : ReadSystemIsDark();
 
     /// <summary>
     /// Starts listening for Windows theme preference changes if not already started.
     /// </summary>
     public static void EnsureListening()
     {
-        if (_isListening)
+        if (Interlocked.Exchange(ref _isListening, 1) == 1)
         {
             return;
         }
 
-        _isListening = true;
         _lastIsDark = ReadSystemIsDark();
         SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
     }

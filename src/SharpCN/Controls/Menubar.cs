@@ -62,6 +62,22 @@ public class Menubar : ItemsControl
 
         return null;
     }
+
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) => item is MenubarMenu;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new MenubarMenu();
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is MenubarMenu menu && !ReferenceEquals(menu, item))
+        {
+            menu.Header = item;
+        }
+    }
 }
 
 /// <summary>
@@ -115,6 +131,7 @@ public class MenubarMenu : HeaderedItemsControl
         if (_popup is not null)
         {
             _popup.Closed -= OnPopupClosed;
+            _popup.PreviewKeyDown -= OnPopupPreviewKeyDown;
         }
 
         base.OnApplyTemplate();
@@ -131,6 +148,17 @@ public class MenubarMenu : HeaderedItemsControl
         if (_popup is not null)
         {
             _popup.Closed += OnPopupClosed;
+            _popup.PreviewKeyDown += OnPopupPreviewKeyDown;
+        }
+    }
+
+    private void OnPopupPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape && IsOpen)
+        {
+            IsOpen = false;
+            _triggerButton?.Focus();
+            e.Handled = true;
         }
     }
 
@@ -162,6 +190,23 @@ public class MenubarMenu : HeaderedItemsControl
         if (d is MenubarMenu menu && (bool)e.NewValue)
         {
             Menubar.FindParentMenubar(menu)?.CloseOtherMenus(menu);
+        }
+    }
+
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) =>
+        item is MenubarItem || item is MenubarCheckboxItem || item is MenubarSeparator;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new MenubarItem();
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is MenubarItem menuItem && !ReferenceEquals(menuItem, item))
+        {
+            menuItem.Header = item;
         }
     }
 }
@@ -262,9 +307,27 @@ public class MenubarItem : ContentControl
             return;
         }
 
+        Activate();
+        e.Handled = true;
+    }
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!IsEnabled || e.Key is not (Key.Enter or Key.Space))
+        {
+            return;
+        }
+
+        Activate();
+        e.Handled = true;
+    }
+
+    private void Activate()
+    {
         CloseParentMenu();
         RaiseEvent(new RoutedEventArgs(ClickEvent, this));
-        e.Handled = true;
     }
 
     private void CloseParentMenu()
@@ -364,9 +427,27 @@ public class MenubarCheckboxItem : Control
             return;
         }
 
+        ToggleChecked();
+        e.Handled = true;
+    }
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!IsEnabled || e.Key is not (Key.Enter or Key.Space))
+        {
+            return;
+        }
+
+        ToggleChecked();
+        e.Handled = true;
+    }
+
+    private void ToggleChecked()
+    {
         IsChecked = !IsChecked;
         RaiseEvent(new RoutedEventArgs(CheckedChangedEvent, this));
-        e.Handled = true;
     }
 }
 

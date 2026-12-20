@@ -150,7 +150,28 @@ public class Sidebar : ItemsControl
         UpdateEffectiveWidth();
     }
 
-    internal void SetActiveItem(SidebarMenuItem active)
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) =>
+        item is SidebarGroup || item is SidebarMenuItem;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new SidebarMenuItem();
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is SidebarMenuItem menuItem && !ReferenceEquals(menuItem, item))
+        {
+            menuItem.SetCurrentValue(SidebarMenuItem.LabelProperty, item?.ToString());
+        }
+    }
+
+    /// <summary>
+    /// Marks <paramref name="active"/> as the active item across all groups and top-level items
+    /// using <see cref="DependencyObject.SetCurrentValue"/> so existing MVVM bindings are preserved.
+    /// </summary>
+    public void SetActiveItem(SidebarMenuItem active)
     {
         foreach (object? obj in Items)
         {
@@ -158,15 +179,22 @@ public class Sidebar : ItemsControl
             {
                 foreach (object? child in group.Items)
                 {
-                    if (child is SidebarMenuItem item)
+                    SidebarMenuItem? item = child as SidebarMenuItem
+                        ?? (child is not null ? group.ItemContainerGenerator.ContainerFromItem(child) as SidebarMenuItem : null);
+                    if (item is not null)
                     {
-                        item.IsActive = ReferenceEquals(item, active);
+                        item.SetCurrentValue(SidebarMenuItem.IsActiveProperty, ReferenceEquals(item, active));
                     }
                 }
             }
-            else if (obj is SidebarMenuItem direct)
+            else
             {
-                direct.IsActive = ReferenceEquals(direct, active);
+                SidebarMenuItem? direct = obj as SidebarMenuItem
+                    ?? (obj is not null ? ItemContainerGenerator.ContainerFromItem(obj) as SidebarMenuItem : null);
+                if (direct is not null)
+                {
+                    direct.SetCurrentValue(SidebarMenuItem.IsActiveProperty, ReferenceEquals(direct, active));
+                }
             }
         }
     }
@@ -272,6 +300,23 @@ public class SidebarGroup : HeaderedItemsControl
             typeof(SidebarGroup),
             new FrameworkPropertyMetadata(false));
     }
+
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) => item is SidebarMenuItem;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new SidebarMenuItem();
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is SidebarMenuItem menuItem && !ReferenceEquals(menuItem, item))
+        {
+            menuItem.SetCurrentValue(SidebarMenuItem.LabelProperty, item?.ToString());
+            menuItem.SetCurrentValue(SidebarMenuItem.IsActiveProperty, false);
+        }
+    }
 }
 
 /// <summary>
@@ -303,6 +348,14 @@ public class SidebarMenuItem : Control
             typeof(SidebarMenuItem),
             new FrameworkPropertyMetadata(SharpIconKind.None));
 
+    /// <summary>Identifies the <see cref="Icon"/> dependency property.</summary>
+    public static readonly DependencyProperty IconProperty =
+        DependencyProperty.Register(
+            nameof(Icon),
+            typeof(object),
+            typeof(SidebarMenuItem),
+            new FrameworkPropertyMetadata(null));
+
     /// <summary>Identifies the <see cref="BadgeText"/> dependency property.</summary>
     public static readonly DependencyProperty BadgeTextProperty =
         DependencyProperty.Register(
@@ -310,6 +363,14 @@ public class SidebarMenuItem : Control
             typeof(string),
             typeof(SidebarMenuItem),
             new FrameworkPropertyMetadata(null));
+
+    /// <summary>Identifies the <see cref="BadgeVariant"/> dependency property.</summary>
+    public static readonly DependencyProperty BadgeVariantProperty =
+        DependencyProperty.Register(
+            nameof(BadgeVariant),
+            typeof(BadgeVariant),
+            typeof(SidebarMenuItem),
+            new FrameworkPropertyMetadata(BadgeVariant.Secondary));
 
     /// <summary>Identifies the <see cref="IsActive"/> dependency property.</summary>
     public static readonly DependencyProperty IsActiveProperty =
@@ -347,11 +408,28 @@ public class SidebarMenuItem : Control
         set => SetValue(IconKindProperty, value);
     }
 
+    /// <summary>
+    /// Gets or sets custom leading icon content (for example, a <c>LucideIcon</c> or vector graphic).
+    /// When set, takes precedence over <see cref="IconKind"/>.
+    /// </summary>
+    public object? Icon
+    {
+        get => GetValue(IconProperty);
+        set => SetValue(IconProperty, value);
+    }
+
     /// <summary>Gets or sets an optional trailing badge text (e.g. unread count).</summary>
     public string? BadgeText
     {
         get => (string?)GetValue(BadgeTextProperty);
         set => SetValue(BadgeTextProperty, value);
+    }
+
+    /// <summary>Gets or sets the visual variant of the trailing <see cref="Badge"/> (default <see cref="BadgeVariant.Secondary"/>).</summary>
+    public BadgeVariant BadgeVariant
+    {
+        get => (BadgeVariant)GetValue(BadgeVariantProperty);
+        set => SetValue(BadgeVariantProperty, value);
     }
 
     /// <summary>Gets or sets whether this item is currently active.</summary>
@@ -366,6 +444,20 @@ public class SidebarMenuItem : Control
     {
         base.OnMouseLeftButtonUp(e);
         if (!IsEnabled)
+        {
+            return;
+        }
+
+        Sidebar.FindParentSidebar(this)?.SetActiveItem(this);
+        RaiseEvent(new RoutedEventArgs(ClickEvent, this));
+        e.Handled = true;
+    }
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!IsEnabled || e.Key is not (Key.Enter or Key.Space))
         {
             return;
         }

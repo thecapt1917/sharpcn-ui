@@ -191,6 +191,10 @@ public enum LucideIconKind
     ShieldAlert,
     /// <summary>Round key icon.</summary>
     KeyRound,
+    /// <summary>Closed padlock icon.</summary>
+    Lock,
+    /// <summary>Open padlock icon.</summary>
+    LockOpen,
     /// <summary>Fingerprint biometric icon.</summary>
     Fingerprint,
     /// <summary>Scanner line icon.</summary>

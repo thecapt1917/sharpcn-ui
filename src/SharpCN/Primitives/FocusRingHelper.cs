@@ -8,7 +8,7 @@ namespace SharpCN.Primitives;
 public static class FocusRingHelper
 {
     /// <summary>
-    /// Identifies the <see cref="P:SharpCN.Primitives.FocusRingHelper.CornerRadius"/> attached property.
+    /// Identifies the CornerRadius attached property.
     /// </summary>
     public static readonly DependencyProperty CornerRadiusProperty =
         DependencyProperty.RegisterAttached(

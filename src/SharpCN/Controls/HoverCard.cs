@@ -91,6 +91,7 @@ public class HoverCard : ContentControl
     /// <summary>Initializes a new instance of the <see cref="HoverCard"/> class.</summary>
     public HoverCard()
     {
+        Loaded += OnLoaded;
         Unloaded += OnUnloaded;
     }
 
@@ -165,9 +166,36 @@ public class HoverCard : ContentControl
         }
     }
 
+    /// <summary>
+    /// Re-attaches template part handlers after the control is reloaded into the visual tree.
+    /// </summary>
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        AttachParts();
+    }
+
+    private void AttachParts()
+    {
+        if (_triggerHost is not null)
+        {
+            _triggerHost.MouseEnter -= OnHoverEnter;
+            _triggerHost.MouseEnter += OnHoverEnter;
+            _triggerHost.MouseLeave -= OnHoverLeave;
+            _triggerHost.MouseLeave += OnHoverLeave;
+        }
+
+        if (_cardSurface is not null)
+        {
+            _cardSurface.MouseEnter -= OnHoverEnter;
+            _cardSurface.MouseEnter += OnHoverEnter;
+            _cardSurface.MouseLeave -= OnHoverLeave;
+            _cardSurface.MouseLeave += OnHoverLeave;
+        }
+    }
+
     private void OnHoverEnter(object sender, MouseEventArgs e)
     {
-        StopCloseTimer();
+        _closeTimer?.Stop();
         if (IsOpen)
         {
             return;
@@ -179,13 +207,18 @@ public class HoverCard : ContentControl
             return;
         }
 
-        if (_openTimer is not null)
+        if (_openTimer is { IsEnabled: true })
         {
             return;
         }
 
-        _openTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(OpenDelayMs) };
-        _openTimer.Tick += OnOpenTimerTick;
+        if (_openTimer is null)
+        {
+            _openTimer = new DispatcherTimer();
+            _openTimer.Tick += OnOpenTimerTick;
+        }
+
+        _openTimer.Interval = TimeSpan.FromMilliseconds(OpenDelayMs);
         _openTimer.Start();
     }
 
@@ -196,7 +229,7 @@ public class HoverCard : ContentControl
             return;
         }
 
-        StopOpenTimer();
+        _openTimer?.Stop();
         if (!IsOpen)
         {
             return;
@@ -208,15 +241,23 @@ public class HoverCard : ContentControl
             return;
         }
 
-        StopCloseTimer();
-        _closeTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(CloseDelayMs) };
-        _closeTimer.Tick += OnCloseTimerTick;
+        if (_closeTimer is null)
+        {
+            _closeTimer = new DispatcherTimer();
+            _closeTimer.Tick += OnCloseTimerTick;
+        }
+        else
+        {
+            _closeTimer.Stop();
+        }
+
+        _closeTimer.Interval = TimeSpan.FromMilliseconds(CloseDelayMs);
         _closeTimer.Start();
     }
 
     private void OnOpenTimerTick(object? sender, EventArgs e)
     {
-        StopOpenTimer();
+        _openTimer?.Stop();
         if (IsPointerInside())
         {
             IsOpen = true;
@@ -225,7 +266,7 @@ public class HoverCard : ContentControl
 
     private void OnCloseTimerTick(object? sender, EventArgs e)
     {
-        StopCloseTimer();
+        _closeTimer?.Stop();
         if (!IsPointerInside())
         {
             IsOpen = false;

@@ -108,6 +108,7 @@ public class ButtonGroup : ItemsControl
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
+        ThemeManager.ThemeChanged -= OnThemeChanged;
         ThemeManager.ThemeChanged += OnThemeChanged;
         UpdateGroupChrome();
     }

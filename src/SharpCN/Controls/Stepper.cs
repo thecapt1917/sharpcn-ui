@@ -132,6 +132,16 @@ public class Stepper : ItemsControl
     protected override bool IsItemItsOwnContainerOverride(object item) => item is StepperItem;
 
     /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is StepperItem step && !ReferenceEquals(step, item))
+        {
+            step.Title = item?.ToString() ?? string.Empty;
+        }
+    }
+
+    /// <inheritdoc />
     protected override void OnItemsChanged(NotifyCollectionChangedEventArgs e)
     {
         base.OnItemsChanged(e);
@@ -142,7 +152,17 @@ public class Stepper : ItemsControl
     public override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
+        ItemContainerGenerator.StatusChanged -= OnItemContainerStatusChanged;
+        ItemContainerGenerator.StatusChanged += OnItemContainerStatusChanged;
         SyncStepItems();
+    }
+
+    private void OnItemContainerStatusChanged(object? sender, EventArgs e)
+    {
+        if (ItemContainerGenerator.Status == System.Windows.Controls.Primitives.GeneratorStatus.ContainersGenerated)
+        {
+            SyncStepItems();
+        }
     }
 
     internal void HandleStepClicked(StepperItem item)
@@ -354,7 +374,25 @@ public class StepperItem : Control
     protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
     {
         base.OnMouseLeftButtonUp(e);
+        if (!IsEnabled)
+        {
+            return;
+        }
+
         FindParentStepper()?.HandleStepClicked(this);
+    }
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!IsEnabled || e.Key is not (Key.Enter or Key.Space))
+        {
+            return;
+        }
+
+        FindParentStepper()?.HandleStepClicked(this);
+        e.Handled = true;
     }
 
     private static void OnHasErrorChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

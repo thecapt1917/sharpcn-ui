@@ -1,6 +1,8 @@
 # SharpCN-UI
 
 [![CI](https://github.com/thecapt1917/sharpcn-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/thecapt1917/sharpcn-ui/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/SharpCN.svg)](https://www.nuget.org/packages/SharpCN)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/SharpCN.svg)](https://www.nuget.org/packages/SharpCN)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0%20WPF-512BD4.svg)](https://dotnet.microsoft.com/)
 
@@ -31,10 +33,10 @@ SharpCN-UI brings the clean design tokens, live theming, fluid micro-interaction
 
 ## Packages
 
-| Package | Description |
-| --- | --- |
-| `SharpCN` | Core WPF control library, theming engine, primitives, and built-in core icons |
-| `SharpCN.Icons` | Optional expanded Lucide vector icon pack (120 icons) |
+| Package | NuGet | Description |
+| --- | --- | --- |
+| [`SharpCN`](https://www.nuget.org/packages/SharpCN) | [![NuGet](https://img.shields.io/nuget/v/SharpCN.svg)](https://www.nuget.org/packages/SharpCN) | Core WPF control library, theming engine, primitives, and built-in core icons |
+| [`SharpCN.Icons`](https://www.nuget.org/packages/SharpCN.Icons) | [![NuGet](https://img.shields.io/nuget/v/SharpCN.Icons.svg)](https://www.nuget.org/packages/SharpCN.Icons) | Optional expanded Lucide vector icon pack (120 icons) |
 
 ## Quick Start
 
@@ -110,10 +112,10 @@ ThemeManager.Radius = 8;
 
 ## Control Catalog
 
-- **Inputs & Forms:** `Button`, `SplitButton`, `Toggle`, `ToggleGroup`, `Input` (with password reveal & Caps Lock indicator), `Textarea`, `Checkbox`, `RadioGroup`, `Switch`, `Slider` (single & range), `Select`, `Combobox`, `NumberBox`, `ColorPicker`, `DatePicker`, `Calendar`, `TimePicker`, `TagInput`, `ShortcutInput`, `FileDropZone`, `FormField`
-- **Display & Surfaces:** `Card`, `Badge`, `Avatar`, `Alert`, `Separator`, `Skeleton`, `Progress`, `AspectRatio`, `ScrollArea`, `Accordion`, `Collapsible`, `EmptyState`, `Carousel`
+- **Inputs & Forms:** `Button`, `SplitButton`, `Toggle`, `ToggleGroup`, `Input` (with password reveal & Caps Lock indicator), `Textarea`, `Checkbox`, `RadioGroup`, `Switch`, `Slider` (single & range), `Select`, `Combobox` (single, multi-select & removable chips), `NumberBox`, `ColorPicker`, `DatePicker`, `Calendar`, `TimePicker`, `TagInput`, `ShortcutInput`, `FileDropZone`, `PathPicker` (`OpenFile`, `SaveFile`, `OpenFolder`), `FormField`
+- **Display & Surfaces:** `Card`, `Badge`, `Kbd`, `Avatar`, `Alert`, `Separator`, `Skeleton`, `Progress`, `LoadingOverlay`, `AspectRatio`, `ScrollArea`, `Accordion`, `Collapsible`, `EmptyState`, `Carousel`
 - **Overlays & Navigation:** `SharpWindow`, `OverlayHost`, `SharpPopup`, `Dialog`, `AlertDialog`, `Sheet`, `Popover`, `Tooltip`, `HoverCard`, `DropdownMenu`, `ContextMenu`, `Menubar`, `NavigationMenu`, `Tabs`, `Breadcrumb`, `Pagination`, `Stepper`, `Command` (`Ctrl+K`), `Toaster` & `ToastService`
-- **Data & Desktop Workspace:** `DataTable`, `Table`, `TreeView`, `DocumentTabs`, `Sidebar`, `ResizablePanelGroup`, `ToolBar`, `StatusBar`, `PropertyGrid`
+- **Data, Charts & Desktop Workspace:** `DataTable`, `Table`, `BarChart`, `LineChart`, `DonutChart`, `LogViewer`, `TreeView`, `DocumentTabs`, `Sidebar`, `ResizablePanelGroup`, `ToolBar`, `StatusBar`, `PropertyGrid`
 
 ## Building, Testing & Packing
 

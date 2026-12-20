@@ -1,6 +1,9 @@
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using SharpCN.Interop;
@@ -13,6 +16,24 @@ namespace SharpCN.Primitives;
 /// </summary>
 public class SharpPopup : Popup
 {
+    private static readonly HwndSourceHook TransparentHitTestHook = OnClickThroughWndProc;
+
+    private HwndSource? _hookedSource;
+
+    /// <summary>Identifies the <see cref="EnableClickThroughProperty"/> attached property for standard WPF <see cref="ToolTip"/> instances.</summary>
+    public static readonly DependencyProperty EnableClickThroughProperty =
+        DependencyProperty.RegisterAttached(
+            "EnableClickThrough",
+            typeof(bool),
+            typeof(SharpPopup),
+            new PropertyMetadata(false, OnEnableClickThroughChanged));
+
+    /// <summary>Gets whether Win32 click-through is enabled on a <see cref="ToolTip"/>.</summary>
+    public static bool GetEnableClickThrough(DependencyObject element) => (bool)element.GetValue(EnableClickThroughProperty);
+
+    /// <summary>Sets whether Win32 click-through is enabled on a <see cref="ToolTip"/>.</summary>
+    public static void SetEnableClickThrough(DependencyObject element, bool value) => element.SetValue(EnableClickThroughProperty, value);
+
     /// <summary>Identifies the <see cref="PlacementMode"/> dependency property.</summary>
     public static readonly DependencyProperty PlacementModeProperty =
         DependencyProperty.Register(
@@ -37,17 +58,36 @@ public class SharpPopup : Popup
             typeof(SharpPopup),
             new FrameworkPropertyMetadata(0.0));
 
+    /// <summary>Identifies the <see cref="IsClickThrough"/> dependency property.</summary>
+    public static readonly DependencyProperty IsClickThroughProperty =
+        DependencyProperty.Register(
+            nameof(IsClickThrough),
+            typeof(bool),
+            typeof(SharpPopup),
+            new FrameworkPropertyMetadata(false));
+
+    static SharpPopup()
+    {
+        // Default to non-persistent popups (close on outside click) at metadata level so a
+        // template can override it with StaysOpen="True" (e.g. the Tooltip wrapper). Setting
+        // StaysOpen in the constructor would create a local value that always wins over templates.
+        StaysOpenProperty.OverrideMetadata(
+            typeof(SharpPopup),
+            new FrameworkPropertyMetadata(false));
+    }
+
     /// <summary>
     /// Initializes a new instance of the <see cref="SharpPopup"/> class.
     /// </summary>
     public SharpPopup()
     {
         AllowsTransparency = true;
-        StaysOpen = false;
         PopupAnimation = PopupAnimation.None;
         Placement = System.Windows.Controls.Primitives.PlacementMode.Custom;
         CustomPopupPlacementCallback = OnCustomPopupPlacement;
         Opened += OnPopupOpened;
+        Closed += OnPopupClosed;
+        Unloaded += OnPopupUnloaded;
     }
 
     /// <summary>Gets or sets the preferred placement side and alignment relative to <see cref="Popup.PlacementTarget"/>.</summary>
@@ -69,6 +109,16 @@ public class SharpPopup : Popup
     {
         get => (double)GetValue(AlignOffsetProperty);
         set => SetValue(AlignOffsetProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets whether the popup HWND is marked Win32 click-through (<c>WS_EX_TRANSPARENT | WS_EX_NOACTIVATE</c>)
+    /// so pointer events pass directly to the underlying control without causing hover flicker.
+    /// </summary>
+    public bool IsClickThrough
+    {
+        get => (bool)GetValue(IsClickThroughProperty);
+        set => SetValue(IsClickThroughProperty, value);
     }
 
     private CustomPopupPlacement[] OnCustomPopupPlacement(Size popupSize, Size targetSize, Point offset)
@@ -147,6 +197,11 @@ public class SharpPopup : Popup
 
     private void OnPopupOpened(object? sender, EventArgs e)
     {
+        if (IsClickThrough && Child is not null && PresentationSource.FromVisual(Child) is HwndSource hwndSource)
+        {
+            AttachClickThrough(hwndSource, PlacementTarget);
+        }
+
         if (Child is null || MotionHelper.IsReducedMotionEnabled)
         {
             return;
@@ -189,5 +244,94 @@ public class SharpPopup : Popup
         {
             translate.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(offsetY, 0, duration) { EasingFunction = ease });
         }
+    }
+
+    private void OnPopupClosed(object? sender, EventArgs e) => DetachClickThrough();
+
+    private void OnPopupUnloaded(object sender, RoutedEventArgs e) => DetachClickThrough();
+
+    private void AttachClickThrough(HwndSource source, UIElement? target)
+    {
+        if (!ReferenceEquals(_hookedSource, source))
+        {
+            DetachClickThrough();
+            _hookedSource = source;
+            _hookedSource.AddHook(TransparentHitTestHook);
+        }
+
+        NativeMethods.TrySetClickThrough(source.Handle);
+
+        if (target is null || !target.IsMouseOver)
+        {
+            Mouse.Synchronize();
+        }
+    }
+
+    private void DetachClickThrough()
+    {
+        if (_hookedSource is not null)
+        {
+            _hookedSource.RemoveHook(TransparentHitTestHook);
+            _hookedSource = null;
+        }
+    }
+
+    private static void OnEnableClickThroughChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not ToolTip toolTip)
+        {
+            return;
+        }
+
+        toolTip.Opened -= OnToolTipOpened;
+        toolTip.Closed -= OnToolTipClosed;
+        toolTip.Unloaded -= OnToolTipUnloaded;
+
+        if ((bool)e.NewValue)
+        {
+            toolTip.Opened += OnToolTipOpened;
+            toolTip.Closed += OnToolTipClosed;
+            toolTip.Unloaded += OnToolTipUnloaded;
+        }
+    }
+
+    private static void OnToolTipOpened(object sender, RoutedEventArgs e)
+    {
+        if (sender is not ToolTip toolTip || PresentationSource.FromVisual(toolTip) is not HwndSource source)
+        {
+            return;
+        }
+
+        source.RemoveHook(TransparentHitTestHook);
+        source.AddHook(TransparentHitTestHook);
+        NativeMethods.TrySetClickThrough(source.Handle);
+
+        if (toolTip.PlacementTarget is not UIElement target || !target.IsMouseOver)
+        {
+            Mouse.Synchronize();
+        }
+    }
+
+    private static void OnToolTipClosed(object sender, RoutedEventArgs e) => DetachToolTipHook(sender);
+
+    private static void OnToolTipUnloaded(object sender, RoutedEventArgs e) => DetachToolTipHook(sender);
+
+    private static void DetachToolTipHook(object sender)
+    {
+        if (sender is ToolTip toolTip && PresentationSource.FromVisual(toolTip) is HwndSource source)
+        {
+            source.RemoveHook(TransparentHitTestHook);
+        }
+    }
+
+    private static nint OnClickThroughWndProc(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
+    {
+        if (msg == NativeMethods.WM_NCHITTEST)
+        {
+            handled = true;
+            return NativeMethods.HTTRANSPARENT;
+        }
+
+        return nint.Zero;
     }
 }

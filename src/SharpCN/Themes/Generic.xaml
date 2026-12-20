@@ -89,5 +89,13 @@
     <ResourceDictionary Source="/SharpCN;component/Themes/Controls/PropertyGrid.xaml" />
     <ResourceDictionary Source="/SharpCN;component/Themes/Controls/EmptyState.xaml" />
     <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Stepper.xaml" />
+
+    <!-- Wave 5 Controls (v1.1.0) -->
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/LoadingOverlay.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Kbd.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/PathPicker.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/LogViewer.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/Charts.xaml" />
+    <ResourceDictionary Source="/SharpCN;component/Themes/Controls/TransitionContentControl.xaml" />
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

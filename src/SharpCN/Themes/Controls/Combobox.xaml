@@ -45,7 +45,10 @@
                         <Grid.ColumnDefinitions>
                           <ColumnDefinition Width="*" />
                           <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
+
+                        <!-- Plain DisplayText (default mode) -->
                         <TextBlock Grid.Column="0"
                                    Text="{Binding DisplayText, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}}"
                                    Foreground="{DynamicResource Sh.Brush.Foreground}"
@@ -53,7 +56,82 @@
                                    FontSize="{DynamicResource Sh.Text.Sm}"
                                    TextTrimming="CharacterEllipsis"
                                    VerticalAlignment="Center"
-                                   Visibility="{Binding DisplayText, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}, Converter={StaticResource CbStringToVis}}" />
+                                   Visibility="{Binding ShowPlainDisplayText, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}, Converter={StaticResource CbBoolToVis}}" />
+
+                        <!-- Chip strip (when ShowChips=True and has selection) -->
+                        <StackPanel Grid.Column="0"
+                                    Orientation="Horizontal"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding ShowChipStrip, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}, Converter={StaticResource CbBoolToVis}}">
+                          <ItemsControl ItemsSource="{Binding VisibleSelectedItems, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}}"
+                                        Focusable="False"
+                                        IsTabStop="False">
+                            <ItemsControl.ItemsPanel>
+                              <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                              </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                              <DataTemplate DataType="{x:Type controls:ComboboxChipItem}">
+                                <Border Background="{DynamicResource Sh.Brush.Secondary}"
+                                        BorderBrush="{DynamicResource Sh.Brush.Border}"
+                                        BorderThickness="1"
+                                        CornerRadius="5"
+                                        Padding="7,2,4,2"
+                                        Margin="0,1,4,1"
+                                        SnapsToDevicePixels="True">
+                                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Label}"
+                                               Foreground="{DynamicResource Sh.Brush.SecondaryForeground}"
+                                               FontFamily="{DynamicResource Sh.Font.Sans}"
+                                               FontSize="12"
+                                               FontWeight="Medium"
+                                               VerticalAlignment="Center" />
+                                    <Button Command="{Binding RemoveChipCommand, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}}"
+                                            CommandParameter="{Binding}"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="2"
+                                            Margin="4,0,0,0"
+                                            Cursor="Hand"
+                                            Focusable="False"
+                                            VerticalAlignment="Center"
+                                            ToolTip="Remove">
+                                      <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                          <Border x:Name="ChipXBg" Background="Transparent" CornerRadius="3" Padding="{TemplateBinding Padding}">
+                                            <icons:Icon Kind="X" Size="11" Foreground="{DynamicResource Sh.Brush.MutedForeground}" />
+                                          </Border>
+                                          <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                              <Setter TargetName="ChipXBg" Property="Background" Value="{DynamicResource Sh.Brush.Muted}" />
+                                            </Trigger>
+                                          </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                      </Button.Template>
+                                    </Button>
+                                  </StackPanel>
+                                </Border>
+                              </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                          </ItemsControl>
+                          <Border Background="{DynamicResource Sh.Brush.Muted}"
+                                  BorderBrush="{DynamicResource Sh.Brush.Border}"
+                                  BorderThickness="1"
+                                  CornerRadius="5"
+                                  Padding="6,2"
+                                  Margin="0,1,4,1"
+                                  VerticalAlignment="Center"
+                                  Visibility="{Binding HasOverflowChips, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}, Converter={StaticResource CbBoolToVis}}">
+                            <TextBlock Text="{Binding OverflowChipCount, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}, StringFormat=+{0}}"
+                                       Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                                       FontFamily="{DynamicResource Sh.Font.Sans}"
+                                       FontSize="11"
+                                       FontWeight="SemiBold" />
+                          </Border>
+                        </StackPanel>
+
+                        <!-- Placeholder -->
                         <TextBlock Grid.Column="0"
                                    Text="{Binding Placeholder, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}}"
                                    Foreground="{DynamicResource Sh.Brush.MutedForeground}"
@@ -62,11 +140,34 @@
                                    TextTrimming="CharacterEllipsis"
                                    VerticalAlignment="Center"
                                    Visibility="{Binding DisplayText, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}, Converter={StaticResource CbStringEmptyToVis}}" />
-                        <icons:Icon Grid.Column="1"
+
+                        <!-- Optional Clear button -->
+                        <Button x:Name="PART_ClearButton"
+                                Grid.Column="1"
+                                Command="{Binding ClearSelectionCommand, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}}"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Padding="3"
+                                Margin="4,0,0,0"
+                                Cursor="Hand"
+                                Focusable="False"
+                                VerticalAlignment="Center"
+                                ToolTip="Clear selection"
+                                Visibility="{Binding ShowClearButton, RelativeSource={RelativeSource AncestorType={x:Type controls:Combobox}}, Converter={StaticResource CbBoolToVis}}">
+                          <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                              <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                <icons:Icon Kind="X" Size="12" Foreground="{DynamicResource Sh.Brush.MutedForeground}" />
+                              </Border>
+                            </ControlTemplate>
+                          </Button.Template>
+                        </Button>
+
+                        <icons:Icon Grid.Column="2"
                                     Kind="ChevronsUpDown"
                                     Size="14"
                                     Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                                    Margin="8,0,0,0"
+                                    Margin="6,0,0,0"
                                     VerticalAlignment="Center" />
                       </Grid>
                     </Grid>
@@ -84,7 +185,8 @@
                                    IsOpen="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                    PlacementTarget="{Binding ElementName=PART_TriggerButton}"
                                    PlacementMode="BottomStart"
-                                   SideOffset="4">
+                                   SideOffset="0"
+                                   AlignOffset="-4">
               <Grid Margin="4" MinWidth="{Binding ActualWidth, ElementName=PART_TriggerButton}">
                 <Border Background="{DynamicResource Sh.Brush.Popover}"
                         CornerRadius="{DynamicResource Sh.Radius.Md}"
@@ -119,8 +221,11 @@
                                   VerticalAlignment="Center" />
                       <Grid Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="{TemplateBinding SearchPlaceholder}"
-                                   Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                                   Margin="2,0,0,0"
+                                   FontFamily="{DynamicResource Sh.Font.Sans}"
                                    FontSize="{DynamicResource Sh.Text.Sm}"
+                                   Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                                   VerticalAlignment="Center"
                                    IsHitTestVisible="False"
                                    Visibility="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CbStringEmptyToVis}}" />
                         <TextBox x:Name="PART_SearchBox"
@@ -128,10 +233,26 @@
                                  Background="Transparent"
                                  Foreground="{DynamicResource Sh.Brush.PopoverForeground}"
                                  CaretBrush="{DynamicResource Sh.Brush.PopoverForeground}"
+                                 SelectionBrush="{DynamicResource Sh.Brush.Primary}"
+                                 SelectionTextBrush="{DynamicResource Sh.Brush.PrimaryForeground}"
                                  BorderThickness="0"
                                  Padding="0"
+                                 Margin="0"
                                  FontFamily="{DynamicResource Sh.Font.Sans}"
-                                 FontSize="{DynamicResource Sh.Text.Sm}" />
+                                 FontSize="{DynamicResource Sh.Text.Sm}"
+                                 VerticalContentAlignment="Center"
+                                 FocusVisualStyle="{x:Null}">
+                          <TextBox.Template>
+                            <ControlTemplate TargetType="TextBox">
+                              <ScrollViewer x:Name="PART_ContentHost"
+                                            Focusable="False"
+                                            HorizontalScrollBarVisibility="Hidden"
+                                            VerticalScrollBarVisibility="Hidden"
+                                            VerticalAlignment="Center"
+                                            Margin="0" />
+                            </ControlTemplate>
+                          </TextBox.Template>
+                        </TextBox>
                       </Grid>
                     </Grid>
                   </Border>

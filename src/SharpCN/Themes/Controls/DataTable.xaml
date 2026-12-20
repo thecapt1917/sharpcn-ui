@@ -30,18 +30,39 @@
                       Background="{DynamicResource Sh.Brush.Accent}"
                       Opacity="0"
                       IsHitTestVisible="False" />
-              <StackPanel Orientation="Horizontal"
-                          VerticalAlignment="Center"
-                          Margin="{TemplateBinding Padding}">
-                <ContentPresenter VerticalAlignment="Center" />
-                <icons:Icon x:Name="SortIcon"
-                            Kind="ChevronsUpDown"
-                            Size="12"
-                            Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                            Margin="6,0,0,0"
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal"
+                            Grid.Column="0"
                             VerticalAlignment="Center"
-                            Opacity="0.5" />
-              </StackPanel>
+                            Margin="{TemplateBinding Padding}">
+                  <ContentPresenter VerticalAlignment="Center" />
+                  <icons:Icon x:Name="SortIcon"
+                              Kind="ChevronsUpDown"
+                              Size="12"
+                              Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                              Margin="6,0,0,0"
+                              VerticalAlignment="Center"
+                              Opacity="0.5" />
+                </StackPanel>
+                <Thumb x:Name="PART_LeftHeaderGripper"
+                       Grid.Column="0"
+                       Width="8"
+                       HorizontalAlignment="Left"
+                       Opacity="0"
+                       Cursor="SizeWE"
+                       Focusable="False" />
+                <Thumb x:Name="PART_RightHeaderGripper"
+                       Grid.Column="1"
+                       Width="8"
+                       HorizontalAlignment="Right"
+                       Opacity="0"
+                       Cursor="SizeWE"
+                       Focusable="False" />
+              </Grid>
             </Grid>
           </Border>
           <ControlTemplate.Triggers>
@@ -104,9 +125,15 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type controls:DataTable}">
-          <StackPanel>
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
             <!-- Toolbar -->
-            <Grid Margin="0,0,0,12"
+            <Grid Grid.Row="0" Margin="0,0,0,12"
                   Visibility="{Binding ShowSearch, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DtBoolToVis}}">
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="260" />
@@ -134,7 +161,8 @@
             </Grid>
 
             <!-- Virtualized DataGrid -->
-            <Border Background="{DynamicResource Sh.Brush.Background}"
+            <Border Grid.Row="1"
+                    Background="{DynamicResource Sh.Brush.Background}"
                     BorderBrush="{DynamicResource Sh.Brush.Border}"
                     BorderThickness="1"
                     CornerRadius="{DynamicResource Sh.Radius.Md}"
@@ -170,7 +198,7 @@
             </Border>
 
             <!-- Pagination Footer -->
-            <Grid Margin="0,12,0,0"
+            <Grid Grid.Row="2" Margin="0,12,0,0"
                   Visibility="{Binding ShowPagination, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DtBoolToVis}}">
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -188,7 +216,7 @@
                                    Grid.Column="1"
                                    CurrentPage="{Binding CurrentPage, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
             </Grid>
-          </StackPanel>
+          </Grid>
         </ControlTemplate>
       </Setter.Value>
     </Setter>

@@ -274,16 +274,25 @@ public class ToastCard : Control
 
     private void StartTimer()
     {
-        StopTimer();
         if (Item is null || Item.DurationMs <= 0)
         {
+            _timer?.Stop();
             return;
         }
 
         _remaining = TimeSpan.FromMilliseconds(Item.DurationMs);
         _timerStartedUtc = DateTime.UtcNow;
-        _timer = new DispatcherTimer { Interval = _remaining };
-        _timer.Tick += OnTimerTick;
+        if (_timer is null)
+        {
+            _timer = new DispatcherTimer();
+            _timer.Tick += OnTimerTick;
+        }
+        else
+        {
+            _timer.Stop();
+        }
+
+        _timer.Interval = _remaining;
         _timer.Start();
     }
 

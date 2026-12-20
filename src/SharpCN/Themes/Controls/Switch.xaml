@@ -35,7 +35,8 @@
                       HorizontalAlignment="Left"
                       VerticalAlignment="Center"
                       Background="{DynamicResource Sh.Brush.Background}"
-                      Effect="{DynamicResource Sh.Shadow.Xs}">
+                      BorderBrush="{DynamicResource Sh.Brush.Border}"
+                      BorderThickness="0.5">
                 <Border.RenderTransform>
                   <TranslateTransform x:Name="PART_ThumbTransform" X="0" />
                 </Border.RenderTransform>

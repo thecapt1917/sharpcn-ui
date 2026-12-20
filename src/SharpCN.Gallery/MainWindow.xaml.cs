@@ -13,7 +13,6 @@ namespace SharpCN.Gallery;
 public partial class MainWindow : SharpWindow
 {
     private readonly Dictionary<string, UserControl> _pages = new();
-    private OverlayEntry? _customizerEntry;
     private bool _commandPaletteOpen;
 
     public MainWindow()
@@ -73,6 +72,7 @@ public partial class MainWindow : SharpWindow
             navGroup.Items.Add(new CommandItem { Label = "Disclosure & Nav", IconKind = SharpIconKind.SlidersHorizontal, Value = "Navigation" });
             navGroup.Items.Add(new CommandItem { Label = "DataTable, Menubar, Sidebar & Workspace", IconKind = SharpIconKind.PanelLeft, Value = "WorkspaceData" });
             navGroup.Items.Add(new CommandItem { Label = "Desktop Workspace (TreeView, DocumentTabs, StatusBar, ToolBar, SplitButton)", IconKind = SharpIconKind.FolderOpen, Value = "DesktopWorkspace" });
+            navGroup.Items.Add(new CommandItem { Label = "Charts & Desktop Tools (BarChart, LineChart, DonutChart, LogViewer, PathPicker, Kbd, LoadingOverlay)", IconKind = SharpIconKind.Sparkles, Value = "Wave5Showcase" });
             navGroup.Items.Add(new CommandItem { Label = "Example Blocks", IconKind = SharpIconKind.Sparkles, Value = "Examples" });
             navGroup.Items.Add(new CommandItem { Label = "Developer & Project Info", IconKind = SharpIconKind.Info, Value = "DeveloperInfo" });
 
@@ -107,38 +107,21 @@ public partial class MainWindow : SharpWindow
         }
     }
 
-    public async void OpenThemeCustomizer()
+    public void OpenThemeCustomizer()
     {
-        if (_customizerEntry is not null)
-        {
-            _customizerEntry.Close();
-            return;
-        }
-
-        var panel = new ThemeCustomizerPanel();
+        var panel = new ThemeCustomizerPanel { Margin = new Thickness(0, 0, 16, 0) };
         var entry = new OverlayEntry(panel)
         {
+            Key = "gallery-theme-customizer",
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center,
             AnimationStyle = OverlayAnimationStyle.SlideRight,
             CloseOnBackdropClick = true,
             CloseOnEscape = true
         };
-        _customizerEntry = entry;
-        panel.Margin = new Thickness(0, 0, 16, 0);
         panel.CloseRequested += (_, _) => entry.Close();
 
-        try
-        {
-            await RootOverlayHost.ShowAsync(entry);
-        }
-        finally
-        {
-            if (ReferenceEquals(_customizerEntry, entry))
-            {
-                _customizerEntry = null;
-            }
-        }
+        _ = RootOverlayHost.ShowAsync(entry);
     }
 
     private void NavigateTo(string key)
@@ -163,6 +146,7 @@ public partial class MainWindow : SharpWindow
                 "AdvancedInputs" => new AdvancedInputsPage(),
                 "WorkspaceData" => new WorkspaceDataPage(),
                 "DesktopWorkspace" => new DesktopWorkspacePage(),
+                "Wave5Showcase" => new Wave5ShowcasePage(),
                 "DesktopInputs" => new DesktopInputsPage(),
                 "InspectorFlows" => new InspectorFlowsPage(),
                 "DeveloperInfo" => new DeveloperInfoPage(),
@@ -175,11 +159,39 @@ public partial class MainWindow : SharpWindow
         {
             PageHost.Content = page;
         }
+
+        SyncActiveSidebarItem(key);
     }
 
-    private void OnNavChecked(object sender, RoutedEventArgs e)
+    private void SyncActiveSidebarItem(string key)
     {
-        if (sender is RadioButton { Tag: string key })
+        if (AppSidebar is null)
+        {
+            return;
+        }
+
+        foreach (object? obj in AppSidebar.Items)
+        {
+            if (obj is SidebarGroup group)
+            {
+                foreach (object? child in group.Items)
+                {
+                    if (child is SidebarMenuItem item)
+                    {
+                        item.IsActive = string.Equals(item.Tag as string, key, StringComparison.Ordinal);
+                    }
+                }
+            }
+            else if (obj is SidebarMenuItem direct)
+            {
+                direct.IsActive = string.Equals(direct.Tag as string, key, StringComparison.Ordinal);
+            }
+        }
+    }
+
+    private void OnSidebarItemClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is SidebarMenuItem { Tag: string key })
         {
             NavigateTo(key);
         }

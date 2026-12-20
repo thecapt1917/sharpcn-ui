@@ -148,6 +148,23 @@ public class OverlayHost : ContentControl
     {
         ArgumentNullException.ThrowIfNull(entry);
 
+        if (!string.IsNullOrEmpty(entry.Key))
+        {
+            OverlayEntry? existingByKey = _stack.FirstOrDefault(e => string.Equals(e.Key, entry.Key, StringComparison.Ordinal));
+            if (existingByKey is not null)
+            {
+                Close(existingByKey, null);
+                entry.Completion.TrySetResult(null);
+                return entry.ClosedTask;
+            }
+        }
+
+        OverlayEntry? existingSameContent = _stack.FirstOrDefault(e => ReferenceEquals(e.Content, entry.Content));
+        if (existingSameContent is not null)
+        {
+            return existingSameContent.ClosedTask;
+        }
+
         entry.Host = this;
         entry.PreviousFocus = Keyboard.FocusedElement;
         _stack.Add(entry);
@@ -158,6 +175,7 @@ public class OverlayHost : ContentControl
             var layerContainer = CreateEntryContainer(entry);
             entry.ContainerElement = layerContainer;
             _modalLayer.Children.Add(layerContainer);
+            UpdateBackdropBrushes();
             AnimateEntrance(entry, layerContainer);
             FocusEntry(layerContainer);
         }
@@ -204,8 +222,10 @@ public class OverlayHost : ContentControl
         }
 
         entry.ContainerElement = null;
+        entry.BackdropElement = null;
         entry.Host = null;
         UpdateOverlayState();
+        UpdateBackdropBrushes();
 
         // Restore focus to either the next top overlay or the element focused before this entry opened.
         if (_stack.Count > 0 && _stack[^1].ContainerElement is { } nextTop)
@@ -298,6 +318,38 @@ public class OverlayHost : ContentControl
             entry.ContainerElement = container;
             _modalLayer.Children.Add(container);
         }
+
+        UpdateBackdropBrushes();
+    }
+
+    private void UpdateBackdropBrushes()
+    {
+        int topIndex = _stack.Count - 1;
+        for (int i = 0; i < _stack.Count; i++)
+        {
+            OverlayEntry entry = _stack[i];
+            if (entry.BackdropElement is not { } backdrop)
+            {
+                continue;
+            }
+
+            if (i == topIndex)
+            {
+                if (entry.BackdropBrush is not null)
+                {
+                    backdrop.Background = entry.BackdropBrush;
+                }
+                else
+                {
+                    backdrop.SetResourceReference(Border.BackgroundProperty, ThemeResourceKeys.BrushBackdrop);
+                }
+            }
+            else
+            {
+                // Keep lower stacked backdrops hit-testable without compounding dimming opacity.
+                backdrop.Background = Brushes.Transparent;
+            }
+        }
     }
 
     private Grid CreateEntryContainer(OverlayEntry entry)
@@ -314,6 +366,7 @@ public class OverlayHost : ContentControl
         KeyboardNavigation.SetDirectionalNavigation(layerGrid, KeyboardNavigationMode.Cycle);
 
         var backdrop = new Border();
+        entry.BackdropElement = backdrop;
         if (entry.BackdropBrush is not null)
         {
             backdrop.Background = entry.BackdropBrush;

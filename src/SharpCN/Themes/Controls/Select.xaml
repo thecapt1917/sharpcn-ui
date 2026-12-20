@@ -92,7 +92,8 @@
                                    IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                    PlacementTarget="{Binding ElementName=PART_Trigger}"
                                    PlacementMode="BottomStart"
-                                   SideOffset="4">
+                                   SideOffset="0"
+                                   AlignOffset="-4">
               <Grid Margin="4"
                     MinWidth="{Binding ActualWidth, ElementName=PART_Trigger}"
                     MaxHeight="{TemplateBinding MaxDropDownHeight}">

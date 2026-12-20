@@ -47,7 +47,7 @@ public partial class InspectorFlowsPage : UserControl
         [DisplayName("Runtime")]
         [Description("Read-only target runtime identifier.")]
         [ReadOnly(true)]
-        public string Runtime => ".NET 10 (net10.0-windows)";
+        public string Runtime { get; } = ".NET 10 (net10.0-windows)";
 
         [Browsable(false)]
         public string InternalToken { get; set; } = "hidden-from-inspector";

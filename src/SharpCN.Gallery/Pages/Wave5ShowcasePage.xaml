@@ -1,0 +1,178 @@
+<UserControl x:Class="SharpCN.Gallery.Pages.Wave5ShowcasePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="urn:sharpcn">
+  <StackPanel MaxWidth="960">
+    <TextBlock Text="Charts &amp; Desktop Tools" Style="{DynamicResource Sh.Style.Heading2}" />
+    <TextBlock Text="Zero-dependency vector charts, virtualized LogViewer, PathPicker, chip-mode Combobox, Kbd keycaps, and LoadingOverlay."
+               Style="{DynamicResource Sh.Style.Muted}"
+               Margin="0,6,0,24" />
+
+    <!-- Charts Row -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0" Padding="18">
+        <StackPanel>
+          <sh:CardHeader Title="Bar Chart"
+                         Description="Grouped monthly downloads (hover bars for values)."
+                         Margin="0,0,0,12" />
+          <sh:CardContent>
+            <sh:BarChart x:Name="DemoBarChart" Height="230" />
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <sh:Card Grid.Column="2" Padding="18">
+        <StackPanel>
+          <sh:CardHeader Title="Line &amp; Area Chart"
+                         Description="Multi-series telemetry with crosshair tooltip."
+                         Margin="0,0,0,12" />
+          <sh:CardContent>
+            <sh:LineChart x:Name="DemoLineChart" Height="230" ShowArea="True" />
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+    </Grid>
+
+    <!-- Donut + LoadingOverlay + Kbd -->
+    <Grid Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <sh:Card Grid.Column="0" Padding="18">
+        <StackPanel>
+          <sh:CardHeader Title="Donut Chart"
+                         Description="Vector arc breakdown with center total."
+                         Margin="0,0,0,12" />
+          <sh:CardContent>
+            <sh:DonutChart x:Name="DemoDonutChart" Height="230" CenterLabel="Controls" />
+          </sh:CardContent>
+        </StackPanel>
+      </sh:Card>
+
+      <StackPanel Grid.Column="2">
+        <sh:LoadingOverlay x:Name="DemoLoadingOverlay"
+                           Message="Synchronizing workspace tokens..."
+                           Margin="0,0,0,16">
+          <sh:Card Padding="18">
+            <StackPanel>
+              <sh:CardHeader Title="LoadingOverlay"
+                             Description="Non-modal scrim blocking pointer events while busy."
+                             Margin="0,0,0,12" />
+              <sh:CardContent>
+                <StackPanel>
+                  <TextBlock Text="Click the button below to simulate a 1.8s async operation."
+                             Style="{DynamicResource Sh.Style.Muted}"
+                             TextWrapping="Wrap"
+                             Margin="0,0,0,12" />
+                  <sh:Button Content="Simulate Loading (1.8s)" Variant="Default" Size="Sm" HorizontalAlignment="Left" Click="OnSimulateLoadingClick" />
+                </StackPanel>
+              </sh:CardContent>
+            </StackPanel>
+          </sh:Card>
+        </sh:LoadingOverlay>
+
+        <sh:Card Padding="18">
+          <StackPanel>
+            <sh:CardHeader Title="Kbd Keycaps"
+                           Description="Automatic shortcut keycap splitting."
+                           Margin="0,0,0,10" />
+            <sh:CardContent>
+              <WrapPanel Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal" Margin="0,0,16,6" VerticalAlignment="Center">
+                  <TextBlock Text="Command:" Style="{DynamicResource Sh.Style.Muted}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                  <sh:Kbd Keys="Ctrl+K" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,16,6" VerticalAlignment="Center">
+                  <TextBlock Text="Save All:" Style="{DynamicResource Sh.Style.Muted}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                  <sh:Kbd Keys="Ctrl+Shift+S" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6" VerticalAlignment="Center">
+                  <TextBlock Text="Compact:" Style="{DynamicResource Sh.Style.Muted}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                  <sh:Kbd Keys="Alt+F4" Size="Sm" />
+                </StackPanel>
+              </WrapPanel>
+            </sh:CardContent>
+          </StackPanel>
+        </sh:Card>
+      </StackPanel>
+    </Grid>
+
+    <!-- PathPicker & Chip-Mode Combobox -->
+    <sh:Card Padding="18" Margin="0,0,0,20">
+      <StackPanel>
+        <sh:CardHeader Title="PathPicker &amp; Multi-Select Chip Combobox"
+                       Description="Native .NET 10 file/folder picker with existence validation and removable selection chips."
+                       Margin="0,0,0,14" />
+        <sh:CardContent>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="16" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+              <sh:Label Content="Output Folder (ValidateExistence)" Margin="0,0,0,6" />
+              <sh:PathPicker x:Name="FolderPathPicker"
+                             Mode="OpenFolder"
+                             ValidateExistence="True"
+                             Placeholder="Choose an existing folder..."
+                             Margin="0,0,0,12" />
+              <sh:Label Content="Project File (OpenFile)" Margin="0,0,0,6" />
+              <sh:PathPicker Mode="OpenFile"
+                             Filter="Solution &amp; Project (*.slnx;*.csproj)|*.slnx;*.csproj|All Files (*.*)|*.*"
+                             Placeholder="Select .slnx or .csproj..." />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+              <sh:Label Content="Tags (Combobox SelectionMode=Multiple, ShowChips=True)" Margin="0,0,0,6" />
+              <sh:Combobox x:Name="ChipCombobox"
+                           SelectionMode="Multiple"
+                           ShowChips="True"
+                           AllowClear="True"
+                           Placeholder="Select WPF capabilities...">
+                <sh:ComboboxItem Content="High DPI" Value="hidpi" IsSelected="True" />
+                <sh:ComboboxItem Content="GPU Motion" Value="motion" IsSelected="True" />
+                <sh:ComboboxItem Content="Zero Deps" Value="zerodeps" />
+                <sh:ComboboxItem Content="Live Themes" Value="themes" />
+                <sh:ComboboxItem Content="Virtualized" Value="virtual" />
+              </sh:Combobox>
+            </StackPanel>
+          </Grid>
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+
+    <!-- Virtualized LogViewer -->
+    <sh:Card Padding="18">
+      <StackPanel>
+        <Grid Margin="0,0,0,12">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <sh:CardHeader Grid.Column="0"
+                         Title="Virtualized LogViewer"
+                         Description="Recycled VirtualizingStackPanel with live search, smart auto-scroll, and level filtering." />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <sh:Button Content="+ Info" Variant="Outline" Size="Xs" Margin="0,0,6,0" Click="OnAddInfoLogClick" />
+            <sh:Button Content="+ Warn" Variant="Outline" Size="Xs" Margin="0,0,6,0" Click="OnAddWarnLogClick" />
+            <sh:Button Content="+ Error" Variant="Destructive" Size="Xs" Click="OnAddErrorLogClick" />
+          </StackPanel>
+        </Grid>
+        <sh:CardContent>
+          <sh:LogViewer x:Name="DemoLogViewer" Height="230" />
+        </sh:CardContent>
+      </StackPanel>
+    </sh:Card>
+  </StackPanel>
+</UserControl>

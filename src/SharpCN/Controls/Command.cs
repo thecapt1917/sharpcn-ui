@@ -77,6 +77,24 @@ public class Command : ItemsControl
             new FrameworkPropertyMetadata(typeof(Command)));
     }
 
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) =>
+        item is CommandGroup || item is CommandItem || item is CommandSeparator;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new CommandItem();
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is CommandItem commandItem && !ReferenceEquals(commandItem, item))
+        {
+            commandItem.Label = item?.ToString();
+            commandItem.Content = item;
+        }
+    }
+
     /// <summary>Occurs when a <see cref="CommandItem"/> is clicked or confirmed via Enter.</summary>
     public event EventHandler<CommandItemSelectedEventArgs> ItemSelected
     {
@@ -355,6 +373,24 @@ public class CommandGroup : HeaderedItemsControl
         FocusableProperty.OverrideMetadata(
             typeof(CommandGroup),
             new FrameworkPropertyMetadata(false));
+    }
+
+    /// <inheritdoc />
+    protected override bool IsItemItsOwnContainerOverride(object item) =>
+        item is CommandItem || item is CommandSeparator || item is CommandGroup;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new CommandItem();
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is CommandItem commandItem && !ReferenceEquals(commandItem, item))
+        {
+            commandItem.Label = item?.ToString();
+            commandItem.Content = item;
+        }
     }
 }
 

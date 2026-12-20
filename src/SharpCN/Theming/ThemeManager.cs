@@ -182,6 +182,64 @@ public static class ThemeManager
     };
 
     /// <summary>
+    /// Applies one or more theme settings in a single batched update, refreshing all registered
+    /// <see cref="SharpThemeDictionary"/> instances and raising <see cref="ThemeChanged"/> only once.
+    /// Any parameter left <see langword="null"/> retains its current value.
+    /// </summary>
+    public static void Apply(
+        SharpThemeMode? mode = null,
+        BaseColorPreset? baseColor = null,
+        AccentColorPreset? accentColor = null,
+        double? radius = null,
+        SharpDensity? density = null)
+    {
+        if (mode is SharpThemeMode newMode)
+        {
+            _mode = newMode;
+            if (newMode == SharpThemeMode.System)
+            {
+                SystemThemeWatcher.EnsureListening();
+            }
+        }
+
+        bool presetChanged = false;
+        if (baseColor is BaseColorPreset newBase)
+        {
+            _baseColor = newBase;
+            _isCustomTheme = false;
+            presetChanged = true;
+        }
+
+        if (accentColor is AccentColorPreset newAccent)
+        {
+            _accentColor = newAccent;
+            _isCustomTheme = false;
+            presetChanged = true;
+        }
+
+        if (radius is double newRadius)
+        {
+            _radius = Math.Max(0.0, newRadius);
+            if (!_isCustomTheme)
+            {
+                presetChanged = true;
+            }
+        }
+
+        if (density is SharpDensity newDensity)
+        {
+            _density = newDensity;
+        }
+
+        if (presetChanged)
+        {
+            _currentTheme = BuiltInThemes.GetTheme(_baseColor, _accentColor, _radius);
+        }
+
+        ApplyAll();
+    }
+
+    /// <summary>
     /// Sets the active UI density preset (<see cref="SharpDensity.Default"/> or <see cref="SharpDensity.Compact"/>)
     /// and refreshes all registered dictionaries immediately.
     /// </summary>

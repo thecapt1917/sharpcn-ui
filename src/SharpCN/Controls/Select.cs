@@ -139,7 +139,7 @@ public class Select : ItemsControl
         set => SetValue(IsDropDownOpenProperty, value);
     }
 
-    /// <summary>Gets or sets the currently selected item.</summary>
+    /// <summary>Gets or sets the currently selected item (the data item when backed by <c>ItemsSource</c>, otherwise the <see cref="SelectItem"/>).</summary>
     public object? SelectedItem
     {
         get => GetValue(SelectedItemProperty);
@@ -205,6 +205,7 @@ public class Select : ItemsControl
         {
             _popup.Closed -= OnPopupClosed;
             _popup.PreviewKeyDown -= OnPopupPreviewKeyDown;
+            _popup.Opened -= OnPopupOpened;
         }
 
         base.OnApplyTemplate();
@@ -216,14 +217,64 @@ public class Select : ItemsControl
         {
             _popup.Closed += OnPopupClosed;
             _popup.PreviewKeyDown += OnPopupPreviewKeyDown;
+            _popup.Opened += OnPopupOpened;
         }
 
         SyncSelection();
     }
 
+    private void OnPopupOpened(object? sender, EventArgs e)
+    {
+        // Containers are generated once the popup HWND is shown; re-sync after layout settles.
+        Dispatcher.BeginInvoke(
+            System.Windows.Threading.DispatcherPriority.Loaded,
+            new Action(() =>
+            {
+                if (SelectedItem is null && SelectedValue is not null)
+                {
+                    SyncFromSelectedValue();
+                }
+                else
+                {
+                    SyncSelection();
+                }
+            }));
+    }
+
     /// <inheritdoc />
     protected override bool IsItemItsOwnContainerOverride(object item) =>
         item is SelectItem || item is SelectGroup || item is SelectLabel || item is SelectSeparator;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() =>
+        new SelectItem { OwnerSelect = this };
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is SelectItem si)
+        {
+            si.OwnerSelect = this;
+            if (!ReferenceEquals(si, item))
+            {
+                si.Value = item;
+                si.IsSelected = (SelectedValue is not null && Equals(item, SelectedValue))
+                    || (SelectedItem is not null && Equals(item, SelectedItem));
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    protected override void ClearContainerForItemOverride(DependencyObject element, object item)
+    {
+        if (element is SelectItem si)
+        {
+            si.OwnerSelect = null;
+        }
+
+        base.ClearContainerForItemOverride(element, item);
+    }
 
     /// <inheritdoc />
     protected override void OnItemsChanged(NotifyCollectionChangedEventArgs e)
@@ -265,7 +316,9 @@ public class Select : ItemsControl
         _isSyncing = true;
         try
         {
-            SelectedItem = item;
+            object? dataItem = ItemContainerGenerator.ItemFromContainer(item);
+            bool isDataBacked = item.Value is not null && dataItem is not null && !ReferenceEquals(dataItem, DependencyProperty.UnsetValue);
+            SelectedItem = isDataBacked ? dataItem : item;
             SelectedValue = item.Value ?? item.Content;
             SetValue(SelectedTextPropertyKey, GetItemDisplayText(item));
             UpdateItemSelectionStates(item);
@@ -468,7 +521,9 @@ public class Select : ItemsControl
 
             if (matched is not null)
             {
-                SelectedItem = matched;
+                object? dataItem = ItemContainerGenerator.ItemFromContainer(matched);
+                bool isDataBacked = matched.Value is not null && dataItem is not null && !ReferenceEquals(dataItem, DependencyProperty.UnsetValue);
+                SelectedItem = isDataBacked ? dataItem : matched;
                 SetValue(SelectedTextPropertyKey, GetItemDisplayText(matched));
                 UpdateItemSelectionStates(matched);
             }
@@ -515,6 +570,11 @@ public class Select : ItemsControl
             else if (obj is SelectGroup group)
             {
                 CollectItems(group.Items, result);
+            }
+            else if (ItemContainerGenerator.ContainerFromItem(obj) is SelectItem generated)
+            {
+                generated.OwnerSelect = this;
+                result.Add(generated);
             }
         }
     }
@@ -645,6 +705,19 @@ public class SelectGroup : ItemsControl
     /// <inheritdoc />
     protected override bool IsItemItsOwnContainerOverride(object item) =>
         item is SelectItem || item is SelectLabel || item is SelectSeparator;
+
+    /// <inheritdoc />
+    protected override DependencyObject GetContainerForItemOverride() => new SelectItem();
+
+    /// <inheritdoc />
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        if (element is SelectItem si && !ReferenceEquals(si, item))
+        {
+            si.Value = item;
+        }
+    }
 }
 
 /// <summary>

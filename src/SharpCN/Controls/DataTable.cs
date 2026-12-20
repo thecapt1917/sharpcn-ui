@@ -36,6 +36,7 @@ public class DataTable : Control
     private string? _sortProperty;
     private ListSortDirection? _sortDirection;
     private INotifyCollectionChanged? _observableSource;
+    private System.Windows.Threading.DispatcherTimer? _filterDebounceTimer;
 
     /// <summary>Identifies the <see cref="ItemsSource"/> dependency property.</summary>
     public static readonly DependencyProperty ItemsSourceProperty =
@@ -101,6 +102,14 @@ public class DataTable : Control
             typeof(DataTable),
             new FrameworkPropertyMetadata(true));
 
+    /// <summary>Identifies the <see cref="FilterDebounceMs"/> dependency property.</summary>
+    public static readonly DependencyProperty FilterDebounceMsProperty =
+        DependencyProperty.Register(
+            nameof(FilterDebounceMs),
+            typeof(int),
+            typeof(DataTable),
+            new FrameworkPropertyMetadata(0));
+
     static DataTable()
     {
         DefaultStyleKeyProperty.OverrideMetadata(
@@ -130,6 +139,16 @@ public class DataTable : Control
     {
         get => (string)GetValue(FilterTextProperty);
         set => SetValue(FilterTextProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the optional debounce delay in milliseconds before applying <see cref="FilterText"/> changes.
+    /// Set to <c>0</c> (default) for immediate filtering, or e.g. <c>150</c> for large datasets.
+    /// </summary>
+    public int FilterDebounceMs
+    {
+        get => (int)GetValue(FilterDebounceMsProperty);
+        set => SetValue(FilterDebounceMsProperty, value);
     }
 
     /// <summary>Gets or sets the placeholder text for the search input.</summary>
@@ -273,7 +292,16 @@ public class DataTable : Control
             {
                 foreach (PropertyInfo prop in cachedProps)
                 {
-                    object? val = prop.GetValue(item);
+                    object? val;
+                    try
+                    {
+                        val = prop.GetValue(item);
+                    }
+                    catch
+                    {
+                        continue;
+                    }
+
                     if (val?.ToString()?.Contains(trimmed, StringComparison.OrdinalIgnoreCase) == true)
                     {
                         matched = true;
@@ -314,7 +342,14 @@ public class DataTable : Control
                     return p is not null && p.CanRead && p.GetIndexParameters().Length == 0 ? p : null;
                 });
 
-            return prop?.GetValue(item);
+            try
+            {
+                return prop?.GetValue(item);
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         int sign = direction == ListSortDirection.Ascending ? 1 : -1;
@@ -388,6 +423,7 @@ public class DataTable : Control
     private void OnUnloaded(object sender, RoutedEventArgs e)
     {
         DetachObservableSource();
+        DisposeFilterDebounceTimer();
     }
 
     private void AttachObservableSource(IEnumerable? source)
@@ -598,7 +634,46 @@ public class DataTable : Control
     {
         if (d is DataTable dt)
         {
-            dt.RefreshData(resetPage: true);
+            dt.ScheduleFilterRefresh();
+        }
+    }
+
+    private void ScheduleFilterRefresh()
+    {
+        if (FilterDebounceMs <= 0)
+        {
+            _filterDebounceTimer?.Stop();
+            RefreshData(resetPage: true);
+            return;
+        }
+
+        if (_filterDebounceTimer is null)
+        {
+            _filterDebounceTimer = new System.Windows.Threading.DispatcherTimer();
+            _filterDebounceTimer.Tick += OnFilterDebounceTick;
+        }
+        else
+        {
+            _filterDebounceTimer.Stop();
+        }
+
+        _filterDebounceTimer.Interval = TimeSpan.FromMilliseconds(FilterDebounceMs);
+        _filterDebounceTimer.Start();
+    }
+
+    private void OnFilterDebounceTick(object? sender, EventArgs e)
+    {
+        _filterDebounceTimer?.Stop();
+        RefreshData(resetPage: true);
+    }
+
+    private void DisposeFilterDebounceTimer()
+    {
+        if (_filterDebounceTimer is not null)
+        {
+            _filterDebounceTimer.Stop();
+            _filterDebounceTimer.Tick -= OnFilterDebounceTick;
+            _filterDebounceTimer = null;
         }
     }
 

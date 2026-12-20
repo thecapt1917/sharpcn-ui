@@ -54,8 +54,10 @@
                               Margin="0,0,8,0" />
                   <Grid Grid.Column="1" VerticalAlignment="Center">
                     <TextBlock Text="{TemplateBinding Placeholder}"
-                               Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                               Margin="2,0,0,0"
+                               FontFamily="{DynamicResource Sh.Font.Sans}"
                                FontSize="{DynamicResource Sh.Text.Sm}"
+                               Foreground="{DynamicResource Sh.Brush.MutedForeground}"
                                IsHitTestVisible="False"
                                VerticalAlignment="Center"
                                Visibility="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CmdStringEmptyToVis}}" />
@@ -64,11 +66,26 @@
                              Background="Transparent"
                              Foreground="{TemplateBinding Foreground}"
                              CaretBrush="{TemplateBinding Foreground}"
+                             SelectionBrush="{DynamicResource Sh.Brush.Primary}"
+                             SelectionTextBrush="{DynamicResource Sh.Brush.PrimaryForeground}"
                              BorderThickness="0"
                              Padding="0"
+                             Margin="0"
                              FontFamily="{DynamicResource Sh.Font.Sans}"
                              FontSize="{DynamicResource Sh.Text.Sm}"
-                             VerticalContentAlignment="Center" />
+                             VerticalContentAlignment="Center"
+                             FocusVisualStyle="{x:Null}">
+                      <TextBox.Template>
+                        <ControlTemplate TargetType="TextBox">
+                          <ScrollViewer x:Name="PART_ContentHost"
+                                        Focusable="False"
+                                        HorizontalScrollBarVisibility="Hidden"
+                                        VerticalScrollBarVisibility="Hidden"
+                                        VerticalAlignment="Center"
+                                        Margin="0" />
+                        </ControlTemplate>
+                      </TextBox.Template>
+                    </TextBox>
                   </Grid>
                 </Grid>
               </Border>

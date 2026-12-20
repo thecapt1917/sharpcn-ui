@@ -366,7 +366,7 @@ public class DropdownMenuItem : ItemsControl
 
     private void OnSubmenuMouseEnter(object sender, MouseEventArgs e)
     {
-        StopSubmenuCloseTimer();
+        _submenuCloseTimer?.Stop();
     }
 
     private void OnSubmenuMouseLeave(object sender, MouseEventArgs e)
@@ -376,18 +376,25 @@ public class DropdownMenuItem : ItemsControl
 
     private void ScheduleSubmenuClose()
     {
-        StopSubmenuCloseTimer();
-        _submenuCloseTimer = new System.Windows.Threading.DispatcherTimer
+        if (_submenuCloseTimer is null)
         {
-            Interval = TimeSpan.FromMilliseconds(150)
-        };
-        _submenuCloseTimer.Tick += OnSubmenuCloseTick;
+            _submenuCloseTimer = new System.Windows.Threading.DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(150)
+            };
+            _submenuCloseTimer.Tick += OnSubmenuCloseTick;
+        }
+        else
+        {
+            _submenuCloseTimer.Stop();
+        }
+
         _submenuCloseTimer.Start();
     }
 
     private void OnSubmenuCloseTick(object? sender, EventArgs e)
     {
-        StopSubmenuCloseTimer();
+        _submenuCloseTimer?.Stop();
         if (!IsMouseOver && _submenuBorder?.IsMouseOver != true)
         {
             IsSubmenuOpen = false;

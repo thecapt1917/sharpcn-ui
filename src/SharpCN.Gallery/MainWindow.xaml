@@ -50,223 +50,85 @@
   <sh:OverlayHost x:Name="RootOverlayHost">
     <Grid>
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="236" />
+        <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
 
-      <!-- Sidebar -->
-      <Border Grid.Column="0"
-              Background="{DynamicResource Sh.Brush.Sidebar}"
-              BorderBrush="{DynamicResource Sh.Brush.SidebarBorder}"
-              BorderThickness="0,0,1,0"
-              Padding="12,16">
-        <DockPanel>
-          <StackPanel DockPanel.Dock="Bottom" Margin="6,12,6,0">
-            <Border BorderBrush="{DynamicResource Sh.Brush.SidebarBorder}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
-              <StackPanel>
-                <TextBlock x:Name="ActiveThemeSummary"
-                           Text="Neutral · Light · 10px"
-                           FontSize="11"
-                           Foreground="{DynamicResource Sh.Brush.MutedForeground}" />
-                <TextBlock Text=".NET 10 · Zero Dependencies"
-                           FontSize="11"
-                           Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                           Margin="0,2,0,0" />
-              </StackPanel>
-            </Border>
+      <!-- Native SharpCN Collapsible Sidebar (Ctrl+B) -->
+      <sh:Sidebar x:Name="AppSidebar"
+                  Grid.Column="0"
+                  ExpandedWidth="236"
+                  CollapsedWidth="58"
+                  EnableKeyboardShortcut="True">
+        <sh:Sidebar.Header>
+          <TextBlock Text="Components"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource Sh.Brush.SidebarForeground}"
+                     Margin="6,0,0,0" />
+        </sh:Sidebar.Header>
+
+        <sh:Sidebar.Footer>
+          <StackPanel>
+            <TextBlock x:Name="ActiveThemeSummary"
+                       Text="Neutral · Light · 10px"
+                       FontSize="11"
+                       Foreground="{DynamicResource Sh.Brush.MutedForeground}" />
+            <TextBlock Text=".NET 10 · Zero Dependencies"
+                       FontSize="11"
+                       Foreground="{DynamicResource Sh.Brush.MutedForeground}"
+                       Margin="0,2,0,0" />
           </StackPanel>
+        </sh:Sidebar.Footer>
 
-          <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel>
-              <TextBlock Text="GETTING STARTED"
-                         FontSize="11"
-                         FontWeight="SemiBold"
-                         Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                         Margin="10,0,0,8" />
+        <sh:SidebarGroup Header="GETTING STARTED">
+          <sh:SidebarMenuItem Label="Overview" IconKind="Home" Tag="Overview" IsActive="True" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Colors &amp; Tokens" IconKind="Palette" Tag="Colors" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Typography &amp; Radii" IconKind="Type" Tag="Typography" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Core Icons" IconKind="Sparkles" Tag="Icons" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Overlay &amp; Popup" IconKind="Layers" Tag="Primitives" Click="OnSidebarItemClick" />
+        </sh:SidebarGroup>
 
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" IsChecked="True" Tag="Overview" Checked="OnNavChecked">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Home" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Overview" />
-                </StackPanel>
-              </RadioButton>
+        <sh:SidebarGroup Header="INPUTS &amp; FORMS">
+          <sh:SidebarMenuItem Label="Button &amp; Group" IconKind="Box" Tag="Buttons" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Input &amp; Textarea" IconKind="Terminal" Tag="Inputs" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Selection &amp; Slider" IconKind="SlidersHorizontal" Tag="Selection" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Command &amp; Dates" IconKind="Search" Tag="AdvancedInputs" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Desktop Inputs" IconKind="Keyboard" Tag="DesktopInputs" Click="OnSidebarItemClick" />
+        </sh:SidebarGroup>
 
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Colors" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Palette" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Colors &amp; Tokens" />
-                </StackPanel>
-              </RadioButton>
+        <sh:SidebarGroup Header="DISPLAY &amp; SURFACES">
+          <sh:SidebarMenuItem Label="Card, Badge &amp; Alert" IconKind="Layers" Tag="Surfaces" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Select, Tabs &amp; Media" IconKind="Layers" Tag="Composite" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Inspector &amp; Flows" IconKind="SlidersHorizontal" Tag="InspectorFlows" Click="OnSidebarItemClick" />
+        </sh:SidebarGroup>
 
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Typography" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Type" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Typography &amp; Radii" />
-                </StackPanel>
-              </RadioButton>
+        <sh:SidebarGroup Header="OVERLAYS &amp; NAVIGATION">
+          <sh:SidebarMenuItem Label="Overlays &amp; Toast" IconKind="Layers" Tag="Overlays" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Popovers &amp; Menus" IconKind="Menu" Tag="Floating" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Disclosure &amp; Nav" IconKind="SlidersHorizontal" Tag="Navigation" Click="OnSidebarItemClick" />
+        </sh:SidebarGroup>
 
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Icons" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Sparkles" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Core Icons" />
-                </StackPanel>
-              </RadioButton>
+        <sh:SidebarGroup Header="DATA &amp; DESKTOP">
+          <sh:SidebarMenuItem Label="Data &amp; Workspace" IconKind="PanelLeft" Tag="WorkspaceData" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Desktop Workspace" IconKind="FolderOpen" Tag="DesktopWorkspace" Click="OnSidebarItemClick" />
+          <sh:SidebarMenuItem Label="Charts &amp; Tools" IconKind="Sparkles" Tag="Wave5Showcase" Click="OnSidebarItemClick" />
+        </sh:SidebarGroup>
 
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Primitives" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Layers" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Overlay &amp; Popup" />
-                </StackPanel>
-              </RadioButton>
+        <sh:SidebarGroup Header="EXAMPLES">
+          <sh:SidebarMenuItem Label="Example Blocks" IconKind="Sparkles" Tag="Examples" Click="OnSidebarItemClick" />
+        </sh:SidebarGroup>
 
-              <TextBlock Text="INPUTS &amp; FORMS"
-                         FontSize="11"
-                         FontWeight="SemiBold"
-                         Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                         Margin="10,18,0,8" />
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Buttons" Checked="OnNavChecked">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Box" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Button &amp; Group" />
-                </StackPanel>
-              </RadioButton>
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Inputs" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Terminal" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Input &amp; Textarea" />
-                </StackPanel>
-              </RadioButton>
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Selection" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="SlidersHorizontal" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Selection &amp; Slider" />
-                </StackPanel>
-              </RadioButton>
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="AdvancedInputs" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Search" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Command &amp; Dates" />
-                </StackPanel>
-              </RadioButton>
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="DesktopInputs" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Keyboard" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Desktop Inputs" />
-                </StackPanel>
-              </RadioButton>
-
-              <TextBlock Text="DISPLAY &amp; SURFACES"
-                         FontSize="11"
-                         FontWeight="SemiBold"
-                         Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                         Margin="10,18,0,8" />
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Surfaces" Checked="OnNavChecked">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Layers" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Card, Badge &amp; Alert" />
-                </StackPanel>
-              </RadioButton>
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Composite" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Layers" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Select, Tabs &amp; Media" />
-                </StackPanel>
-              </RadioButton>
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="InspectorFlows" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="SlidersHorizontal" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Inspector &amp; Flows" />
-                </StackPanel>
-              </RadioButton>
-
-              <TextBlock Text="OVERLAYS &amp; NAVIGATION"
-                         FontSize="11"
-                         FontWeight="SemiBold"
-                         Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                         Margin="10,18,0,8" />
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Overlays" Checked="OnNavChecked">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Layers" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Overlays &amp; Toast" />
-                </StackPanel>
-              </RadioButton>
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Floating" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Menu" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Popovers &amp; Menus" />
-                </StackPanel>
-              </RadioButton>
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Navigation" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="SlidersHorizontal" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Disclosure &amp; Nav" />
-                </StackPanel>
-              </RadioButton>
-
-              <TextBlock Text="DATA &amp; DESKTOP"
-                         FontSize="11"
-                         FontWeight="SemiBold"
-                         Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                         Margin="10,18,0,8" />
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="WorkspaceData" Checked="OnNavChecked">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="PanelLeft" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Data &amp; Workspace" />
-                </StackPanel>
-              </RadioButton>
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="DesktopWorkspace" Checked="OnNavChecked" Margin="0,2,0,0">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="FolderOpen" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Desktop Workspace" />
-                </StackPanel>
-              </RadioButton>
-
-              <TextBlock Text="EXAMPLES"
-                         FontSize="11"
-                         FontWeight="SemiBold"
-                         Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                         Margin="10,18,0,8" />
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="Examples" Checked="OnNavChecked">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Sparkles" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Example Blocks" />
-                </StackPanel>
-              </RadioButton>
-
-              <TextBlock Text="ABOUT"
-                         FontSize="11"
-                         FontWeight="SemiBold"
-                         Foreground="{DynamicResource Sh.Brush.MutedForeground}"
-                         Margin="10,18,0,8" />
-
-              <RadioButton GroupName="Nav" Style="{StaticResource Gallery.NavButton}" Tag="DeveloperInfo" Checked="OnNavChecked">
-                <StackPanel Orientation="Horizontal">
-                  <sh:Icon Kind="Info" Size="15" Margin="0,0,9,0" />
-                  <TextBlock Text="Developer Info" />
-                </StackPanel>
-              </RadioButton>
-            </StackPanel>
-          </ScrollViewer>
-        </DockPanel>
-      </Border>
+        <sh:SidebarGroup Header="ABOUT">
+          <sh:SidebarMenuItem Label="Developer Info" IconKind="Info" Tag="DeveloperInfo" Click="OnSidebarItemClick" />
+        </sh:SidebarGroup>
+      </sh:Sidebar>
 
       <!-- Main Page Host -->
       <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
-        <ContentControl x:Name="PageHost" Margin="32,28" />
+        <sh:TransitionContentControl x:Name="PageHost"
+                                     Transition="SlideUp"
+                                     Margin="32,28" />
       </ScrollViewer>
     </Grid>
   </sh:OverlayHost>

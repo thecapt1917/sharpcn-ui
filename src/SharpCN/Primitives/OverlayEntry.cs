@@ -40,6 +40,9 @@ public sealed class OverlayEntry
     /// <summary>Gets the content rendered inside the overlay.</summary>
     public object Content { get; }
 
+    /// <summary>Gets or sets an optional deduplication key. Opening an entry with a key that is already active toggles (closes) the existing overlay instead of stacking a duplicate.</summary>
+    public string? Key { get; set; }
+
     /// <summary>Gets or sets whether clicking the dimmed backdrop closes this overlay.</summary>
     public bool CloseOnBackdropClick { get; set; } = true;
 
@@ -68,6 +71,8 @@ public sealed class OverlayEntry
     internal OverlayHost? Host { get; set; }
 
     internal FrameworkElement? ContainerElement { get; set; }
+
+    internal System.Windows.Controls.Border? BackdropElement { get; set; }
 
     /// <summary>
     /// Closes this overlay entry with an optional result value.

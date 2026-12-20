@@ -3,6 +3,7 @@
     <RootNamespace>SharpCN</RootNamespace>
     <AssemblyName>SharpCN</AssemblyName>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Required by the .NET [LibraryImport] source generator in Interop/NativeMethods.cs -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Description>SharpCN-UI: Modern shadcn/ui inspired UI component library for C# WPF (.NET 10+) with zero third-party dependencies.</Description>
     <PackageTags>wpf;ui;shadcn;xaml;dotnet;controls;theming</PackageTags>

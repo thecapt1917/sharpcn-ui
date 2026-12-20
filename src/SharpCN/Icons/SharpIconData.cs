@@ -67,7 +67,9 @@ public static class SharpIconData
         [SharpIconKind.FolderOpen] = "M2 18 V5 A2 2 0 0 1 4 3 H7.93 A2 2 0 0 1 9.6 3.9 L10.4 5.1 A2 2 0 0 0 12.07 6 H19 A2 2 0 0 1 21 8 V10 M2 18 5 10 H22 L19.5 18.5 A2 2 0 0 1 17.58 20 H4 A2 2 0 0 1 2 18 Z",
         [SharpIconKind.File] = "M14 2 H6 A2 2 0 0 0 4 4 V20 A2 2 0 0 0 6 22 H18 A2 2 0 0 0 20 20 V8 Z M14 2 V8 H20",
         [SharpIconKind.Upload] = "M21 15 V19 A2 2 0 0 1 19 21 H5 A2 2 0 0 1 3 19 V15 M17 8 12 3 7 8 M12 3 V15",
-        [SharpIconKind.Keyboard] = "M4 5 H20 A2 2 0 0 1 22 7 V17 A2 2 0 0 1 20 19 H4 A2 2 0 0 1 2 17 V7 A2 2 0 0 1 4 5 Z M6 9 H6.01 M10 9 H10.01 M14 9 H14.01 M18 9 H18.01 M8 13 H8.01 M12 13 H12.01 M16 13 H16.01 M7 16 H17"
+        [SharpIconKind.Keyboard] = "M4 5 H20 A2 2 0 0 1 22 7 V17 A2 2 0 0 1 20 19 H4 A2 2 0 0 1 2 17 V7 A2 2 0 0 1 4 5 Z M6 9 H6.01 M10 9 H10.01 M14 9 H14.01 M18 9 H18.01 M8 13 H8.01 M12 13 H12.01 M16 13 H16.01 M7 16 H17",
+        [SharpIconKind.Lock] = "M5 11 H19 A2 2 0 0 1 21 13 V20 A2 2 0 0 1 19 22 H5 A2 2 0 0 1 3 20 V13 A2 2 0 0 1 5 11 Z M7 11 V7 A5 5 0 0 1 17 7 V11",
+        [SharpIconKind.LockOpen] = "M5 11 H19 A2 2 0 0 1 21 13 V20 A2 2 0 0 1 19 22 H5 A2 2 0 0 1 3 20 V13 A2 2 0 0 1 5 11 Z M7 11 V7 A5 5 0 0 1 16.9 6"
     };
 
     /// <summary>

@@ -413,7 +413,7 @@ public class PropertyGrid : Control
         }
     }
 
-    private UIElement CreateCategoryHeader(string category)
+    private static Border CreateCategoryHeader(string category)
     {
         var border = new Border
         {
@@ -434,7 +434,7 @@ public class PropertyGrid : Control
         return border;
     }
 
-    private UIElement CreatePropertyRow(object target, PropertyDescriptorEntry entry)
+    private Border CreatePropertyRow(object target, PropertyDescriptorEntry entry)
     {
         var rowBorder = new Border
         {
@@ -538,13 +538,13 @@ public class PropertyGrid : Control
                 MinHeight = 30,
                 DecimalPlaces = isIntegral ? 0 : 2,
                 Step = isIntegral ? 1.0 : 0.1,
-                Value = currentValue is not null ? Convert.ToDouble(currentValue) : 0.0
+                Value = currentValue is not null ? Convert.ToDouble(currentValue, System.Globalization.CultureInfo.InvariantCulture) : 0.0
             };
             numBox.ValueChanged += (_, e) =>
             {
                 try
                 {
-                    object converted = Convert.ChangeType(e.NewValue, propType);
+                    object converted = Convert.ChangeType(e.NewValue, propType, System.Globalization.CultureInfo.InvariantCulture);
                     ApplyValue(target, entry, converted);
                 }
                 catch
