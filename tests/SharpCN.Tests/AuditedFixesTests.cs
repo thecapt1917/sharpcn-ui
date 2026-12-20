@@ -174,7 +174,15 @@ public class AuditedFixesTests
         control.ApplyTemplate();
 
         var presenter = Assert.IsType<ContentPresenter>(control.Template.FindName("PART_ContentPresenter", control));
-        Assert.True(presenter.Opacity < 0.99, $"Presenter should start transparent, was {presenter.Opacity}");
+        if (MotionHelper.IsReducedMotionEnabled)
+        {
+            // Headless/CI runners often disable OS animations; then the control stays static at full opacity.
+            Assert.Equal(1.0, presenter.Opacity);
+        }
+        else
+        {
+            Assert.True(presenter.Opacity < 0.99, $"Presenter should start transparent, was {presenter.Opacity}");
+        }
     });
 
     [Fact]
