@@ -18,6 +18,7 @@ artifacts/
 *.md
 !README.md
 !DOCS.md
+!LLM.md
 
 # Rider / VS Code
 .idea/
