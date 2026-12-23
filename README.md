@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="SharpCN-UI — shadcn/ui-inspired components for .NET 10 WPF" width="100%" />
+</p>
+
 # SharpCN-UI
 
 [![CI](https://github.com/thecapt1917/sharpcn-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/thecapt1917/sharpcn-ui/actions/workflows/ci.yml)
